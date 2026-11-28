@@ -36,6 +36,12 @@
       <div><label for="selIl">İl</label><select id="selIl"></select></div>
       <div><label for="selSpot">Nokta</label><select id="selSpot"></select></div>
     </div>
+    <label for="placeQ" style="margin-top:10px">İlçe, mahalle veya köy ara</label>
+    <div class="row">
+      <input id="placeQ" type="text" placeholder="örn. Çeşme, Kuşadası, Şile, Avşa" autocomplete="off" enterkeyhint="search">
+      <button id="btnPlace" type="button" style="flex:0 0 90px">🔎 Ara</button>
+    </div>
+    <div id="placeRes"></div>
     <div class="row" style="margin-top:8px">
       <button id="btnGeo" type="button">📍 Konumumu kullan</button>
       <button id="btnFav" type="button">★ Bu noktayı favoriye ekle</button>

@@ -13,10 +13,10 @@
   const dayNames = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
   const fmt = (v, d) => (typeof v === "number" ? v.toFixed(d == null ? 0 : d) : "—");
 
-  let S = Object.assign({ il: "İstanbul", lat: 41.01, lon: 28.98, useGeo: false, water: "deniz", method: "kiyi", species: "genel", spot: "", day: 0, notif: false, thr: 70, manual: { wind: null, wave: null, dir: null } }, store.get("ba_state", {}));
+  let S = Object.assign({ il: "İstanbul", lat: 41.01, lon: 28.98, useGeo: false, place: null, water: "deniz", method: "kiyi", species: "genel", spot: "", day: 0, notif: false, thr: 70, manual: { wind: null, wave: null, dir: null } }, store.get("ba_state", {}));
   let favs = store.get("ba_favs", []);
   let data = null, days = null, mode = "live", cacheTs = null, deferredInstall = null;
-  let map = null, layer = null, mapOk = null, pendingLatLng = null;
+  let loadErr = "", map = null, layer = null, mapOk = null, pendingLatLng = null;
 
   // ---------- yardımcılar ----------
   function el(tag, props, kids) {
@@ -49,6 +49,7 @@
   function coords() {
     const sp = currentSpotObj();
     if (sp) return { lat: sp.lat, lon: sp.lng, label: sp.name };
+    if (S.place) return { lat: S.place.lat, lon: S.place.lon, label: S.place.name };
     if (S.useGeo) return { lat: S.lat, lon: S.lon, label: "Konumum" };
     const p = D.PROVINCES.find((x) => x[0] === S.il) || D.PROVINCES[0];
     return { lat: p[1], lon: p[2], label: S.il + " (il merkezi)" };
@@ -83,7 +84,7 @@
   }
   function fillSpots() {
     const s = $("selSpot"); clear(s);
-    s.append(el("option", { value: "", text: S.useGeo ? "— Konumum —" : "— İl merkezi —" }));
+    s.append(el("option", { value: "", text: S.place ? "— " + S.place.name + " —" : S.useGeo ? "— Konumum —" : "— İl merkezi —" }));
     if (S.water === "deniz") (D.SPOTS[S.il] || []).forEach((p, i) => s.append(el("option", { value: "p:" + i, text: p.name })));
     favs.forEach((f) => s.append(el("option", { value: "f:" + f.id, text: "★ " + f.name })));
     if (![...s.options].some((o) => o.value === S.spot)) S.spot = "";
@@ -105,11 +106,14 @@
     const key = [c.lat.toFixed(3), c.lon.toFixed(3), S.water].join("|");
     $("locLabel").textContent = "Konum: " + c.label + " · " + WATER_NAME[S.water];
     $("gLabel").textContent = "yükleniyor";
+    loadErr = "";
     try {
-      data = await withTimeout(C.fetchWeather(c.lat, c.lon, S.water), 12000);
+      try { data = await withTimeout(C.fetchWeather(c.lat, c.lon, S.water), 10000); }
+      catch (e1) { await new Promise((r) => setTimeout(r, 1200)); data = await withTimeout(C.fetchWeather(c.lat, c.lon, S.water), 10000); }
       mode = "live"; cacheTs = Date.now();
       store.set("ba_cache", { key, ts: cacheTs, data });
     } catch (e) {
+      loadErr = String((e && e.message) || e).slice(0, 120);
       const ch = store.get("ba_cache", null);
       if (ch && ch.key === key && Date.now() - ch.ts < 12 * 3600e3) { data = ch.data; mode = "cache"; cacheTs = ch.ts; }
       else { data = estimate(c); mode = "estimate"; cacheTs = Date.now(); }
@@ -139,7 +143,8 @@
     const now = nowIndexInfo();
     const isToday = day.date === now.date;
     clear($("banners"));
-    if (mode === "estimate") banner("warn", "Canlı hava verisi alınamadı. Skor; gün doğumu/batımı, ay evresi, mevsim ve saate göre TAHMİN edildi. Rüzgâr ve dalga bilinmiyor; aşağıdan kendin girebilirsin.");
+    if (mode === "estimate") { banner("warn", "Canlı hava verisi alınamadı" + (loadErr ? " (" + loadErr + ")" : "") + ". Skor; gün doğumu/batımı, ay evresi, mevsim ve saate göre TAHMİN edildi. Rüzgâr ve dalga bilinmiyor; aşağıdan kendin girebilirsin.");
+      const bn = $("banners").lastChild; bn.append(el("button", { type: "button", class: "sm", style: "display:block;margin-top:6px", text: "↻ Yeniden dene", onclick: () => load() })); }
     $("manual").classList.toggle("hide", mode !== "estimate");
     if (mode === "cache") banner("info", "Çevrimdışı: " + new Date(cacheTs).toLocaleString("tr-TR") + " tarihli son veri gösteriliyor.");
     if (data.marineNote) banner("info", data.marineNote);
@@ -373,14 +378,40 @@
     try { new Notification("Verimli saat yaklaşıyor 🎣", { body, icon: "icon-192.png" }); } catch (e) { /* yok */ }
   }
 
+  // ---------- yer arama (ilçe / mahalle / köy) ----------
+  async function searchPlace() {
+    const q = $("placeQ").value.trim(), box = $("placeRes"); clear(box);
+    if (q.length < 2) return;
+    box.append(el("p", { class: "muted", text: "Aranıyor…" }));
+    try {
+      const r = await withTimeout(fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=10&language=tr&format=json&countryCode=TR"), 10000);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json(); clear(box);
+      const list = j.results || [];
+      if (!list.length) { box.append(el("p", { class: "muted", text: "Sonuç yok. Yazımı değiştirip dene (örn. Çeşme, Kuşadası, Şile)." })); return; }
+      list.forEach((x) => {
+        const sub = [x.admin2, x.admin1].filter((v) => v && v !== x.name).join(", ");
+        box.append(el("button", { type: "button", class: "res", onclick: () => {
+          S.place = { name: x.name + (sub ? " (" + sub + ")" : ""), lat: x.latitude, lon: x.longitude };
+          S.useGeo = false; S.spot = "";
+          const il = x.admin1 && D.PROVINCES.find((p) => p[0].toLocaleLowerCase("tr") === x.admin1.toLocaleLowerCase("tr").replace(/ ili$/, ""));
+          if (il) { S.il = il[0]; $("selIl").value = S.il; }
+          clear(box); $("placeQ").value = ""; fillSpots(); save(); load();
+        } }, [document.createTextNode(x.name), el("small", { text: sub })]));
+      });
+    } catch (e) { clear(box); box.append(el("p", { class: "muted", text: "Arama şu an yapılamadı (" + String(e.message || e).slice(0, 60) + "). İnternetini kontrol edip tekrar dene." })); }
+  }
+
   // ---------- olaylar ----------
   function bind() {
+    $("btnPlace").addEventListener("click", searchPlace);
+    $("placeQ").addEventListener("keydown", (e) => { if (e.key === "Enter") searchPlace(); });
     $("selIl").addEventListener("change", (e) => {
-      S.il = e.target.value; S.useGeo = false; S.spot = "";
+      S.il = e.target.value; S.useGeo = false; S.place = null; S.spot = "";
       const p = D.PROVINCES.find((x) => x[0] === S.il); S.lat = p[1]; S.lon = p[2];
       fillSpots(); save(); load();
     });
-    $("selSpot").addEventListener("change", (e) => { S.spot = e.target.value; save(); load(); });
+    $("selSpot").addEventListener("change", (e) => { S.spot = e.target.value; if (S.spot) S.place = null; save(); load(); });
     $("selMethod").addEventListener("change", (e) => { S.method = e.target.value; recompute(); });
     $("selSpecies").addEventListener("change", (e) => { S.species = e.target.value; recompute(); });
     $("selThr").addEventListener("change", (e) => { S.thr = +e.target.value; save(); });
@@ -392,7 +423,7 @@
     $("btnGeo").addEventListener("click", () => {
       if (!navigator.geolocation) { banner("warn", "Bu cihaz konum özelliğini desteklemiyor."); return; }
       navigator.geolocation.getCurrentPosition((pos) => {
-        S.useGeo = true; S.lat = pos.coords.latitude; S.lon = pos.coords.longitude; S.spot = "";
+        S.useGeo = true; S.place = null; S.lat = pos.coords.latitude; S.lon = pos.coords.longitude; S.spot = "";
         fillSpots(); save(); load();
       }, () => banner("warn", "Konum alınamadı. İzin vermediysen ya da bu ortam konuma izin vermiyorsa listeden il ve nokta seç."), { timeout: 10000, maximumAge: 600000 });
     });
