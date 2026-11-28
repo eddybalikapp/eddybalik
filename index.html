@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <script src="data.js" defer></script>
+<script src="districts.js" defer></script>
 <script src="core.js" defer></script>
 <script src="app.js" defer></script>
 </head>
@@ -34,7 +35,10 @@
     <h2 id="hSel">Nerede, nasıl avlanıyorsun?</h2>
     <div class="row">
       <div><label for="selIl">İl</label><select id="selIl"></select></div>
-      <div><label for="selSpot">Nokta</label><select id="selSpot"></select></div>
+      <div><label for="selIlce">İlçe</label><select id="selIlce"></select></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <div><label for="selSpot">Nokta (mera / favori)</label><select id="selSpot"></select></div>
     </div>
     <label for="placeQ" style="margin-top:10px">İlçe, mahalle veya köy ara</label>
     <div class="row">

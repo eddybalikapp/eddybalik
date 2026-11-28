@@ -13,7 +13,7 @@
   const dayNames = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
   const fmt = (v, d) => (typeof v === "number" ? v.toFixed(d == null ? 0 : d) : "—");
 
-  let S = Object.assign({ il: "İstanbul", lat: 41.01, lon: 28.98, useGeo: false, place: null, water: "deniz", method: "kiyi", species: "genel", spot: "", day: 0, notif: false, thr: 70, manual: { wind: null, wave: null, dir: null } }, store.get("ba_state", {}));
+  let S = Object.assign({ il: "İstanbul", lat: 41.01, lon: 28.98, useGeo: false, place: null, ilce: "", water: "deniz", method: "kiyi", species: "genel", spot: "", day: 0, notif: false, thr: 70, manual: { wind: null, wave: null, dir: null } }, store.get("ba_state", {}));
   let favs = store.get("ba_favs", []);
   let data = null, days = null, mode = "live", cacheTs = null, deferredInstall = null;
   let loadErr = "", map = null, layer = null, mapOk = null, pendingLatLng = null;
@@ -60,7 +60,7 @@
     const il = $("selIl"); clear(il);
     D.PROVINCES.slice().sort((a, b) => a[0].localeCompare(b[0], "tr")).forEach((p) => il.append(el("option", { value: p[0], text: p[0] })));
     il.value = S.il;
-    fillMethod(); fillSpecies(); fillSpots();
+    fillMethod(); fillSpecies(); fillIlce(); fillSpots();
     document.querySelectorAll("#segWater button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === S.water)));
     $("selThr").value = String(S.thr);
     $("mWind").value = S.manual.wind == null ? "" : String(S.manual.wind);
@@ -81,6 +81,23 @@
     list.forEach((x) => s.append(el("option", { value: x.id, text: (ico[x.id] || "🐟") + " " + x.name })));
     if (!list.some((x) => x.id === S.species)) S.species = "genel";
     s.value = S.species;
+  }
+  const normTr = (s) => String(s || "").replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ş/g, "s").replace(/ç/g, "c").replace(/ö/g, "o").replace(/ü/g, "u");
+  function fillIlce() {
+    const s = $("selIlce"); clear(s);
+    s.append(el("option", { value: "", text: "— İl merkezi —" }));
+    ((globalThis.BA_DISTRICTS || {})[S.il] || []).forEach((n) => s.append(el("option", { value: n, text: n })));
+    if (![...s.options].some((o) => o.value === S.ilce)) S.ilce = "";
+    s.value = S.ilce;
+  }
+  async function geocodeDistrict(name, il) {
+    const q = normTr(name) === "merkez" ? il : name;
+    const r = await withTimeout(fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=20&language=tr&format=json&countryCode=TR"), 10000);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const list = (await r.json()).results || [], nIl = normTr(il);
+    const m = list.filter((x) => x.admin1 && (normTr(x.admin1).includes(nIl) || nIl.includes(normTr(x.admin1))));
+    if (!m.length) throw new Error("konum bulunamadı");
+    return m[0];
   }
   function fillSpots() {
     const s = $("selSpot"); clear(s);
@@ -392,11 +409,11 @@
       list.forEach((x) => {
         const sub = [x.admin2, x.admin1].filter((v) => v && v !== x.name).join(", ");
         box.append(el("button", { type: "button", class: "res", onclick: () => {
-          S.place = { name: x.name + (sub ? " (" + sub + ")" : ""), lat: x.latitude, lon: x.longitude };
+          S.place = { name: x.name + (sub ? " (" + sub + ")" : ""), lat: x.latitude, lon: x.longitude }; S.ilce = "";
           S.useGeo = false; S.spot = "";
           const il = x.admin1 && D.PROVINCES.find((p) => p[0].toLocaleLowerCase("tr") === x.admin1.toLocaleLowerCase("tr").replace(/ ili$/, ""));
           if (il) { S.il = il[0]; $("selIl").value = S.il; }
-          clear(box); $("placeQ").value = ""; fillSpots(); save(); load();
+          fillIlce(); clear(box); $("placeQ").value = ""; fillSpots(); save(); load();
         } }, [document.createTextNode(x.name), el("small", { text: sub })]));
       });
     } catch (e) { clear(box); box.append(el("p", { class: "muted", text: "Arama şu an yapılamadı (" + String(e.message || e).slice(0, 60) + "). İnternetini kontrol edip tekrar dene." })); }
@@ -407,8 +424,24 @@
     $("btnPlace").addEventListener("click", searchPlace);
     $("placeQ").addEventListener("keydown", (e) => { if (e.key === "Enter") searchPlace(); });
     $("selIl").addEventListener("change", (e) => {
-      S.il = e.target.value; S.useGeo = false; S.place = null; S.spot = "";
+      S.il = e.target.value; S.useGeo = false; S.place = null; S.ilce = ""; S.spot = "";
       const p = D.PROVINCES.find((x) => x[0] === S.il); S.lat = p[1]; S.lon = p[2];
+      fillIlce(); fillSpots(); save(); load();
+    });
+    $("selIlce").addEventListener("change", async (e) => {
+      const n = e.target.value;
+      S.ilce = n; S.useGeo = false; S.spot = "";
+      if (!n) { S.place = null; fillSpots(); save(); load(); return; }
+      $("gLabel").textContent = "ilçe aranıyor";
+      try {
+        const x = await geocodeDistrict(n, S.il);
+        S.place = { name: n + " (" + S.il + ")", lat: x.latitude, lon: x.longitude };
+      } catch (err) {
+        S.place = null; S.ilce = ""; $("selIlce").value = "";
+        fillSpots(); save(); await load();
+        banner("warn", n + " konumu alınamadı (" + String(err.message || err).slice(0, 60) + "). İl merkezi gösteriliyor; internetini kontrol edip tekrar dene.");
+        return;
+      }
       fillSpots(); save(); load();
     });
     $("selSpot").addEventListener("change", (e) => { S.spot = e.target.value; if (S.spot) S.place = null; save(); load(); });
