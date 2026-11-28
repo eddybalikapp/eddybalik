@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Eddy Balık — Hava, Deniz ve Av Skoru</title>
+<meta name="description" content="Saatlik hava ve deniz verisine göre balık durumu, en verimli saatler ve mera önerileri.">
+<meta name="theme-color" content="#0b1a24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef6fb" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="data.js" defer></script>
+<script src="core.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-ph" role="img" aria-label="Deniz kıyısında olta tutan Eddy"></div>
+    <div class="hero-bar">
+      <img class="logo" src="logo.webp" width="72" height="72" alt="Eddy Balık logosu">
+      <div class="brand"><h1>Eddy Balık</h1><p>🎣 Balıkçı Erdinç'in av tahmin uygulaması</p></div>
+      <button id="btnInstall" class="sm hide" type="button">Yükle</button>
+    </div>
+  </header>
+
+  <div id="banners" aria-live="polite"></div>
+
+  <section class="card" aria-labelledby="hSel">
+    <h2 id="hSel">Nerede, nasıl avlanıyorsun?</h2>
+    <div class="row">
+      <div><label for="selIl">İl</label><select id="selIl"></select></div>
+      <div><label for="selSpot">Nokta</label><select id="selSpot"></select></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button id="btnGeo" type="button">📍 Konumumu kullan</button>
+      <button id="btnFav" type="button">★ Bu noktayı favoriye ekle</button>
+    </div>
+    <label style="margin-top:10px">Su türü</label>
+    <div class="seg" id="segWater" role="group" aria-label="Su türü">
+      <button type="button" data-w="deniz">Deniz</button>
+      <button type="button" data-w="gol">Göl / Baraj</button>
+      <button type="button" data-w="nehir">Nehir</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <div><label for="selMethod">Av yöntemi</label><select id="selMethod"></select></div>
+      <div><label for="selSpecies">Balık türü</label><select id="selSpecies"></select></div>
+    </div>
+    <p class="muted" id="locLabel" style="margin:8px 0 0"></p>
+  </section>
+
+  <div class="tabs" id="dayTabs" role="tablist" aria-label="Gün seç"></div>
+
+  <section class="card" aria-labelledby="hNow">
+    <h2 id="hNow">Şu an</h2>
+    <div class="now">
+      <div class="gauge" id="gauge" role="img" aria-label="Av skoru"><div><b id="gScore">–</b><br><span id="gLabel">yükleniyor</span></div></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div id="nowWarn"></div>
+  </section>
+
+  <section class="card hide" id="manual" aria-labelledby="hMan">
+    <h2 id="hMan">Havayı sen gir (isteğe bağlı)</h2>
+    <p class="muted" style="margin:0 0 8px">Canlı hava verisi yok. Dışarıya bakıp seçersen skor buna göre düzelir.</p>
+    <div class="row">
+      <div><label for="mWind">Rüzgâr</label><select id="mWind">
+        <option value="">Bilmiyorum</option><option value="3">Sakin</option><option value="10">Hafif</option>
+        <option value="20">Orta</option><option value="30">Kuvvetli</option><option value="45">Çok kuvvetli</option></select></div>
+      <div><label for="mDir">Rüzgârın geldiği yön</label><select id="mDir">
+        <option value="">Bilmiyorum</option><option value="0">Kuzey</option><option value="45">Kuzeydoğu</option><option value="90">Doğu</option>
+        <option value="135">Güneydoğu</option><option value="180">Güney</option><option value="225">Güneybatı</option>
+        <option value="270">Batı</option><option value="315">Kuzeybatı</option></select></div>
+      <div><label for="mWave">Deniz</label><select id="mWave">
+        <option value="">Bilmiyorum</option><option value="0.1">Düz</option><option value="0.4">Hafif dalgalı</option>
+        <option value="0.9">Dalgalı</option><option value="1.6">Çok dalgalı</option></select></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="hPod">
+    <h2 id="hPod">🏆 Bugünün en iyi meraları</h2>
+    <div id="podium"></div>
+    <details id="moreSpots" class="hide"><summary class="muted" style="cursor:pointer;padding:8px 0">Diğer noktalar</summary><div id="spots"></div></details>
+    <p class="muted" style="margin:8px 0 0">Sıralama rüzgârın kıyıya göre yönüne ve seçtiğin balık/yönteme dayanır. Konumlar ve yönler yaklaşıktır: her noktada "Haritalar'da aç" ile yeri kendin kontrol et.</p>
+  </section>
+
+  <section class="card" aria-labelledby="hBest">
+    <h2 id="hBest">En verimli saatler</h2>
+    <div id="windows"></div>
+    <p class="muted" id="solNote" style="margin:8px 0 0"></p>
+  </section>
+
+  <section class="card" aria-labelledby="hHour">
+    <h2 id="hHour">Saatlik av skoru</h2>
+    <div class="strip" id="strip" tabindex="0" aria-label="Saatlik skorlar, yatay kaydırılır"></div>
+  </section>
+
+  <section class="card" aria-labelledby="hMap">
+    <h2 id="hMap">Harita</h2>
+    <div id="map" role="application" aria-label="Harita"></div>
+    <p class="muted" id="mapNote" style="margin:8px 0 0">Haritaya dokunarak favori nokta ekleyebilirsin.</p>
+  </section>
+
+  <section class="card" aria-labelledby="hFav">
+    <h2 id="hFav">Favori noktalarım</h2>
+    <div id="favs"></div>
+  </section>
+
+  <section class="card" aria-labelledby="hInst" id="installCard">
+    <h2 id="hInst">📲 Telefona uygulama olarak ekle</h2>
+    <p class="muted" style="margin:0 0 8px" id="instHow"></p>
+    <div class="row">
+      <button id="btnInstall2" class="pri" type="button">📲 Uygulamayı yükle</button>
+      <button id="btnShare" type="button">📤 Arkadaşına gönder</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="hNotif">
+    <h2 id="hNotif">Bildirim</h2>
+    <div class="row">
+      <button id="btnNotif" type="button">🔔 Bildirimleri aç</button>
+      <div><label for="selThr">En az skor</label>
+        <select id="selThr"><option value="60">60 (iyi)</option><option value="70">70</option><option value="80">80 (çok iyi)</option></select></div>
+    </div>
+    <p class="muted" id="notifNote" style="margin:8px 0 0"></p>
+  </section>
+
+  <section class="card sponsor hide" id="sponsor" aria-label="Sponsor">
+    <div class="tag">Sponsor</div>
+    <b id="spName"></b>
+    <div class="muted" id="spTag"></div>
+    <div id="spAddr" style="margin-top:6px"></div>
+    <div class="row" style="margin-top:8px">
+      <a class="btn" id="spMaps" target="_blank" rel="noopener">📍 Dükkana git</a>
+      <a class="btn" id="spPhone">📞 Ara</a>
+    </div>
+    <button id="spShowMap" type="button" style="margin-top:8px">🗺 Haritada göster</button>
+    <iframe id="spFrame" class="hide" title="Sponsor dükkan haritası" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:240px;border:0;border-radius:12px;margin-top:8px"></iframe>
+    <a class="btn" id="spLink" target="_blank" rel="noopener sponsored">Siteyi ziyaret et</a>
+  </section>
+
+  <footer>
+    <p><b>Önemli:</b> Skorlar hava, deniz ve ay verisinden hesaplanan bir tahmindir; balık bulacağınızın garantisi değildir. Denize girmeden önce hava durumunu ve yerel yasakları/ölçüleri kontrol edin, güvenliğinizi öncelikleyin.</p>
+    <p>Hava ve deniz verisi: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0). Harita: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıcıları.
+    <a href="privacy.html">Gizlilik politikası</a></p>
+  </footer>
+</div>
+<div class="sbar hide" id="sbar" role="complementary" aria-label="Sponsor">
+  <span class="sb-tag">Sponsor</span>
+  <b class="sb-name" id="sbName"></b>
+  <a class="sb-btn" id="sbMaps" target="_blank" rel="noopener sponsored">📍 Dükkana git</a>
+  <a class="sb-btn" id="sbLink" target="_blank" rel="noopener sponsored">Site</a>
+</div>
+</body>
+</html>
