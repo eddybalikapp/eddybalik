@@ -65,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 
 /* ---- başlık / marka ---- */
 .hero{position:relative;margin:0 -14px 8px;padding:0 0 4px}
-.hero-ph{height:230px;background:linear-gradient(180deg,rgba(11,26,36,0) 55%,rgba(11,26,36,.8)),url(hero.jpg) 60% 30%/cover no-repeat;border-radius:0 0 22px 22px}
+.hero-ph{height:230px;background:linear-gradient(180deg,rgba(11,26,36,0) 70%,rgba(11,26,36,.55)),url(hero.jpg) 55% 40%/cover no-repeat;border-radius:0 0 22px 22px}
 .hero-bar{display:flex;align-items:center;gap:12px;margin:-52px 14px 0;position:relative}
 .logo{width:104px;height:104px;border-radius:50%;flex:0 0 104px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .brand{flex:1;min-width:0;padding-top:34px}
@@ -87,7 +87,7 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:.3px}
   .banner.warn{background:#fff3d6;border-color:#e6c36a;color:#6b4a00}
   .banner.info{background:#e3f1fa;color:var(--mut)}
   .banner.danger{background:#fde4e4;border-color:#e3a0a0;color:#7a1f1f}
-  .hero-ph{background:linear-gradient(180deg,rgba(238,246,251,0) 55%,rgba(238,246,251,.9)),url(hero.jpg) 60% 30%/cover no-repeat}
+  .hero-ph{background:linear-gradient(180deg,rgba(238,246,251,0) 70%,rgba(238,246,251,.6)),url(hero.jpg) 55% 40%/cover no-repeat}
   .pod.first{box-shadow:0 0 0 1px var(--good) inset}
   .hr[aria-current=true]{outline-color:#0b2230}
   button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline-color:#0b2230}

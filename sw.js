@@ -1,6 +1,6 @@
 /* Eddy Balık — service worker: çevrimdışı kabuk + (destekleniyorsa) arka plan kontrolü */
 importScripts("data.js", "core.js");
-const CACHE = "balik-kabuk-v5";
+const CACHE = "balik-kabuk-v6";
 const SHELL = ["./", "index.html", "style.css", "data.js", "core.js", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "logo.webp", "hero.jpg", "privacy.html"];
 
 self.addEventListener("install", (e) => {
