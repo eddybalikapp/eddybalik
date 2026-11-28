@@ -13,7 +13,7 @@
   const dayNames = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
   const fmt = (v, d) => (typeof v === "number" ? v.toFixed(d == null ? 0 : d) : "—");
 
-  let S = Object.assign({ il: "İstanbul", lat: 41.01, lon: 28.98, useGeo: false, place: null, ilce: "", water: "deniz", method: "kiyi", species: "genel", spot: "", day: 0, notif: false, thr: 70, manual: { wind: null, wave: null, dir: null } }, store.get("ba_state", {}));
+  let S = Object.assign({ il: "İstanbul", lat: 41.01, lon: 28.98, useGeo: false, place: null, ilce: "", night: false, water: "deniz", method: "kiyi", species: "genel", spot: "", day: 0, notif: false, thr: 70, manual: { wind: null, wave: null, dir: null } }, store.get("ba_state", {}));
   let favs = store.get("ba_favs", []);
   let data = null, days = null, mode = "live", cacheTs = null, deferredInstall = null;
   let loadErr = "", map = null, layer = null, mapOk = null, pendingLatLng = null;
@@ -128,11 +128,14 @@
       try { data = await withTimeout(C.fetchWeather(c.lat, c.lon, S.water), 10000); }
       catch (e1) { await new Promise((r) => setTimeout(r, 1200)); data = await withTimeout(C.fetchWeather(c.lat, c.lon, S.water), 10000); }
       mode = "live"; cacheTs = Date.now();
-      store.set("ba_cache", { key, ts: cacheTs, data });
+      try { snapForecast(key, data); } catch (_) {}
+      const cm = store.get("ba_cache2", {}); cm[key] = { ts: cacheTs, data };
+      Object.keys(cm).sort((x, y) => cm[y].ts - cm[x].ts).slice(3).forEach((k) => delete cm[k]);
+      store.set("ba_cache2", cm);
     } catch (e) {
       loadErr = String((e && e.message) || e).slice(0, 120);
-      const ch = store.get("ba_cache", null);
-      if (ch && ch.key === key && Date.now() - ch.ts < 12 * 3600e3) { data = ch.data; mode = "cache"; cacheTs = ch.ts; }
+      const ch = (store.get("ba_cache2", {}) || {})[key];
+      if (ch && Date.now() - ch.ts < 24 * 3600e3) { data = ch.data; mode = "cache"; cacheTs = ch.ts; }
       else { data = estimate(c); mode = "estimate"; cacheTs = Date.now(); }
     }
     recompute();
@@ -217,6 +220,7 @@
       sp.append(n);
     });
 
+    renderDecision(); renderWeek(); renderCheck(); renderLog(); renderWindy(); renderForecastCheck();
     renderPodium(day); renderFavs(); renderSponsor(); renderNotif(); renderMap(day);
     if (isToday && mode === "live") checkNotify(day, now);
   }
@@ -303,6 +307,8 @@
     if (!s.enabled) { box.classList.add("hide"); $("sbar").classList.add("hide"); return; }
     box.classList.remove("hide");
     $("spName").textContent = s.name; $("spTag").textContent = s.tagline; $("spAddr").textContent = s.address || "";
+    const spn = (D.SPECIES.find((x) => x.id === S.species) || {}).name, mtn = (D.METHODS.find((x) => x.id === S.method) || {}).name;
+    $("spGear").textContent = "Sponsor önerisi: " + (spn && mtn ? spn + " · " + mtn + " için " : "") + "uygun takımı dükkâna sorabilirsin.";
     $("spLink").href = s.url + s.utm;
     $("spMaps").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.name + " " + s.address);
     $("spPhone").href = "tel:" + (s.phone || "").replace(/\s/g, "");
@@ -395,6 +401,242 @@
     try { new Notification("Verimli saat yaklaşıyor 🎣", { body, icon: "icon-192.png" }); } catch (e) { /* yok */ }
   }
 
+  // ---------- bugün gitmeli miyim? + 7 günlük ----------
+  function dayShort(d, i, now) {
+    const [y, m, dd] = d.date.split("-").map(Number);
+    const wd = dayNames[new Date(Date.UTC(y, m - 1, dd)).getUTCDay()];
+    if (d.date === now.date) return "Bugün";
+    if (d.date === ymd(new Date(Date.now() + 86400000), data.tzOffsetSec)) return "Yarın";
+    return wd + " " + dd;
+  }
+  const bestOf = (d) => d.windows.slice().sort((a, b) => b.avg - a.avg)[0];
+  function renderDecision() {
+    const box = $("decision"); clear(box);
+    if (!days || !days.length) { box.classList.add("hide"); return; }
+    const now = nowIndexInfo();
+    const today = days.find((d) => d.date === now.date);
+    const ranked = days.map((d, i) => ({ d, i, b: bestOf(d) })).filter((x) => x.b).sort((a, b) => b.b.avg - a.b.avg);
+    const bestDay = ranked[0];
+    let icon = "🟡", cls = "mid", title = "", sub = "";
+    const upcoming = today ? today.hours.filter((h) => h.hour >= now.hour) : [];
+    const warns = [...new Set(upcoming.flatMap((h) => h.warn || []))];
+    const wins = today ? today.windows.filter((w) => w.to > now.hour).sort((a, b) => b.avg - a.avg) : [];
+    const bw = wins[0];
+    const hh = (w) => pad(w.from) + "–" + pad(w.to % 24);
+    const other = bestDay && (!today || bestDay.d.date !== today.date) ? dayShort(bestDay.d, bestDay.i, now) + " (" + hh(bestDay.b) + ", skor " + bestDay.b.avg + ")" : "";
+    if (warns.length) {
+      icon = "⛔"; cls = "bad"; title = "Bugün risk var, gitmeni önermem";
+      sub = warns[0] + "." + (other ? " Daha uygun gün: " + other + "." : "");
+    } else if (!bw) {
+      icon = "🌙"; cls = "mid"; title = "Bugünün verimli saatleri geçti";
+      sub = other ? "En iyi gün: " + other + "." : "Yarın tekrar bak.";
+    } else if (bw.avg >= 60) {
+      icon = "✅"; cls = "good"; title = "Bugün git";
+      sub = "En iyi saat " + hh(bw) + " · skor " + bw.avg + " (" + C.label(bw.avg) + ")." + (other && bestDay.b.avg > bw.avg + 5 ? " Daha iyisi: " + other + "." : "");
+    } else if (bw.avg >= 45) {
+      icon = "🟡"; cls = "mid"; title = "Bugün orta, istersen dene";
+      sub = "En iyi saat " + hh(bw) + " · skor " + bw.avg + "." + (other ? " Daha iyi gün: " + other + "." : "");
+    } else {
+      icon = "🔴"; cls = "bad"; title = "Bugün zayıf";
+      sub = "En iyi saat " + hh(bw) + " · skor " + bw.avg + "." + (other ? " En iyi gün: " + other + "." : "");
+    }
+    box.className = "card decision " + cls;
+    box.append(el("div", { class: "dec-ico", text: icon }), el("div", { class: "dec-body" }, [el("b", { text: title }), el("div", { text: sub })]));
+    if (mode === "estimate") box.querySelector(".dec-body").append(el("small", { text: "Tahmin modu: rüzgâr ve dalga bilinmiyor, kesin değil." }));
+  }
+  function renderWeek() {
+    const box = $("week"); clear(box);
+    if (!days || !days.length) return;
+    const now = nowIndexInfo();
+    days.slice(0, 7).forEach((d, i) => {
+      const b = bestOf(d); if (!b) return;
+      const risky = d.hours.some((h) => h.warn && h.warn.length);
+      const cell = el("button", { type: "button", role: "listitem", class: "wk" + (i === S.day ? " sel" : ""),
+        "aria-label": dayShort(d, i, now) + (risky ? ", fırtına veya yüksek dalga riski" : "") + ", en iyi saat " + pad(b.from) + " ile " + pad(b.to % 24) + " arası, skor " + b.avg,
+        onclick: () => { S.day = i; save(); render(); } }, [
+        el("span", { class: "wd", text: dayShort(d, i, now) }),
+        el("span", { class: "pill", style: "background:" + colorOf(b.avg), text: String(b.avg) }),
+        el("small", { text: pad(b.from) + "–" + pad(b.to % 24) }),
+        el("small", { class: "unc", text: risky ? "⚠ risk" : (i >= 3 ? "tahmin" : "") })
+      ]);
+      if (risky) cell.classList.add("risk");
+      box.append(cell);
+    });
+  }
+
+  // ---------- hazırlık / güvenlik listesi ----------
+  const CHECK_ITEMS = [
+    ["vest", "Can yeleği / şamandıra (kayalık ve tekne için şart)"],
+    ["tell", "Birine nereye gittiğini ve ne zaman döneceğini haber ver"],
+    ["phone", "Telefon şarjı dolu, yanında powerbank"],
+    ["size", "Av yasağı ve balık boyu sınırlarını kontrol et"],
+    ["water", "Su, yiyecek ve hava şartına uygun kıyafet"],
+    ["light", "El feneri / kafa lambası (alacakaranlık ve gece için)"],
+    ["trash", "Çöp torbası: mera temiz kalsın"]
+  ];
+  function renderCheck() {
+    const now = nowIndexInfo();
+    let st = store.get("ba_check", null);
+    if (!st || st.date !== now.date) st = { date: now.date, done: {} };
+    const w = $("checkWarn"); clear(w);
+    const day = days && days.find((d) => d.date === now.date);
+    if (day) {
+      const up = day.hours.filter((h) => h.hour >= now.hour);
+      [...new Set(up.flatMap((h) => h.warn || []))].forEach((m) => w.append(el("div", { class: "banner danger", text: "⚠ " + m + ". Kayalıklara ve açık yerlere çıkma." })));
+      const dark = up.some((h) => h.hour >= Math.ceil(day.sunset) + 0 || h.hour < Math.floor(day.sunrise));
+      if (dark && !st.done.light) w.append(el("div", { class: "banner info", text: "Bugünün saatleri karanlığa denk geliyor: fener şart." }));
+    }
+    const box = $("checkList"); clear(box);
+    CHECK_ITEMS.forEach(([id, text]) => {
+      const cb = el("input", { type: "checkbox", id: "ck_" + id });
+      cb.checked = !!st.done[id];
+      cb.addEventListener("change", () => { st.done[id] = cb.checked; store.set("ba_check", st); renderCheck(); });
+      box.append(el("label", { class: "ck", for: "ck_" + id }, [cb, el("span", { text })]));
+    });
+    store.set("ba_check", st);
+  }
+
+  // ---------- Windy bağlantısı ----------
+  function renderWindy() {
+    const c = coords(), pos = c.lat.toFixed(3) + "," + c.lon.toFixed(3) + ",9";
+    $("wdWind").href = "https://www.windy.com/?wind," + pos;
+    $("wdWave").href = "https://www.windy.com/?waves," + pos;
+    $("wdWave").classList.toggle("hide", S.water !== "deniz");
+  }
+
+  // ---------- tahmin ile gerçekleşen karşılaştırması ----------
+  // Her gün yarının saatlik rüzgâr/dalga tahmini telefonda saklanır; ertesi gün aynı günün
+  // modeldeki gerçekleşen (analiz) değerleriyle kıyaslanır. İstasyon ölçümü DEĞİLDİR.
+  const WB_NAME = ["Sakin", "Hafif", "Orta", "Kuvvetli"], WS_NAME = ["Düz", "Dalgalı", "Çok dalgalı"];
+  const windBand = (v) => v < 10 ? 0 : v < 20 ? 1 : v < 35 ? 2 : 3;
+  const waveBand = (v) => v < 0.3 ? 0 : v < 1 ? 1 : 2;
+  const mean = (a) => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+  function dayVals(d, date, arr) {
+    const out = [];
+    d.times.forEach((t, i) => { if (t.slice(0, 10) === date && typeof arr[i] === "number") out.push(arr[i]); });
+    return out;
+  }
+  function snapForecast(key, d) {
+    const now = nowIndexInfo(), tom = ymd(new Date(Date.now() + 86400000), d.tzOffsetSec);
+    const all = store.get("ba_fc", {}); const k = all[key] || (all[key] = {});
+    if (!k[tom]) {
+      const w = dayVals(d, tom, d.wind);
+      if (w.length >= 20) k[tom] = { w: Math.round(mean(w) * 10) / 10, wx: Math.round(Math.max(...w) * 10) / 10, v: d.wave ? (dayVals(d, tom, d.wave).length ? Math.round(mean(dayVals(d, tom, d.wave)) * 100) / 100 : null) : null, at: Date.now() };
+    }
+    Object.keys(k).filter((x) => x < now.date && Date.now() - (k[x].at || 0) > 10 * 86400000).forEach((x) => delete k[x]);
+    Object.keys(all).sort((a, b) => Math.max(0, ...Object.values(all[b]).map((x) => x.at || 0)) - Math.max(0, ...Object.values(all[a]).map((x) => x.at || 0))).slice(4).forEach((x) => delete all[x]);
+    store.set("ba_fc", all);
+  }
+  function renderForecastCheck() {
+    const box = $("fcBody"); clear(box);
+    const c = coords(), key = [c.lat.toFixed(3), c.lon.toFixed(3), S.water].join("|");
+    const now = nowIndexInfo(), yest = ymd(new Date(Date.now() - 86400000), data.tzOffsetSec);
+    const res = store.get("ba_fcres", []);
+    const saved = (store.get("ba_fc", {})[key] || {})[yest];
+    if (mode === "live" && saved && !res.some((r) => r.date === yest && r.key === key)) {
+      const w = dayVals(data, yest, data.wind);
+      if (w.length >= 20) {
+        const v = data.wave ? dayVals(data, yest, data.wave) : [];
+        res.unshift({ date: yest, key, place: c.label, fw: saved.w, aw: Math.round(mean(w) * 10) / 10, fv: saved.v, av: v.length ? Math.round(mean(v) * 100) / 100 : null });
+        store.set("ba_fcres", res.slice(0, 60));
+      }
+    }
+    const mine = res.filter((r) => r.key === key);
+    if (!mine.length) {
+      box.append(el("div", { text: "Veri toplanıyor. Uygulamayı her gün açtığında yarının tahmini saklanır, ertesi gün gerçekleşenle kıyaslanır. İlk karşılaştırma yarın görünür." }));
+      box.append(el("small", { text: "Bu karşılaştırma modelin kendi analizidir, istasyon ölçümü değildir." }));
+      return;
+    }
+    const r = mine[0], dw = r.aw - r.fw;
+    const dd = r.date.split("-"); const ds = +dd[2] + "." + +dd[1];
+    box.append(el("div", { class: "fc-big", text: ds + " günü ort. rüzgâr: tahmin " + fmt(r.fw, 1) + ", gerçekleşen " + fmt(r.aw, 1) + " km/s (" + (dw >= 0 ? "+" : "") + fmt(dw, 1) + ")" }));
+    if (r.fv != null && r.av != null) box.append(el("div", { text: "Ort. dalga: tahmin " + fmt(r.fv, 1) + ", gerçekleşen " + fmt(r.av, 1) + " m" }));
+    const errs = mine.map((x) => Math.abs(x.aw - x.fw));
+    if (mine.length >= 2) box.append(el("div", { text: "Son " + mine.length + " gün: rüzgâr tahmini ortalama ±" + fmt(mean(errs), 1) + " km/s saptı." }));
+    else box.append(el("div", { text: "Tek gün var; birkaç gün biriktikçe ortalama sapma görünür." }));
+    box.append(el("small", { text: "Model analizi ile karşılaştırma; istasyon ölçümü değildir. Günlük ortalamadır, saatlik sapma daha büyük olabilir." }));
+  }
+
+  // ---------- balık günlüğü ----------
+  const getLog = () => store.get("ba_log", []);
+  const setLog = (l) => store.set("ba_log", l.slice(0, 500));
+  function logAuto() {
+    const now = nowIndexInfo();
+    const day = days && days.find((d) => d.date === now.date);
+    const h = day && (day.hours.find((x) => x.hour === now.hour) || day.hours[0]);
+    return h ? { score: h.score, wind: h.wind, wave: h.wave, seaT: h.seaT, mode } : { score: null, wind: null, wave: null, seaT: null, mode };
+  }
+  function openLogForm() {
+    const sp = $("lgSpecies"); clear(sp);
+    sp.append(el("option", { value: "", text: "— Tutamadım —" }));
+    D.SPECIES.filter((x) => x.water.includes(S.water) && x.id !== "genel").forEach((x) => sp.append(el("option", { value: x.name, text: x.name })));
+    sp.append(el("option", { value: "Karışık / diğer", text: "Karışık / diğer" }));
+    sp.value = ""; $("lgCount").value = "0"; $("lgBait").value = ""; $("lgNote").value = ""; $("lgWind").value = ""; $("lgSea").value = ""; $("lgSeaBox").classList.toggle("hide", S.water !== "deniz");
+    const a = logAuto();
+    $("lgAuto").textContent = "Otomatik eklenecek: " + coords().label + (a.score != null ? " · şu anki skor " + a.score + (a.wind != null ? " · rüzgâr " + fmt(a.wind) + " km/s" : "") + (a.seaT != null ? " · su " + fmt(a.seaT) + " °C" : "") : "") + (a.mode === "estimate" ? " (tahmin verisi)" : "");
+    $("logForm").classList.remove("hide"); $("btnLogOpen").classList.add("hide");
+  }
+  function saveLog() {
+    const a = logAuto(), cnt = Math.max(0, Math.min(999, parseInt($("lgCount").value, 10) || 0));
+    const sp = $("lgSpecies").value;
+    const rec = { id: Date.now().toString(36), ts: Date.now(), place: coords().label, species: sp, count: sp ? Math.max(cnt, 1) : 0,
+      bait: $("lgBait").value.trim().slice(0, 60), note: $("lgNote").value.trim().slice(0, 120), score: a.score, wind: a.wind, wave: a.wave, seaT: a.seaT, est: a.mode === "estimate",
+      ow: $("lgWind").value === "" ? null : +$("lgWind").value, os: S.water === "deniz" && $("lgSea").value !== "" ? +$("lgSea").value : null };
+    const l = getLog(); l.unshift(rec); setLog(l);
+    $("logForm").classList.add("hide"); $("btnLogOpen").classList.remove("hide");
+    renderLog();
+  }
+  function renderLog() {
+    const l = getLog(), box = $("logList"), sm = $("logSummary"); clear(box); clear(sm);
+    if (!l.length) { sm.textContent = "Henüz kayıt yok. İlk çıkışından sonra ekle; zamanla skorun senin için ne kadar tuttuğunu göreceksin."; return; }
+    const total = l.reduce((s, x) => s + (x.count || 0), 0);
+    sm.append(el("div", { text: l.length + " çıkış · toplam " + total + " balık" }));
+    const hi = l.filter((x) => x.score != null && !x.est && x.score >= 70), lo = l.filter((x) => x.score != null && !x.est && x.score < 70);
+    const avg = (a) => a.length ? (a.reduce((s, x) => s + (x.count || 0), 0) / a.length).toFixed(1) : null;
+    if (hi.length >= 2 && lo.length >= 2) sm.append(el("div", { text: "Skor 70 ve üstünde çıkış başına " + avg(hi) + " balık (" + hi.length + " çıkış), altında " + avg(lo) + " (" + lo.length + " çıkış). Az veri, kesin sonuç değil." }));
+    else sm.append(el("div", { text: "Skor ile sonucu kıyaslamak için skor 70 üstü ve altı en az 2'şer çıkış gerekir." }));
+    const hit = (arr, fcB, obsK) => { let ok = 0, near = 0, bad = 0; arr.forEach((x) => { const d = Math.abs(fcB(x) - x[obsK]); if (d === 0) ok++; else if (d === 1) near++; else bad++; }); return { ok, near, bad, n: arr.length }; };
+    const wl = l.filter((x) => x.ow != null && x.wind != null && !x.est);
+    const sl = l.filter((x) => x.os != null && x.wave != null && !x.est);
+    const txt = (h, what) => what + " tahmini " + h.n + " kayıtta: " + h.ok + " tuttu, " + h.near + " bir kademe saptı, " + h.bad + " tutmadı.";
+    if (wl.length) sm.append(el("div", { text: txt(hit(wl, (x) => windBand(x.wind), "ow"), "Rüzgâr") }));
+    if (sl.length) sm.append(el("div", { text: txt(hit(sl, (x) => waveBand(x.wave), "os"), "Dalga") }));
+    if (!wl.length && !sl.length) sm.append(el("div", { text: "İpucu: kayıt eklerken 'gerçekte nasıldı' alanını seçersen tahminin ne kadar tuttuğunu burada görürsün." }));
+    l.slice(0, 10).forEach((x) => {
+      const d = new Date(x.ts).toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+      box.append(el("div", { class: "lg" }, [
+        el("div", { class: "lg-b" }, [el("b", { text: d + " · " + x.place }), el("small", { text: (x.count ? x.count + " × " + x.species : "Tutamadım") + (x.score != null ? " · skor " + x.score : "") + (x.ow != null ? " · rüzgâr " + WB_NAME[x.ow].toLowerCase() : "") + (x.os != null ? " · deniz " + WS_NAME[x.os].toLowerCase() : "") + (x.bait ? " · " + x.bait : "") + (x.note ? " · " + x.note : "") })]),
+        el("button", { type: "button", class: "sm", "aria-label": "Kaydı sil", text: "🗑", onclick: () => { if (confirm("Bu kayıt silinsin mi?")) { setLog(getLog().filter((y) => y.id !== x.id)); renderLog(); } } })
+      ]));
+    });
+    if (l.length > 10) box.append(el("p", { class: "muted", text: "Son 10 kayıt gösteriliyor. Tamamı yedek dosyasında." }));
+  }
+  function exportLog() {
+    const blob = new Blob([JSON.stringify({ app: "eddybalik", ver: 1, log: getLog() }, null, 1)], { type: "application/json" });
+    const a = el("a", { href: URL.createObjectURL(blob), download: "eddybalik-gunluk-" + new Date().toISOString().slice(0, 10) + ".json" });
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function importLog(file) {
+    const fr = new FileReader();
+    fr.onload = () => {
+      try {
+        const j = JSON.parse(fr.result), inc = Array.isArray(j) ? j : j.log;
+        if (!Array.isArray(inc)) throw new Error("biçim");
+        const have = new Set(getLog().map((x) => x.id));
+        const add = inc.filter((x) => x && x.id && x.ts && !have.has(x.id)).map((x) => ({ id: String(x.id), ts: +x.ts, place: String(x.place || "").slice(0, 60), species: String(x.species || "").slice(0, 40), count: Math.max(0, Math.min(999, +x.count || 0)), bait: String(x.bait || "").slice(0, 60), note: String(x.note || "").slice(0, 120), score: x.score == null ? null : +x.score, wind: x.wind == null ? null : +x.wind, wave: x.wave == null ? null : +x.wave, seaT: x.seaT == null ? null : +x.seaT, est: !!x.est, ow: x.ow == null ? null : Math.max(0, Math.min(3, +x.ow || 0)), os: x.os == null ? null : Math.max(0, Math.min(2, +x.os || 0)) }));
+        setLog(getLog().concat(add).sort((a, b) => b.ts - a.ts));
+        renderLog(); banner("info", add.length + " kayıt yedekten eklendi.");
+      } catch (e) { banner("warn", "Yedek dosyası okunamadı."); }
+    };
+    fr.readAsText(file);
+  }
+
+  // ---------- gece modu ----------
+  function applyNight() {
+    document.documentElement.dataset.night = S.night ? "1" : "";
+    $("btnNight").setAttribute("aria-pressed", String(!!S.night));
+  }
+
   // ---------- yer arama (ilçe / mahalle / köy) ----------
   async function searchPlace() {
     const q = $("placeQ").value.trim(), box = $("placeRes"); clear(box);
@@ -421,6 +663,14 @@
 
   // ---------- olaylar ----------
   function bind() {
+    applyNight();
+    $("btnNight").addEventListener("click", () => { S.night = !S.night; applyNight(); save(); });
+    $("btnLogOpen").addEventListener("click", openLogForm);
+    $("lgCancel").addEventListener("click", () => { $("logForm").classList.add("hide"); $("btnLogOpen").classList.remove("hide"); });
+    $("lgSave").addEventListener("click", saveLog);
+    $("logExport").addEventListener("click", exportLog);
+    $("logImport").addEventListener("click", () => $("logFile").click());
+    $("logFile").addEventListener("change", (e) => { if (e.target.files[0]) importLog(e.target.files[0]); e.target.value = ""; });
     $("btnPlace").addEventListener("click", searchPlace);
     $("placeQ").addEventListener("keydown", (e) => { if (e.key === "Enter") searchPlace(); });
     $("selIl").addEventListener("change", (e) => {

@@ -1,6 +1,6 @@
 /* Eddy Balık — service worker: çevrimdışı kabuk + (destekleniyorsa) arka plan kontrolü */
 importScripts("data.js", "districts.js", "core.js");
-const CACHE = "balik-kabuk-v7";
+const CACHE = "balik-kabuk-v9";
 const SHELL = ["./", "index.html", "style.css", "data.js", "districts.js", "core.js", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "logo.webp", "hero.jpg", "privacy.html"];
 
 self.addEventListener("install", (e) => {
@@ -27,6 +27,7 @@ async function checkAndNotify() {
   const D = self.BA_DATA, C = self.BA_CORE;
   let lat = S.lat, lon = S.lon, label = S.useGeo ? "Konumum" : S.il;
   if (!S.useGeo) { const p = D.PROVINCES.find((x) => x[0] === S.il); if (p) { lat = p[1]; lon = p[2]; } }
+  if (S.place && !S.spot) { lat = S.place.lat; lon = S.place.lon; label = S.place.name; }
   if (S.spot && S.spot.startsWith("f:")) { const f = (favs || []).find((x) => x.id === S.spot.slice(2)); if (f) { lat = f.lat; lon = f.lng; label = f.name; } }
   if (S.spot && S.spot.startsWith("p:")) { const sp = (D.SPOTS[S.il] || [])[+S.spot.slice(2)]; if (sp) { lat = sp.lat; lon = sp.lng; label = sp.name; } }
   const data = await C.fetchWeather(lat, lon, S.water);

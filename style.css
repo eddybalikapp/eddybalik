@@ -11,7 +11,7 @@ h2{font-size:15px;margin:0 0 8px;color:var(--acc);letter-spacing:.2px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row>*{flex:1 1 140px;min-width:0}
 label{display:block;font-size:12px;color:var(--mut);margin:0 0 3px}
-select,input[type=text],button{font:inherit;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
+select,input[type=text],input[type=number],button{font:inherit;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
 button{cursor:pointer;min-height:44px}
 button.pri{background:var(--acc);color:#04202c;border-color:var(--acc);font-weight:600}
 button.sm{width:auto;min-height:36px;padding:6px 10px;font-size:14px}
@@ -96,3 +96,46 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:.3px}
 #placeRes{margin-top:6px}
 #placeRes .res{display:flex;flex-direction:column;align-items:flex-start;text-align:left;margin:4px 0;gap:0}
 #placeRes .res small{color:var(--mut);font-size:12px}
+
+/* ---- karar kartı ---- */
+.decision{display:flex;gap:12px;align-items:center;border-width:2px}
+.decision.good{border-color:var(--good)}.decision.mid{border-color:var(--mid)}.decision.bad{border-color:var(--bad)}
+.dec-ico{font-size:34px;line-height:1;flex:0 0 auto}
+.dec-body b{display:block;font-size:18px;margin-bottom:2px}
+.dec-body small{display:block;color:var(--mut);margin-top:4px}
+/* ---- 7 günlük şerit ---- */
+.week{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}
+.wk{flex:0 0 66px;width:66px;min-height:92px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;scroll-snap-align:start}
+.wk.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.wk .wd{font-size:12px;color:var(--mut)}
+.wk small{font-size:11px;color:var(--mut)}
+.wk .unc{font-style:italic;min-height:13px}
+/* ---- kontrol listesi / günlük ---- */
+label.ck{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px;margin:0;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+label.ck:first-child{border-top:0}
+label.ck input{flex:0 0 22px;width:22px;height:22px;margin-top:1px;accent-color:var(--acc)}
+.lg{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.lg-b{min-width:0}.lg-b small{display:block;color:var(--mut)}
+.lg .sm{flex:0 0 auto}
+/* ---- gece modu (kırmızı, gözü kamaştırmaz) ---- */
+html[data-night="1"]{--bg:#120505;--card:#1d0a0a;--card2:#2a1010;--ink:#ff8a80;--mut:#c0605a;--line:#4a1a1a;--track:#3a1414;--acc:#ff5252;
+  --good:#ff8a65;--ok:#ff8a65;--mid:#d9534f;--weak:#c0392b;--bad:#a82020}
+html[data-night="1"] body,html[data-night="1"] .card,html[data-night="1"] .sbar{background-color:var(--bg)}
+html[data-night="1"] .card,html[data-night="1"] .sbar{background:var(--card)}
+html[data-night="1"] button.pri,html[data-night="1"] .tabs button[aria-selected=true],html[data-night="1"] .seg button[aria-pressed=true],html[data-night="1"] .sb-btn,html[data-night="1"] .sponsor a.btn{color:#1a0505}
+html[data-night="1"] .pill,html[data-night="1"] .hr,html[data-night="1"] .rank,html[data-night="1"] .rk{color:#1a0505}
+html[data-night="1"] .hero-ph,html[data-night="1"] .logo{filter:brightness(.45) sepia(1) hue-rotate(-35deg) saturate(2.5)}
+html[data-night="1"] .leaflet-tile-pane{filter:brightness(.45) sepia(1) hue-rotate(-35deg) saturate(2.5)}
+html[data-night="1"] .banner.warn,html[data-night="1"] .banner.info,html[data-night="1"] .banner.danger{background:#2a1010;border-color:#6a2020;color:#ff8a80}
+html[data-night="1"] #btnNight{background:var(--acc);color:#1a0505;border-color:var(--acc)}
+
+.wk.risk{border-color:var(--bad)}
+.wk.risk .unc{color:var(--bad);font-style:normal;font-weight:700}
+
+html[data-night="1"] .pill,html[data-night="1"] .hr,html[data-night="1"] .gauge,html[data-night="1"] .rank,html[data-night="1"] .rk{filter:grayscale(1) sepia(1) hue-rotate(-50deg) saturate(6) brightness(.6)}
+html[data-night="1"] .gauge>div{filter:none}
+html[data-night="1"] .sb-btn+.sb-btn{color:var(--ink)}
+
+a.btn2{display:block;text-align:center;text-decoration:none;padding:10px;border-radius:10px;background:var(--card2,#12303f);border:1px solid var(--line);color:var(--ink);font-weight:600;min-height:44px;box-sizing:border-box}
+#fcBody .fc-big{color:var(--ink);font-weight:700}
+#fcBody div+div{margin-top:6px}

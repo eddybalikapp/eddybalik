@@ -25,11 +25,14 @@
     <div class="hero-bar">
       <img class="logo" src="logo.webp" width="72" height="72" alt="Eddy Balık logosu">
       <div class="brand"><h1>Eddy Balık</h1><p>🎣 Balıkçı Erdinç'in av tahmin uygulaması</p></div>
+      <button id="btnNight" class="sm" type="button" aria-pressed="false" title="Gece modu (kırmızı ekran)">🌙</button>
       <button id="btnInstall" class="sm hide" type="button">Yükle</button>
     </div>
   </header>
 
   <div id="banners" aria-live="polite"></div>
+
+  <section class="card decision hide" id="decision" aria-live="polite" aria-label="Bugün gitmeli miyim?"></section>
 
   <section class="card" aria-labelledby="hSel">
     <h2 id="hSel">Nerede, nasıl avlanıyorsun?</h2>
@@ -63,6 +66,12 @@
     <p class="muted" id="locLabel" style="margin:8px 0 0"></p>
   </section>
 
+  <section class="card" aria-labelledby="hWeek" id="weekCard">
+    <h2 id="hWeek">📅 7 günlük görünüm</h2>
+    <div class="week" id="week" role="list"></div>
+    <p class="muted" style="margin:6px 0 0" id="weekNote">Güne dokununca ayrıntısı açılır. Uzak günlerin hava tahmini daha belirsizdir.</p>
+  </section>
+
   <div class="tabs" id="dayTabs" role="tablist" aria-label="Gün seç"></div>
 
   <section class="card" aria-labelledby="hNow">
@@ -72,6 +81,16 @@
       <div class="stats" id="stats"></div>
     </div>
     <div id="nowWarn"></div>
+    <div class="row" style="margin-top:10px" id="windyRow">
+      <a class="btn2" id="wdWind" href="https://www.windy.com/" target="_blank" rel="noopener">🌬 Rüzgâr haritası (Windy)</a>
+      <a class="btn2" id="wdWave" href="https://www.windy.com/" target="_blank" rel="noopener">🌊 Dalga haritası (Windy)</a>
+    </div>
+    <p class="muted" style="margin:6px 0 0">Windy'e geçer; uygulamadan çıkar, geri dönebilirsin.</p>
+  </section>
+
+  <section class="card" aria-labelledby="hFc" id="fcCard">
+    <h2 id="hFc">Dünkü tahmin ile gerçekleşen</h2>
+    <div id="fcBody" class="muted"></div>
   </section>
 
   <section class="card hide" id="manual" aria-labelledby="hMan">
@@ -129,6 +148,42 @@
     </div>
   </section>
 
+  <section class="card" aria-labelledby="hCheck" id="checkCard">
+    <h2 id="hCheck">🧰 Çıkmadan önce kontrol</h2>
+    <div id="checkWarn"></div>
+    <div id="checkList"></div>
+    <p class="muted" style="margin:6px 0 0">Liste her gün sıfırlanır. Güvenliğin balıktan önce gelir.</p>
+  </section>
+
+  <section class="card" aria-labelledby="hLog" id="journal">
+    <h2 id="hLog">📒 Balık günlüğüm</h2>
+    <p class="muted" style="margin:0 0 8px">Kayıtlar yalnızca bu telefonda saklanır, kimseye gönderilmez.</p>
+    <button id="btnLogOpen" class="pri" type="button">+ Av kaydı ekle</button>
+    <div id="logForm" class="hide" style="margin-top:8px">
+      <div class="row">
+        <div><label for="lgSpecies">Tuttuğun balık</label><select id="lgSpecies"></select></div>
+        <div><label for="lgCount">Adet</label><input id="lgCount" type="number" min="0" max="999" value="1" inputmode="numeric"></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div><label for="lgWind">Rüzgâr gerçekte nasıldı?</label><select id="lgWind"><option value="">— Seçme —</option><option value="0">Sakin</option><option value="1">Hafif</option><option value="2">Orta</option><option value="3">Kuvvetli</option></select></div>
+        <div id="lgSeaBox"><label for="lgSea">Deniz gerçekte nasıldı?</label><select id="lgSea"><option value="">— Seçme —</option><option value="0">Düz</option><option value="1">Dalgalı</option><option value="2">Çok dalgalı</option></select></div>
+      </div>
+      <label for="lgBait" style="margin-top:8px">Yem / takım</label>
+      <input id="lgBait" type="text" maxlength="60" placeholder="örn. silikon, canlı karides">
+      <label for="lgNote" style="margin-top:8px">Not</label>
+      <input id="lgNote" type="text" maxlength="120" placeholder="örn. sabah erken, rüzgâr kesildi">
+      <p class="muted" id="lgAuto" style="margin:8px 0"></p>
+      <div class="row"><button id="lgSave" class="pri" type="button">Kaydet</button><button id="lgCancel" type="button">Vazgeç</button></div>
+    </div>
+    <div id="logSummary" class="muted" style="margin-top:10px"></div>
+    <div id="logList"></div>
+    <div class="row" style="margin-top:8px">
+      <button id="logExport" type="button">⬇ Yedeği indir</button>
+      <button id="logImport" type="button">⬆ Yedekten yükle</button>
+      <input id="logFile" type="file" accept="application/json,.json" class="hide">
+    </div>
+  </section>
+
   <section class="card" aria-labelledby="hNotif">
     <h2 id="hNotif">Bildirim</h2>
     <div class="row">
@@ -143,6 +198,7 @@
     <div class="tag">Sponsor</div>
     <b id="spName"></b>
     <div class="muted" id="spTag"></div>
+    <p id="spGear" style="margin:8px 0 0"></p>
     <div id="spAddr" style="margin-top:6px"></div>
     <div class="row" style="margin-top:8px">
       <a class="btn" id="spMaps" target="_blank" rel="noopener">📍 Dükkana git</a>

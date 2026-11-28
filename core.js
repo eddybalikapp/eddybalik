@@ -226,7 +226,7 @@
 
   async function fetchMarine(lat, lon) {
     const q = (la, lo) => MR + "?latitude=" + la.toFixed(3) + "&longitude=" + lo.toFixed(3) +
-      "&hourly=wave_height,sea_surface_temperature&timezone=auto&forecast_days=5&past_days=1";
+      "&hourly=wave_height,sea_surface_temperature&timezone=auto&forecast_days=7&past_days=1";
     const tryPt = async (la, lo) => { try { const j = await getJSON(q(la, lo)); return hasNums(j.hourly && j.hourly.wave_height) ? { j, la, lo } : null; } catch (e) { return null; } };
     let hit = await tryPt(lat, lon);
     if (hit) return { hourly: hit.j.hourly, moved: 0 };
@@ -243,7 +243,7 @@
   async function fetchWeather(lat, lon, water) {
     const fcUrl = FC + "?latitude=" + lat.toFixed(4) + "&longitude=" + lon.toFixed(4) +
       "&hourly=temperature_2m,precipitation,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code" +
-      "&daily=sunrise,sunset&wind_speed_unit=kmh&timezone=auto&forecast_days=5&past_days=1";
+      "&daily=sunrise,sunset&wind_speed_unit=kmh&timezone=auto&forecast_days=7&past_days=1";
     const [fc, mar] = await Promise.all([getJSON(fcUrl), water === "deniz" ? fetchMarine(lat, lon) : Promise.resolve(null)]);
     const H = fc.hourly;
     const data = {
@@ -312,7 +312,7 @@
     const dates = [], sunrise = [], sunset = [];
     const sea = o.water === "deniz";
     const defWave = o.region === "karadeniz" ? 0.6 : 0.35;
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 7; i++) {
       const dt = new Date((o.nowMs || Date.now()) + i * 86400000 + tz * 1000);
       const ds = dt.toISOString().slice(0, 10), y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
       let st = sunTimes(o.lat, o.lon, y, m, d, tz); if (st.sr == null || st.ss == null) st = { sr: 7, ss: 17 };
