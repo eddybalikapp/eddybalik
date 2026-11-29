@@ -139,3 +139,5 @@ html[data-night="1"] .sb-btn+.sb-btn{color:var(--ink)}
 a.btn2{display:block;text-align:center;text-decoration:none;padding:10px;border-radius:10px;background:var(--card2,#12303f);border:1px solid var(--line);color:var(--ink);font-weight:600;min-height:44px;box-sizing:border-box}
 #fcBody .fc-big{color:var(--ink);font-weight:700}
 #fcBody div+div{margin-top:6px}
+
+.spimg{display:block;width:100%;height:auto;border-radius:12px;margin:8px 0}
