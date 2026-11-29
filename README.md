@@ -1,4 +1,4 @@
-# Eddy Balık
+# Eddy'nin Balık Günlüğü
 
 Saatlik hava/deniz verisi, ay evresi ve mevsime göre balık durumu, en verimli saatler ve mera önerileri.
 Tek sayfa web uygulaması (PWA). Sunucu gerektirmez; GitHub Pages'te çalışır.

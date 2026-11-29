@@ -741,9 +741,9 @@
     $("btnInstall2").addEventListener("click", doInstall);
     $("btnShare").addEventListener("click", async () => {
       const url = location.origin + location.pathname.replace(/index\.html$/, "");
-      const text = "Eddy Balık 🎣 saatlik hava, deniz ve balık tahmini, mera önerileri. Chrome'da aç, 'Ana ekrana ekle' yap:";
+      const text = "Eddy'nin Balık Günlüğü 🎣 saatlik hava, deniz ve balık tahmini, mera önerileri. Chrome'da aç, 'Ana ekrana ekle' yap:";
       try {
-        if (navigator.share) await navigator.share({ title: "Eddy Balık", text, url });
+        if (navigator.share) await navigator.share({ title: "Eddy'nin Balık Günlüğü", text, url });
         else { await navigator.clipboard.writeText(text + " " + url); banner("info", "Bağlantı kopyalandı, arkadaşına yapıştırabilirsin."); }
       } catch (_) {}
     });

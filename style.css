@@ -69,7 +69,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .hero-bar{display:flex;align-items:center;gap:12px;margin:-52px 14px 0;position:relative}
 .logo{width:104px;height:104px;border-radius:50%;flex:0 0 104px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .brand{flex:1;min-width:0;padding-top:34px}
-h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:.3px}
+h1{font-size:23px;line-height:1.1;margin:0;letter-spacing:.3px}
 .brand p{margin:3px 0 0;font-size:13px;color:var(--mut)}
 .hero-bar #btnInstall{align-self:flex-end;margin-bottom:6px}
 /* ---- sabit sponsor şeridi ---- */

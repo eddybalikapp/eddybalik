@@ -1,6 +1,6 @@
-/* Eddy Balık — service worker: çevrimdışı kabuk + (destekleniyorsa) arka plan kontrolü */
+/* Eddy'nin Balık Günlüğü — service worker: çevrimdışı kabuk + (destekleniyorsa) arka plan kontrolü */
 importScripts("data.js", "districts.js", "core.js");
-const CACHE = "balik-kabuk-v9";
+const CACHE = "balik-kabuk-v10";
 const SHELL = ["./", "index.html", "style.css", "data.js", "districts.js", "core.js", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "logo.webp", "hero.jpg", "privacy.html"];
 
 self.addEventListener("install", (e) => {
@@ -41,7 +41,7 @@ async function checkAndNotify() {
   const tag = today + "|" + nxt.from;
   const shown = await self.registration.getNotifications({ tag });
   if (shown.length) return;
-  await self.registration.showNotification("Eddy Balık: verimli saat yaklaşıyor 🎣", {
+  await self.registration.showNotification("Eddy'nin Balık Günlüğü: verimli saat yaklaşıyor 🎣", {
     body: label + ": " + pad(nxt.from) + "–" + pad(nxt.to % 24) + " arası av skoru " + nxt.avg + " (" + C.label(nxt.avg) + ").",
     icon: "icon-192.png", tag
   });
