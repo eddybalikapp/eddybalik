@@ -1,0 +1,31 @@
+# eddybalik konu planı (sırayla kullan, kullanılanı gecmis.json'a yaz)
+- Uni düğümü (iğne/fırdöndü)
+- Geliştirilmiş klinç (improved clinch) düğümü
+- Çift uni ile iki misinayı birleştirme
+- FG düğümü nedir, ne işe yarar (LRF/spin)
+- Albright düğümü: örgü + florokarbon
+- Snell (iğne sapına bağlama)
+- Kurşunlu dip takımı nasıl kurulur
+- Çapari takımı kurulumu (istavrit)
+- Monofilament mi, örgü mü, florokarbon mu?
+- Misina kalınlığı nasıl seçilir
+- Lider (köstek) neden kullanılır
+- Mamun / boru kurdu / karides yemi iğneye nasıl takılır
+- Silikon yem iğneye nasıl takılır (jig head)
+- Fırdöndü neden önemli (misina burulması)
+- Makaraya misina doğru nasıl sarılır
+- Fren (drag) ayarı nasıl yapılır
+- LRF'ye başlayanların 3 hatası
+- Kıyıdan atış: uzağa atmanın 3 ipucu
+- Balık tuttuktan sonra iğne nasıl çıkarılır
+- Avda yanına alman gereken 5 şey
+- Düğüm kopmasın diye 3 altın kural
+- Ay/gelgit ve av saati (yalnızca doğrulanmış bilgi)
+- Lüfer takımı temel kurulum
+- Levrek için temel suni yem seçimi
+- Çinekop/palamut sezonu genel bilgi (kaynakla)
+- Olta kamışı uzunluğu nasıl seçilir
+- Şamandıralı takım kurulumu
+- Kırılan misinada düğüm tekrar nasıl bağlanır
+- Kasa (kepçe) kullanımı ve balığı karaya alma
+- Avdan sonra takım bakımı (tatlı suyla yıkama)

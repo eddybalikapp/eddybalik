@@ -1,0 +1,11 @@
+# Günlük eddybalik Shorts görevi
+1. `konu_plani.md` içinden gecmis.json'da olmayan ilk 2 konuyu seç.
+2. Her konu için web'den kısa doğrulama yap; yalnızca emin olunan bilgiyi yaz. Kesin olmayan sayı/iddia yazma.
+3. `specs/<tarih>-<slug>.json` yaz (örnek: specs/ornek-iyi-dugum-kurallari.json). 3-5 adım, başlık kısa (en fazla ~45 karakter), Türkçe.
+   fig türleri: hook, hook_line, hook_knot, hook_bait, line_spool, sinker_rig, fish, big_text(value), do, dont.
+4. `python3 tools/make_short.py specs/X.json /tmp/out_X` çalıştır, kare_*.jpg dosyalarına bak; taşan/okunmayan yazı varsa düzelt.
+5. mp4'ü `shorts/<tarih>-<slug>.mp4` olarak videolar dalına commit+push et.
+6. Zapier YouTube upload_video: video = https://raw.githubusercontent.com/eddybalikapp/eddybalik/videolar/shorts/<dosya>.mp4,
+   privacy_status=public, made_for_kids=false, default_language=tr, default_audio_language=tr, category_id=26, tags spec'ten.
+   Yapay zeka klibi (assets/amator_ai_klip.mp4) KULLANMA (ek Zapier işlemi gerektirir).
+7. gecmis.json'a ekle, commit+push. 30 günden eski shorts/*.mp4 dosyalarını sil.
