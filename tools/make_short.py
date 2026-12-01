@@ -116,6 +116,36 @@ def fig(d, kind, t, value=""):
     elif kind == "big_text":
         f = F(int(150 * (0.8 + 0.2 * k)), "Black")
         ctext(d, 900, value or "?", f, fill=ORANGE, alpha=k)
+    elif kind == "list":
+        rows = [r for r in value.split("|") if r.strip()]
+        y = 640
+        for i, r in enumerate(rows):
+            a_ = ease((t - 0.3 - i * 0.5) / 0.5)
+            if a_ <= 0: continue
+            name, _, rest = r.partition(":")
+            d.rounded_rectangle([90, y, 990, y + 150], 26, fill=(6, 22, 34), outline=ORANGE if i % 2 == 0 else (90, 140, 160), width=3)
+            d.text((120, y + 18), name.strip(), font=F(50), fill=ORANGE)
+            for j, ln in enumerate(wrap(d, rest.strip(), F(38, "SemiBold"), 820)[:2]):
+                d.text((120, y + 76 + j * 40), ln, font=F(36, "SemiBold"), fill=WHITE)
+            y += 175
+    elif kind == "live_bait":
+        cx, cy, sc = 540, 980, 1.0
+        d.ellipse([cx - 260, cy - 110, cx + 200, cy + 110], fill=(150, 180, 200))
+        d.polygon([(cx + 180, cy), (cx + 330, cy - 120), (cx + 330, cy + 120)], fill=(150, 180, 200))
+        d.ellipse([cx - 190, cy - 40, cx - 150, cy], fill=(20, 30, 40))
+        d.polygon([(cx - 40, cy - 105), (cx + 60, cy - 190), (cx + 90, cy - 100)], fill=(130, 160, 180))
+        hx, hy = {"dudak": (cx - 255, cy + 10), "sirt": (cx - 20, cy - 95), "goz": (cx - 215, cy - 30)}.get(value or "dudak")
+        if k > 0.3:
+            d.arc([hx - 40, hy - 70, hx + 40, hy + 10], 0, 180, fill=LINE, width=10)
+            d.line([(hx - 40, hy - 30), (hx - 40, hy - 160)], fill=LINE, width=10)
+            d.ellipse([hx - 14, hy - 14, hx + 14, hy + 14], outline=ORANGE, width=6)
+    elif kind == "jig":
+        d.ellipse([300, 900, 400, 1000], fill=HOOK)
+        d.line([(400, 950), (720, 950)], fill=HOOK, width=12)
+        d.arc([660, 880, 780, 1000], 270, 90, fill=HOOK, width=12)
+        L = 80 + 420 * k
+        d.rounded_rectangle([400, 915, 400 + L, 985], 34, fill=(230, 120, 60))
+        if k > 0.95: d.polygon([(880, 950), (960, 890), (960, 1010)], fill=(230, 120, 60))
     elif kind in ("do", "dont"):
         col = GREEN if kind == "do" else RED; r = 170 * (0.7 + 0.3 * k)
         d.ellipse([540 - r, 980 - r, 540 + r, 980 + r], outline=col, width=22)

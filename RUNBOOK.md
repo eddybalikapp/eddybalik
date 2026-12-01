@@ -1,4 +1,5 @@
 # Günlük eddybalik Shorts görevi
+0. ÖNCE kuyruk.json: 'bekleyenler' listesinde video varsa üretim yapma; listenin ilk 2 öğesini (hazır mp4) sırayla yükle, yüklenenleri listeden çıkar, gecmis.json'a ekle. Kuyruk boşsa 1. adımdan devam et.
 1. `konu_plani.md` içinden gecmis.json'da olmayan ilk 2 konuyu seç.
 2. Her konu için web'den kısa doğrulama yap; yalnızca emin olunan bilgiyi yaz. Kesin olmayan sayı/iddia yazma.
 3. `specs/<tarih>-<slug>.json` yaz (örnek: specs/ornek-iyi-dugum-kurallari.json). 3-5 adım, başlık kısa (en fazla ~45 karakter), Türkçe.

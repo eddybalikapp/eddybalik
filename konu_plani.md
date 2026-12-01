@@ -11,7 +11,6 @@
 - Misina kalınlığı nasıl seçilir
 - Lider (köstek) neden kullanılır
 - Mamun / boru kurdu / karides yemi iğneye nasıl takılır
-- Silikon yem iğneye nasıl takılır (jig head)
 - Fırdöndü neden önemli (misina burulması)
 - Makaraya misina doğru nasıl sarılır
 - Fren (drag) ayarı nasıl yapılır
