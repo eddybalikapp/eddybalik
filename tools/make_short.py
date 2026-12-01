@@ -133,11 +133,12 @@ def sponsor_pill(d, y):
     d.text(((W - tw) / 2, y + 11), txt, font=f, fill=WHITE)
 def sponsor_card(img, d, y):
     th = SHOP.resize((256, 144), Image.LANCZOS)
-    d.rounded_rectangle([80, y - 16, 1000, y + 160], 24, fill=(6, 22, 34), outline=ORANGE, width=3)
+    d.rounded_rectangle([80, y - 16, 1000, y + 186], 24, fill=(6, 22, 34), outline=ORANGE, width=3)
     img.paste(th, (100, y)); 
     d.text((380, y + 4), "SPONSOR", font=F(30, "Bold"), fill=ORANGE)
     d.text((380, y + 44), SP["ad"], font=F(48), fill=WHITE)
-    d.text((380, y + 104), f"{SP['yer']} · {SP['etiket']}", font=F(32, "SemiBold"), fill=MUTED)
+    d.text((380, y + 100), f"{SP['web']} · {SP['tel']}", font=F(30, "SemiBold"), fill=(210, 225, 235))
+    d.text((380, y + 138), f"{SP['yer']} · {SP['etiket']}", font=F(26, "SemiBold"), fill=MUTED)
 def avatar(size):
     im = av.resize((size, size), Image.LANCZOS)
     m = Image.new("L", (size * 4, size * 4), 0); ImageDraw.Draw(m).ellipse([0, 0, size * 4, size * 4], fill=255)
