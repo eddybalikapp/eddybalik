@@ -1,0 +1,17 @@
+{
+  "slug": "2026-12-01-gelistirilmis-klinc",
+  "hook_top": "Klasik ama hâlâ çok sağlam",
+  "hook_big": "KLİNÇ DÜĞÜMÜ",
+  "label": "Geliştirilmiş klinç",
+  "steps": [
+    {"title": "Misinayı iğnenin gözünden geçir", "fig": "hook_line", "caption": "Ucu birkaç parmak boyu uzun bırak"},
+    {"title": "Ucu ana misinanın etrafına sar", "fig": "big_text", "value": "5-7 TUR", "caption": "İnce misinada daha çok, kalında daha az tur"},
+    {"title": "Ucu gözün hemen üstündeki ilk ilmekten geçir", "fig": "hook_knot", "caption": "Böylece yeni, büyük bir ilmek oluşur"},
+    {"title": "Ucu bu büyük ilmekten de geçir", "fig": "hook_knot", "caption": "Bu ekstra adım düğümün kaymasını zorlaştırır"},
+    {"title": "Islat, yavaşça sık ve fazlasını kes", "fig": "do", "caption": "Sarımlar göze doğru düzgünce toplanmalı"}
+  ],
+  "outro_line": "Kaydet, bir sonraki avda dene",
+  "title": "Geliştirilmiş Klinç Düğümü 5 Adımda 🎣 #shorts",
+  "description": "Monofilament ve florokarbon misinada sık kullanılan klasik düğüm: Geliştirilmiş klinç (improved clinch). 5 adımda öğren!\n\n#balıkavı #düğüm #olta #misina #shorts",
+  "tags": ["klinç düğümü", "improved clinch", "olta düğümü", "iğne bağlama", "misina düğümü", "balık avı", "shorts"]
+}
