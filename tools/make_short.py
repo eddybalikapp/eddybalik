@@ -124,6 +124,20 @@ def fig(d, kind, t, value=""):
             d.line([(460, 900), (620, 1060)], fill=col, width=26); d.line([(620, 900), (460, 1060)], fill=col, width=26)
 
 av = Image.open(os.path.join(HERE, "assets", "erdinc.webp")).convert("RGB")
+SP = json.load(open(os.path.join(HERE, "sponsor.json"), encoding="utf-8"))
+SHOP = Image.open(os.path.join(HERE, "assets", "tonguc.jpg")).convert("RGB")
+def sponsor_pill(d, y):
+    txt = f"{SP['ad']} sponsorluğunda · {SP['etiket']}"
+    f = F(34, "Bold"); tw = d.textlength(txt, font=f)
+    d.rounded_rectangle([(W - tw) / 2 - 26, y, (W + tw) / 2 + 26, y + 60], 30, fill=(6, 22, 34), outline=ORANGE, width=3)
+    d.text(((W - tw) / 2, y + 11), txt, font=f, fill=WHITE)
+def sponsor_card(img, d, y):
+    th = SHOP.resize((256, 144), Image.LANCZOS)
+    d.rounded_rectangle([80, y - 16, 1000, y + 160], 24, fill=(6, 22, 34), outline=ORANGE, width=3)
+    img.paste(th, (100, y)); 
+    d.text((380, y + 4), "SPONSOR", font=F(30, "Bold"), fill=ORANGE)
+    d.text((380, y + 44), SP["ad"], font=F(48), fill=WHITE)
+    d.text((380, y + 104), f"{SP['yer']} · {SP['etiket']}", font=F(32, "SemiBold"), fill=MUTED)
 def avatar(size):
     im = av.resize((size, size), Image.LANCZOS)
     m = Image.new("L", (size * 4, size * 4), 0); ImageDraw.Draw(m).ellipse([0, 0, size * 4, size * 4], fill=255)
@@ -133,7 +147,7 @@ AV_S, AV_SM = avatar(130); AV_L, AV_LM = avatar(360)
 def footer(img, d):
     img.paste(AV_S, (70, 1560), AV_SM); d.ellipse([66, 1556, 204, 1694], outline=ORANGE, width=5)
     d.text((225, 1585), "eddybalık", font=F(40), fill=WHITE)
-    d.text((225, 1638), spec.get("label", ""), font=F(30, "SemiBold"), fill=MUTED)
+    d.text((225, 1638), f"{spec.get('label', '')} · Sponsor: {SP['ad']}", font=F(30, "SemiBold"), fill=MUTED)
 
 def render(name, secs, fn):
     tmp = f"{OUT}/{name}.tmp.mp4"
@@ -151,6 +165,7 @@ def avatar_big(img, d, y0, t):
 
 def intro(t):
     img = BG.copy(); d = ImageDraw.Draw(img)
+    sponsor_pill(d, 140)
     avatar_big(img, d, 260, t)
     ctext(d, 720, spec["hook_top"], F(72), alpha=ease(t / 0.4))
     if t > 0.5: ctext(d, 1010, spec["hook_big"], F(110, "Black"), fill=ORANGE, maxw=1000, alpha=ease((t - 0.5) / 0.4))
@@ -173,15 +188,16 @@ def step_fn(n, st):
 
 def outro(t):
     img = BG.copy(); d = ImageDraw.Draw(img)
-    avatar_big(img, d, 380, t)
-    ctext(d, 820, "@eddybalik", F(70, "Black"), fill=ORANGE)
-    ctext(d, 930, spec.get("outro_line", "Videoyu kaydet, sahilde lazım olacak"), F(54))
+    avatar_big(img, d, 200, t)
+    ctext(d, 640, "@eddybalik", F(70, "Black"), fill=ORANGE)
+    ctext(d, 750, spec.get("outro_line", "Videoyu kaydet, sahilde lazım olacak"), F(54))
     if t > 0.8:
         pul = 1 + 0.04 * math.sin(t * 7); bw, bh = 560 * pul, 130 * pul
-        d.rounded_rectangle([(W - bw) / 2, 1180, (W + bw) / 2, 1180 + bh], 65, fill=(225, 30, 40))
+        d.rounded_rectangle([(W - bw) / 2, 960, (W + bw) / 2, 960 + bh], 65, fill=(225, 30, 40))
         f = F(64, "Black"); tw = d.textlength("ABONE OL", font=f)
-        d.text(((W - tw) / 2, 1180 + bh / 2 - 40), "ABONE OL", font=f, fill=WHITE)
-        ctext(d, 1360, "Her gün yeni düğüm ve av taktiği", F(44, "SemiBold"), fill=(200, 220, 230))
+        d.text(((W - tw) / 2, 960 + bh / 2 - 40), "ABONE OL", font=f, fill=WHITE)
+        ctext(d, 1120, "Her gün yeni düğüm ve av taktiği", F(44, "SemiBold"), fill=(200, 220, 230))
+    sponsor_card(img, d, 1260)
     return img
 
 STEP_S = float(spec.get("step_seconds", 5.5))

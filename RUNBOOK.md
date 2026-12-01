@@ -7,5 +7,7 @@
 5. mp4'ü `shorts/<tarih>-<slug>.mp4` olarak videolar dalına commit+push et.
 6. Zapier YouTube upload_video: video = https://raw.githubusercontent.com/eddybalikapp/eddybalik/videolar/shorts/<dosya>.mp4,
    privacy_status=public, made_for_kids=false, default_language=tr, default_audio_language=tr, category_id=26, tags spec'ten.
+   SPONSOR: description'ın sonuna tools/sponsor.json 'aciklama' satırını ekle; tags'e sponsor.json 'taglar' listesini ekle.
+   Video içinde sponsor rozeti ve kartı otomatik çıkar (make_short.py).
    Yapay zeka klibi (assets/amator_ai_klip.mp4) KULLANMA (ek Zapier işlemi gerektirir).
 7. gecmis.json'a ekle, commit+push. 30 günden eski shorts/*.mp4 dosyalarını sil.
