@@ -32,8 +32,8 @@ def dalgalar(n, rng):
         pos += per * rng.uniform(0.75, 0.95)
     env = 0.18 + 0.82 * env
     w = rng.standard_normal(n)
-    gurul = lp_fast(w, 700) * env                       # derin uğultu
-    kopuk = hp_fast(w, 2500) * (env ** 3) * 0.35         # kıyıya vuran köpük "şşş"
+    gurul = lp_fast(w, 350) * env                       # derin uğultu
+    kopuk = lp_fast(hp_fast(w, 900), 2500) * (env ** 3) * 0.06         # kıyıya vuran köpük "şşş"
     return gurul / (np.abs(gurul).max() + 1e-9) + kopuk / (np.abs(gurul).max() + 1e-9)
 
 
@@ -73,7 +73,7 @@ def uret(sure, yol, tohum=7):
     n = int(sure * SR)
     d = dalgalar(n, rng); m = muzik(n, rng)
     d /= np.abs(d).max() + 1e-9; m /= np.abs(m).max() + 1e-9
-    mix = 0.55 * d + 0.45 * m
+    mix = 0.25 * d + 0.75 * m
     t = np.arange(n) / SR
     mix *= np.minimum(1, t / 1.5) * np.minimum(1, (sure - t) / 2.0)
     mix /= np.abs(mix).max() + 1e-9
