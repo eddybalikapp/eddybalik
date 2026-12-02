@@ -1,0 +1,17 @@
+{
+  "slug": "2026-12-02-cift-uni",
+  "hook_top": "Kopan misinayı birleştir",
+  "hook_big": "ÇİFT UNİ",
+  "label": "Çift uni düğümü",
+  "steps": [
+    {"title": "İki misinanın ucunu yan yana üst üste koy", "fig": "hook_line", "caption": "Uçlar ters yönlere baksın, bolca pay bırak"},
+    {"title": "Birinci uçla diğer misinaya uni düğümü at", "fig": "big_text", "value": "~6 TUR", "caption": "Örgü misinada daha fazla tur at"},
+    {"title": "Aynısını ikinci uçla öbür tarafa yap", "fig": "hook_knot", "caption": "Her iki düğümü ayrı ayrı sıkılaştır"},
+    {"title": "Islat, iki ana misinayı zıt yöne çek", "fig": "line_spool", "caption": "İki düğüm kayıp birbirine dayanır"},
+    {"title": "Uçları kısa kes, birleştirme hazır", "fig": "do", "caption": "Ana misinaya lider bağlamak için de kullanılır"}
+  ],
+  "outro_line": "Kaydet, sahilde lazım olacak",
+  "title": "Çift Uni: İki Misinayı Birleştir 🎣 #shorts",
+  "description": "Kopan misinayı birleştirmek ya da ana misinaya lider (köstek) bağlamak için: çift uni düğümü. 5 adımda öğren, kaydet!\n\n#balıkavı #düğüm #olta #misina #lider #shorts",
+  "tags": ["çift uni düğümü", "double uni", "misina birleştirme", "lider bağlama", "olta düğümü", "balık avı", "shorts"]
+}
