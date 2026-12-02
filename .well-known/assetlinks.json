@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.eddybalik.gunluk",
+    "sha256_cert_fingerprints": ["84:A3:E3:5D:08:93:D9:59:7A:14:9C:C7:A1:B2:D0:8B:9D:A4:BA:5C:EC:6A:80:D0:12:81:B8:18:8D:D4:2B:B1"]
+  }
+}]
