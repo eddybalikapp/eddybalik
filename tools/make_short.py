@@ -241,9 +241,11 @@ with open(f"{OUT}/list.txt", "w") as f:
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{OUT}/list.txt", "-c", "copy", f"{OUT}/v.mp4"], check=True)
 D = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{OUT}/v.mp4"]))
 final = f"{OUT}/{spec['slug']}.mp4"
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{OUT}/v.mp4", "-f", "lavfi", "-i", "anoisesrc=color=brown:amplitude=0.5:sample_rate=48000",
-                "-filter_complex", f"[1:a]lowpass=f=500,volume=0.35,atrim=0:{D},afade=t=in:d=1,afade=t=out:st={D-1.5}:d=1.5[a]",
-                "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", final + ".tmp.mp4"], check=True)
+sys.path.insert(0, HERE); import ses, zlib
+ses.uret(D, f"{OUT}/fon.wav", zlib.crc32(spec["slug"].encode()) % 1000)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{OUT}/v.mp4", "-i", f"{OUT}/fon.wav",
+                "-filter_complex", "[1:a]loudnorm=I=-18:TP=-2:LRA=11[a]",
+                "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-shortest", final + ".tmp.mp4"], check=True)
 os.replace(final + ".tmp.mp4", final)
 for i, sec in enumerate([2.0] + [3.5 + STEP_S * k + 3 for k in range(N)] + [D - 1]):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sec), "-i", final, "-frames:v", "1", "-vf", "scale=360:-1", f"{OUT}/kare_{i}.jpg"])
