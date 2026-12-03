@@ -1,0 +1,48 @@
+{
+  "slug": "2026-12-03-dip-takimi",
+  "hook_top": "Kıyıdan dip avı için",
+  "hook_big": "DİP TAKIMI",
+  "label": "Kurşunlu dip takımı",
+  "numbered": true,
+  "steps": [
+    {
+      "title": "Ana misinaya fırdöndü bağla",
+      "fig": "line_spool",
+      "caption": "Misinanın burulmasını önler"
+    },
+    {
+      "title": "Fırdöndüye köstekli beden takımını tak",
+      "fig": "sinker_rig",
+      "caption": "Hazır beden takımı da kullanılabilir"
+    },
+    {
+      "title": "Bedenin en altına kurşunu tak",
+      "fig": "sinker_rig",
+      "caption": "Taşlıkta damla kurşun daha az takılır"
+    },
+    {
+      "title": "Kurşun ağırlığını akıntıya göre seç",
+      "fig": "big_text",
+      "value": "AKINTI",
+      "caption": "Kurşun dipte durmalı, sürüklenmemeli"
+    },
+    {
+      "title": "Yemi tak, at, misinayı hafif ger",
+      "fig": "hook_bait",
+      "caption": "Kamış ucundaki titreme vuruşu gösterir"
+    }
+  ],
+  "outro_line": "Kaydet, sahilde lazım olacak",
+  "title": "Kurşunlu Dip Takımı Nasıl Kurulur? 🎣 #shorts",
+  "description": "Kıyıdan dip avı için temel kurulum: fırdöndü, köstekli beden ve kurşun. 5 adımda öğren, kaydet!\n\n#balıkavı #diptakımı #kıyıdanav #olta #shorts",
+  "tags": [
+    "dip takımı",
+    "kurşunlu takım",
+    "beden takımı",
+    "kıyıdan balık avı",
+    "fırdöndü",
+    "olta kurşunu",
+    "balık avı",
+    "shorts"
+  ]
+}

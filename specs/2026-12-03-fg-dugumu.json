@@ -1,0 +1,48 @@
+{
+  "slug": "2026-12-03-fg-dugumu",
+  "hook_top": "Örgüye lider bağla",
+  "hook_big": "FG DÜĞÜMÜ",
+  "label": "FG düğümü",
+  "steps": [
+    {
+      "title": "Örgü ana misinayı gergin tut",
+      "fig": "line_spool",
+      "caption": "Ucu sabitle, misina hafif gergin dursun"
+    },
+    {
+      "title": "Lideri örgüye bir üstten bir alttan sar",
+      "fig": "big_text",
+      "value": "~20 TUR",
+      "caption": "Her turda sık; örgü lideri kavrasın"
+    },
+    {
+      "title": "Örgüyle iki misinaya yarım düğüm at",
+      "fig": "hook_knot",
+      "caption": "Bu kilidi atlarsan lider kayar"
+    },
+    {
+      "title": "Islat, sertçe sıkıştır, lider ucunu kes",
+      "fig": "line_spool",
+      "caption": "Çıplak elle çekme: eldiven ya da pense"
+    },
+    {
+      "title": "Örgüyle 2-4 yarım düğüm daha at, kes",
+      "fig": "do",
+      "caption": "İnce düğüm halkalardan takılmadan geçer"
+    }
+  ],
+  "outro_line": "Kaydet, LRF'de lazım olacak",
+  "title": "FG Düğümü: Örgüye Lider Bağlama 🎣 #shorts",
+  "description": "Örgü ana misinaya florokarbon ya da monofilament lider bağlamanın en ince yolu: FG düğümü. 5 adımda öğren, kaydet!\n\n#balıkavı #fgdüğümü #lrf #spin #örgümisina #shorts",
+  "tags": [
+    "fg düğümü",
+    "fg knot",
+    "örgü lider bağlama",
+    "florokarbon lider",
+    "lrf",
+    "spin",
+    "olta düğümü",
+    "balık avı",
+    "shorts"
+  ]
+}
