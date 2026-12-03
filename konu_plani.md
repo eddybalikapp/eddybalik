@@ -28,3 +28,15 @@
 - Kırılan misinada düğüm tekrar nasıl bağlanır
 - Kasa (kepçe) kullanımı ve balığı karaya alma
 - Avdan sonra takım bakımı (tatlı suyla yıkama)
+
+## Tavsiye serisi (görselsiz, metin tabanlı; spec'te "pill": "İPUCU" ya da "HATA", fig: big_text/do/dont)
+- Tavsiye: balığa çıkmadan önce unutma 5 şey
+- Tavsiye: kıyıda güvenlik 5 kural
+- Tavsiye: yeni başlayanların 5 hatası
+- Tavsiye: rüzgâr ve dalgaya bakıp gitmeli mi, gitmemeli mi
+- Tavsiye: mera görgü kuralları
+- Tavsiye: tutulan balığı taze tutmanın yolları
+- Tavsiye: avdan sonra takım bakımı
+- Tavsiye: yem nasıl saklanır
+- Tavsiye: av yasakları ve boy sınırları nereden öğrenilir (YALNIZCA resmi kaynaktan doğrula: Tarım ve Orman Bakanlığı)
+- Tavsiye: amatör balıkçı belgesi nedir, nasıl alınır (YALNIZCA resmi kaynaktan doğrula)
