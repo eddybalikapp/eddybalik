@@ -207,7 +207,7 @@ steps = spec["steps"]; N = len(steps)
 def step_fn(n, st):
     def fn(t):
         img = BG.copy(); d = ImageDraw.Draw(img)
-        pill = f"ADIM {n}/{N}" if spec.get("numbered", True) else spec.get("pill", "İPUCU")
+        pill = f"{spec.get('pill', 'ADIM')} {n}/{N}" if spec.get("numbered", True) else spec.get("pill", "İPUCU")
         tw = d.textlength(pill, font=F(44))
         d.rounded_rectangle([(W - tw) / 2 - 34, 180, (W + tw) / 2 + 34, 262], 41, fill=ORANGE)
         d.text(((W - tw) / 2, 196), pill, font=F(44), fill=(20, 20, 20))
