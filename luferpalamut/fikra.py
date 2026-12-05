@@ -162,30 +162,95 @@ PAL = {
 }
 SHAPE = {"lufer": (200, 1.0), "palamut": (200, 1.0), "hamsi": (220, 0.55), "istavrit": (190, 1.15)}
 
+_BODY = {}
+def _lerpc(c1, c2, k): return np.array(c1) * (1 - k) + np.array(c2) * k
+
+def _make_body(kind, s, face):
+    pal = PAL[kind]; L, hk = SHAPE[kind]; SS = 2
+    Wd, Hd = int((2.2 * L) * s * SS) + 8, int(170 * hk * s * SS) + 8
+    ox, oy = Wd / 2 - 0.03 * L * s * SS, Hd / 2
+    def P(x, y): return (ox + face * x * s * SS, oy + y * hk * s * SS)
+    us = np.linspace(0, 1, 60)
+    def prof(u): return max(0.12, math.sin(math.pi * min(1, u ** 0.72) ** 0.95)) if u < 0.97 else 0.12
+    top = [P(L - u * 1.95 * L, -68 * prof(u)) for u in us]
+    bot = [P(L - u * 1.95 * L, 62 * prof(u)) for u in us[::-1]]
+    poly = top + bot
+    mask = Image.new("L", (Wd, Hd), 0); ImageDraw.Draw(mask).polygon(poly, fill=255)
+    # dikey renk geçişi: sırt -> gövde -> karın
+    yy = (np.arange(Hd)[:, None] - (oy - 68 * hk * s * SS)) / (130 * hk * s * SS)
+    yy = np.clip(yy, 0, 1)
+    c = np.where(yy[..., None] < 0.45, _lerpc(pal["back"], pal["body"], yy[..., None] / 0.45),
+                 _lerpc(pal["body"], pal["belly"], np.clip((yy[..., None] - 0.45) / 0.3, 0, 1)))
+    rgb = np.repeat(c, Wd, axis=1).astype(np.uint8)
+    lay = Image.fromarray(rgb, "RGB").convert("RGBA"); d = ImageDraw.Draw(lay)
+    w = lambda v: max(2, int(v * s * SS))
+    if kind == "palamut":
+        for i in range(6):
+            x = 110 - i * 48; d.line([P(x, -70), P(x - 46, -14)], fill=(15, 25, 70, 255), width=w(12))
+    if kind == "lufer":
+        d.line([P(L * 0.55, -10), P(-L * 0.9, -6)], fill=(120, 140, 165, 255), width=w(4))
+    if kind == "hamsi":
+        d.line([P(L * 0.62, -2), P(-L * 0.9, -2)], fill=(230, 240, 250, 255), width=w(13))
+        d.line([P(L * 0.62, -10), P(-L * 0.9, -9)], fill=(70, 120, 150, 255), width=w(3))
+    if kind == "istavrit":
+        for i in range(12):
+            x = L * 0.5 - i * 28; yb = 6 - (8 * max(0, 1 - i / 4))
+            xx, y_ = P(x, yb); r = 8 * s * SS
+            d.polygon([(xx - r, y_), (xx, y_ - r * 1.1), (xx + r, y_), (xx, y_ + r * 1.1)], fill=(230, 195, 70, 255), outline=(170, 130, 40, 255))
+    # pul dokusu
+    for i in range(10):
+        for j in range(3):
+            x = L * 0.4 - i * 30; y_ = -35 + j * 26
+            xx, y2 = P(x, y_); r = 11 * s * SS
+            d.arc([xx - r, y2 - r, xx + r, y2 + r], 90 - 60 * face, 90 + 60 * face if face > 0 else 270, fill=(255, 255, 255, 16), width=w(2))
+    # parlaklık
+    hl = Image.new("L", (Wd, Hd), 0); hd = ImageDraw.Draw(hl)
+    a1, b1 = P(L * 0.6, -52), P(-L * 0.4, -30)
+    hd.ellipse([min(a1[0], b1[0]), a1[1], max(a1[0], b1[0]), b1[1]], fill=90)
+    from PIL import ImageFilter
+    hl = hl.filter(ImageFilter.GaussianBlur(10 * s * SS))
+    lay.paste((255, 255, 255), (0, 0), hl)
+    # karın tarafında hafif gölge
+    sh = Image.new("L", (Wd, Hd), 0); ImageDraw.Draw(sh).polygon(bot + [P(-L * 0.9, 30), P(L * 0.9, 30)], fill=50)
+    lay.paste((0, 0, 30), (0, 0), sh.filter(ImageFilter.GaussianBlur(8 * s * SS)))
+    lay.putalpha(mask)
+    ImageDraw.Draw(lay).line(poly + [poly[0]], fill=(25, 30, 45, 255), width=w(4), joint="curve")
+    lay = lay.resize((Wd // SS, Hd // SS), Image.LANCZOS)
+    return lay, ox / SS, oy / SS
+
+def body_layer(d, kind, cx, cy, s, face):
+    key = (kind, round(s, 2), face)
+    if key not in _BODY:
+        if len(_BODY) > 400: _BODY.clear()
+        _BODY[key] = _make_body(kind, round(s, 2), face)
+    lay, ox, oy = _BODY[key]
+    d._image.paste(lay, (int(cx - ox), int(cy - oy)), lay) if hasattr(d, "_image") else None
+
+BUYUK = 1.12  # karakterler bir tık büyük
 def fish(d, kind, cx, cy, s, t, face=1, talk=False, mood="normal"):
+    s = s * BUYUK
     pal = PAL[kind]; L, hk = SHAPE[kind]
     fast = mood == "hiz"
     wig = math.sin(t * (16 if fast else 6)) * (0.35 if fast else 0.18)
     def P(x, y): return (cx + face * x * s, cy + y * hk * s)
     def Q(x, y): return (cx + face * x * s, cy + y * s)   # yükseklik ölçeksiz
     tx = -L * 0.95
-    d.polygon([P(tx + 30, 0), P(tx - 70, -75 + 40 * wig), P(tx - 40, 0), P(tx - 70, 75 + 40 * wig)], fill=pal["fin"])
-    d.polygon([P(-20, -62), P(40, -120), P(70, -55)], fill=pal["fin"])
-    d.polygon([P(-30, 55), P(10, 95), P(40, 50)], fill=pal["fin"])
-    body = [(L, 0), (L * 0.75, -50), (L * 0.2, -68), (-L * 0.5, -55), (-L * 0.95, -12), (-L * 0.95, 12), (-L * 0.5, 50), (L * 0.2, 64), (L * 0.75, 45)]
-    d.polygon([P(x, y) for x, y in body], fill=pal["body"], outline=(25, 30, 45))
-    d.polygon([P(x, y) for x, y in [(L * 0.85, 10), (L * 0.2, 60), (-L * 0.5, 46), (-L * 0.9, 10), (L * 0.2, 22)]], fill=pal["belly"])
-    if kind == "palamut":
-        for i in range(5):
-            x = 90 - i * 50; d.line([P(x, -60), P(x - 45, -20)], fill=pal["back"], width=max(3, int(10 * s)))
-    else:
-        d.polygon([P(x, y) for x, y in [(L * 0.75, -50), (L * 0.2, -68), (-L * 0.5, -55), (-L * 0.2, -40), (L * 0.6, -36)]], fill=pal["back"])
-    if kind == "hamsi":  # yanında gümüş şerit
-        d.line([P(L * 0.6, -4), P(-L * 0.85, -4)], fill=(225, 235, 245), width=max(4, int(12 * s)))
-    if kind == "istavrit":  # yanal çizgideki sarı pulcuklar
-        for i in range(9):
-            x = L * 0.45 - i * 34; xx, yy = P(x, 8 - (6 if i < 3 else 0))
-            d.rectangle([xx - 7 * s, yy - 9 * s, xx + 7 * s, yy + 9 * s], fill=(225, 190, 60))
+    dk = tuple(max(0, int(c * 0.6)) for c in pal["fin"]); ol = (25, 30, 45); lw = max(2, int(4 * s))
+    # kuyruk: yuvarlak hatlı çatal kuyruk
+    tail = [P(tx + 25, 0)] + [P(tx - 20 - 60 * math.sin(a_), -(85 * math.cos(a_)) + 40 * wig * (1 - math.cos(a_))) for a_ in np.linspace(0.15, 1.2, 8)] + \
+           [P(tx - 35, 0)] + [P(tx - 20 - 60 * math.sin(a_), (85 * math.cos(a_)) + 40 * wig * (1 - math.cos(a_))) for a_ in np.linspace(1.2, 0.15, 8)]
+    d.polygon(tail, fill=pal["fin"], outline=ol, width=lw)
+    d.line([P(tx + 10, 0), P(tx - 60, -50 + 25 * wig)], fill=dk, width=max(1, int(3 * s)))
+    d.line([P(tx + 10, 0), P(tx - 60, 50 + 25 * wig)], fill=dk, width=max(1, int(3 * s)))
+    # sırt ve karın yüzgeçleri (kavisli)
+    fl = 4 * math.sin(t * 5)
+    d.polygon([P(-40, -60)] + [P(-40 + 120 * k, -60 - 70 * math.sin(math.pi * k ** 0.8) + fl * k) for k in np.linspace(0, 1, 9)], fill=pal["fin"], outline=ol, width=lw)
+    d.polygon([P(-30, 52)] + [P(-30 + 80 * k, 52 + 45 * math.sin(math.pi * k ** 0.8)) for k in np.linspace(0, 1, 7)], fill=pal["fin"], outline=ol, width=lw)
+    # gövde: önbellekli yumuşak, renk geçişli katman
+    body_layer(d, kind, cx, cy, s, face)
+    # göğüs yüzgeci (gövdenin üstünde, kıpır kıpır)
+    pf = 12 * math.sin(t * 7)
+    d.polygon([P(L * 0.36, 20)] + [P(L * 0.36 - 95 * k, 20 + 26 * math.sin(math.pi * k) * (1 if k < 0.5 else 1.3) + pf * k) for k in np.linspace(0, 1, 9)] + [P(L * 0.36, 34)], fill=pal["fin"], outline=ol, width=max(1, lw - 1))
     # göz
     er = (34 if kind in ("hamsi", "istavrit") else 26) * s
     ex, ey = P(L * 0.62, -14)
@@ -366,10 +431,10 @@ def make_scene(ep, T, total, end_at):
     S = ep["satirlar"]
     ev = {s["olay"]: T[i][0] - 1.1 for i, s in enumerate(S) if s.get("olay")}
     E = lambda k: ev.get(k, 1e9)
-    HOME = {"lufer": (520, 640, 1, 1.15), "palamut": (1000, 700, -1, 1.05), "istavrit": (1480, 560, -1, 0.95), "hamsi": (760, 330, 1, 0.85)}
+    HOME = {"lufer": (460, 640, 1, 1.15), "palamut": (1060, 700, -1, 1.05), "istavrit": (1540, 540, -1, 0.95), "hamsi": (760, 320, 1, 0.85)}
     HIDE = {"lufer": (360, 770, 1, 0.75), "palamut": (560, 800, 1, 0.70), "istavrit": (720, 780, -1, 0.65), "hamsi": (470, 700, 1, 0.6)}
     def mv(a, b, k): k = ease(k); return (lerp(a[0], b[0], k), lerp(a[1], b[1], k), b[2] if k > 0.5 else a[2], lerp(a[3], b[3], k))
-    SONG = {"lufer": (400, 600, 1, 1.0), "palamut": (820, 640, 1, 0.95), "hamsi": (1180, 540, -1, 0.8), "istavrit": (1540, 600, -1, 0.9)}
+    SONG = {"lufer": (330, 600, 1, 0.95), "palamut": (790, 650, 1, 0.9), "hamsi": (1200, 540, -1, 0.8), "istavrit": (1600, 600, -1, 0.85)}
     SP = song_span(ep, T); BL = song_blocks(ep, T)
     STAGE = "sahne" in ev
     AUD = {"lufer": (300, 780, 1, 0.8), "palamut": (640, 820, 1, 0.75), "hamsi": (1280, 760, -1, 0.6), "istavrit": (1640, 720, -1, 0.8)}
