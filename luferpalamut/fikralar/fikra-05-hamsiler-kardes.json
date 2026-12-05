@@ -1,0 +1,146 @@
+{
+ "slug": "fikra-05-hamsiler-kardes",
+ "baslik": "Hamsiler Kardeş",
+ "alt_baslik": "Lüfer ile Palamut",
+ "tekne": false,
+ "muzik": {
+  "dosya": "vidIQ Lyria, Drive: f05b-hamsiler-kardes.mp3 (id 1K7IrumawweK7LzPJkT4UC2MorVUF8hR8)"
+ },
+ "satirlar": [
+  {
+   "kim": "palamut",
+   "soz": "Bir hamsi var denizde, tek başına yüzüyor",
+   "sarki": true,
+   "t": [
+    0.1,
+    4.6
+   ]
+  },
+  {
+   "kim": "lufer",
+   "soz": "İki hamsi gelince, birbirine gülüyor",
+   "sarki": true,
+   "t": [
+    4.9,
+    9.4
+   ]
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Üç hamsi el ele, dalgaları aşıyor",
+   "sarki": true,
+   "t": [
+    9.7,
+    14.2
+   ]
+  },
+  {
+   "kim": "istavrit",
+   "soz": "Dört hamsi bir arada, ne güzel yaşıyor",
+   "sarki": true,
+   "t": [
+    14.5,
+    19.0
+   ]
+  },
+  {
+   "kim": "hepsi",
+   "soz": "Bir, iki, üç, dört, beş, hamsiler kardeş",
+   "sarki": true,
+   "t": [
+    19.3,
+    23.8
+   ]
+  },
+  {
+   "kim": "hepsi",
+   "soz": "Denizde birlikte, hep neşe, hep güneş",
+   "sarki": true,
+   "t": [
+    24.1,
+    28.6
+   ]
+  },
+  {
+   "kim": "hepsi",
+   "soz": "Bir, iki, üç, dört, beş, say benimle sen de",
+   "sarki": true,
+   "t": [
+    28.9,
+    33.4
+   ]
+  },
+  {
+   "kim": "hepsi",
+   "soz": "Saymak çok kolaymış, mavi mavi denizde",
+   "sarki": true,
+   "t": [
+    33.7,
+    38.2
+   ]
+  },
+  {
+   "kim": "palamut",
+   "soz": "Beşinci hamsi küçük, geride kalmış biraz",
+   "sarki": true,
+   "t": [
+    38.5,
+    43.0
+   ]
+  },
+  {
+   "kim": "lufer",
+   "soz": "\"Bekleyin!\" diye seslenmiş, arkadaş geride kalmaz",
+   "sarki": true,
+   "t": [
+    43.3,
+    47.8
+   ]
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Hep birlikte dönmüşler, almışlar onu yanına",
+   "sarki": true,
+   "t": [
+    48.1,
+    52.6
+   ]
+  },
+  {
+   "kim": "istavrit",
+   "soz": "Beş hamsi yine bir arada, sevinç dolmuş canına",
+   "sarki": true,
+   "t": [
+    52.9,
+    57.4
+   ]
+  },
+  {
+   "kim": "hepsi",
+   "soz": "Bir, iki, üç, dört, beş, say benimle sen de",
+   "sarki": true,
+   "t": [
+    57.7,
+    62.2
+   ]
+  },
+  {
+   "kim": "hepsi",
+   "soz": "Saymak çok kolaymış, mavi mavi denizde",
+   "sarki": true,
+   "t": [
+    62.5,
+    67.0
+   ]
+  },
+  {
+   "kim": "hepsi",
+   "soz": "Kimseyi bırakmadık, arkadaşlık yaptık!",
+   "sarki": true,
+   "t": [
+    67.3,
+    71.6
+   ]
+  }
+ ]
+}
