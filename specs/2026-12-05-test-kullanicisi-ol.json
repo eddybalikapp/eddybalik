@@ -1,0 +1,20 @@
+{
+ "slug": "2026-12-05-test-kullanicisi-ol",
+ "hook_top": "Uygulamamızı ilk sen dene",
+ "hook_big": "TEST KULLANICISI OL",
+ "label": "Duyuru",
+ "numbered": true,
+ "pill": "ADIM",
+ "step_seconds": 5.0,
+ "steps": [
+  {"title": "Eddy'nin Balık Günlüğü", "fig": "fish", "caption": "Av tahmini, verimli saatler, mera önerisi ve av günlüğü"},
+  {"title": "Google 12 test kullanıcısı istiyor", "fig": "big_text", "value": "12 KİŞİ", "caption": "Play Store'a çıkmak için 14 gün kapalı test şart"},
+  {"title": "Gmail adresini bize gönder", "fig": "big_text", "value": "GMAIL", "caption": "eddybalikapp@gmail.com adresine yaz, listeye ekleyelim"},
+  {"title": "Linke gir, uygulamayı yükle", "fig": "do", "caption": "Link açıklamada: Test kullanıcısı ol de, yükle"},
+  {"title": "14 gün silme", "fig": "dont", "caption": "Bu kadar. Ücretsiz, desteğin için teşekkürler!"}
+ ],
+ "outro_line": "Destek olan herkese teşekkürler",
+ "title": "Uygulamamızı Test Et, Destek Ol 🎣 #shorts",
+ "description": "Eddy'nin Balık Günlüğü uygulamasının Play Store'a çıkması için test kullanıcılarına ihtiyacımız var! Uygulama saatlik hava ve deniz verisine göre av tahmini, en verimli saatler, mera önerileri ve av günlüğü sunuyor.\n\nNasıl katılırım?\n1) Play Store'da kullandığın Gmail adresini eddybalikapp@gmail.com adresine gönder (yorumlara e-posta yazma), test listesine ekleyelim.\n2) Eklendikten sonra bu linke gir ve \"Test kullanıcısı ol\" de: https://play.google.com/apps/testing/com.eddybalik.gunluk\n3) Uygulamayı Play Store'dan yükle ve 14 gün silme.\n\nÜcretsiz. Desteğin için teşekkürler 🙏\n🌐 https://www.eddybalik.com\n\n#balıkavı #balıkçı #balıkçılıkuygulaması #avtahmini #shorts",
+ "tags": ["balık avı", "balıkçılık uygulaması", "av tahmini", "balık günlüğü", "test kullanıcısı", "eddy balık", "shorts"]
+}
