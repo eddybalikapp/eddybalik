@@ -237,11 +237,18 @@ def render(name, secs, fn):
 
 if __name__ == "__main__":
     only_frames = "--kare" in sys.argv
+    kayit = sys.argv[sys.argv.index("--kayit") + 1] if "--kayit" in sys.argv else ep.get("kayit")
     beats = ep["beats"]; t0 = 0.0; voices = []
+    konusan = [i for i, b in enumerate(beats) if b.get("soz") and b.get("kim")]
+    hazir = {}
+    if kayit:  # Erdinç'in kaydı: replik sırası = konuşan beat sırası
+        sys.path.insert(0, HERE); import kayit as K
+        for j, (i, p) in enumerate(zip(konusan, K.bol(kayit, len(konusan), f"{OUT}/parcalar"))):
+            out = f"{OUT}/v{i}.wav"; hazir[i] = (out, K.karakter(p, beats[i]["kim"], out))
     for i, b in enumerate(beats):
         dur = b.get("sure", 2.0)
         if b.get("soz") and b.get("kim"):
-            wav, ln = say(i, b["kim"], b.get("ses", b["soz"]))
+            wav, ln = hazir[i] if i in hazir else say(i, b["kim"], b.get("ses", b["soz"]))
             voices.append((t0 + 0.25, wav)); dur = max(dur, ln + 0.7)
         b["_t0"], b["_T"] = t0, dur; t0 += dur
     total = t0
@@ -258,10 +265,13 @@ if __name__ == "__main__":
     # müzik + sesler
     sys.path.insert(0, os.path.join(ROOT, "tools")); import ses
     ses.uret(total, f"{OUT}/fon.wav", 11)
-    inputs = ["-i", f"{OUT}/fon.wav"]; fl = ["[0:a]volume=0.22[m]"]; mix = ["[m]"]
+    # konuşma varken müzik kısılır (sidechain ducking)
+    inputs = ["-i", f"{OUT}/fon.wav"]; fl = ["[0:a]volume=0.30,aformat=sample_rates=44100:channel_layouts=stereo[m]"]; vs = []
     for j, (st, wav) in enumerate(voices, 1):
-        inputs += ["-i", wav]; fl.append(f"[{j}:a]adelay={int(st * 1000)}|{int(st * 1000)},aformat=channel_layouts=stereo[a{j}]"); mix.append(f"[a{j}]")
-    fl.append("".join(mix) + f"amix=inputs={len(mix)}:normalize=0,loudnorm=I=-16:TP=-1.5[out]")
+        inputs += ["-i", wav]; fl.append(f"[{j}:a]adelay={int(st * 1000)}|{int(st * 1000)},aformat=sample_rates=44100:channel_layouts=stereo[a{j}]"); vs.append(f"[a{j}]")
+    fl.append("".join(vs) + f"amix=inputs={len(vs)}:normalize=0,asplit=2[ses][yan]")
+    fl.append("[m][yan]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[mk]")
+    fl.append("[mk][ses]amix=inputs=2:normalize=0,loudnorm=I=-16:TP=-1.5[out]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(fl), "-map", "[out]", "-ar", "48000", f"{OUT}/mix.wav"], check=True)
     final = f"{OUT}/{ep['slug']}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{OUT}/v.mp4", "-i", f"{OUT}/mix.wav", "-map", "0:v", "-map", "1:a",
