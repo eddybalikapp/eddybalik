@@ -1,0 +1,80 @@
+{
+ "slug": "fikra-04-deniz-sarkisi",
+ "baslik": "Temiz Deniz Şarkısı",
+ "alt_baslik": "Lüfer ile Palamut",
+ "satirlar": [
+  {
+   "kim": "palamut",
+   "soz": "Uy uşaklar, bugün deniz ne güzel! İçumden şarkı söylemek geliyor!"
+  },
+  {
+   "kim": "lufer",
+   "soz": "Şarkı mı? Sen şarkı söyleyince martılar bile kaçar Palamut."
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Vıııın! Şarkı mı dedunuz? Ben de varum! Ben en hızlı söylerum!",
+   "olay": "hamsi_gir"
+  },
+  {
+   "kim": "lufer",
+   "soz": "Peki, madem öyle. Denize bir şarkı yapalum. Ama anlamlı olsun!"
+  },
+  {
+   "kim": "istavrit",
+   "soz": "Ehem. Şarkı mı dediniz? Bilim de bu şarkıya katılmalı.",
+   "olay": "istavrit_gir"
+  },
+  {
+   "kim": "palamut",
+   "soz": "Anlamlı olsun! Deniz temiz kalsın diye söyleyelum! Haydi!"
+  },
+  {
+   "kim": "palamut",
+   "soz": "Uy uşağum, deniz mavi, dalgalar oynar hoppala! Poşet atma, şişe atma, deniz olmasun çöp kutusu!",
+   "sarki": true
+  },
+  {
+   "kim": "lufer",
+   "soz": "Ben Lüfer'um, derum ki, kumsalda çöpünü topla! Martı, yengeç, biz balıklar, hep birlikte teşekkürler!",
+   "sarki": true
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Ben Hamsi, hızlı hızlı! Pipet değil, plankton yerum! Temiz deniz, mutlu Hamsi, vıııın vıııın, çok severum!",
+   "sarki": true
+  },
+  {
+   "kim": "istavrit",
+   "soz": "Ehem, bilimsel bir notum var, dinleyin uşaklar beni! Plastik denizde yıllarca kalır, atmayalım hiç birini!",
+   "sarki": true
+  },
+  {
+   "kim": "hepsi",
+   "soz": "Mavi deniz, temiz deniz, hep beraber koruyalum! Dört arkadaş hep der ki: çöpü çöpe atalum!",
+   "sarki": true
+  },
+  {
+   "kim": "lufer",
+   "soz": "Gördün mü Palamut? Martılar kaçmadı, bak alkışlıyorlar!",
+   "olay": "rahat"
+  },
+  {
+   "kim": "palamut",
+   "soz": "Ben demiştum! Ben bu denizin yıldızıyum!"
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Bir daha söyleyelum! Bir daha! Bir daha!"
+  },
+  {
+   "kim": "lufer",
+   "soz": "Sen de denizi temiz tutacak mısın? Yorumlara yaz uşağum!",
+   "olay": "son"
+  },
+  {
+   "kim": "palamut",
+   "soz": "Bir dahaki şarkıda görüşürüz! Haydi bakalum!"
+  }
+ ]
+}

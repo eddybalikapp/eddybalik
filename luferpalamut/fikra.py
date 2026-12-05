@@ -439,6 +439,11 @@ def make_scene(ep, T, total, end_at):
     STAGE = "sahne" in ev
     AUD = {"lufer": (300, 780, 1, 0.8), "palamut": (640, 820, 1, 0.75), "hamsi": (1280, 760, -1, 0.6), "istavrit": (1640, 720, -1, 0.8)}
     CENTER = (960, 520, 1, 1.15)
+    def singer_at(t):
+        for i, (st, du) in enumerate(T):
+            if S[i].get("sarki") and st <= t < st + du: return S[i]["kim"]
+        return None
+
     def solo_at(t):
         for i, (st, du) in enumerate(T):
             s_ = S[i]
@@ -459,9 +464,18 @@ def make_scene(ep, T, total, end_at):
             return lerp(p[0], tgt[0], k), lerp(p[1], tgt[1], k), (tgt[2] if k > 0.5 else p[2]), lerp(p[3], tgt[3], k), p[4]
         if SP and not STAGE and SP[0] - 1.5 < t < SP[1] + 1.5:
             k = ease((t - SP[0] + 1.5) / 1.3) - ease((t - SP[1]) / 1.3)
-            sx, sy, sf, ss = SONG[kim]; ph = ((t - SP[0]) * BPM / 60) % 1
-            bob = -22 * abs(math.sin(math.pi * ph)) if SP[0] < t < SP[1] else 0
-            return lerp(p[0], sx, k), lerp(p[1], sy + bob, k), (sf if k > 0.5 else p[2]), lerp(p[3], ss, k), p[4]
+            sx, sy, sf, ss = SONG[kim]; beats = (t - SP[0]) * BPM / 60; ph = beats % 1
+            if SP[0] < t < SP[1]:  # dans: ritimde zıpla, sağa sola salın, 2 ölçüde bir dön
+                i_ = BALIKLAR.index(kim) if kim in BALIKLAR else 0
+                sing = singer_at(t); lead = sing == kim or sing == "hepsi"
+                bob = -(40 if lead else 22) * abs(math.sin(math.pi * ph))
+                sway = 28 * math.sin(math.pi * beats / 2 + i_ * 0.9)
+                turn = (beats % 8) >= 7  # 8. vuruşta kendi etrafında dön
+                face = -sf if turn else sf
+                sc = ss * (1 + 0.06 * abs(math.sin(math.pi * ph)) if lead else 1)
+            else:
+                bob = sway = 0; face = sf; sc = ss
+            return lerp(p[0], sx + sway, k), lerp(p[1], sy + bob, k), (face if k > 0.5 else p[2]), lerp(p[3], sc, k), p[4]
         return p
 
     def pos0(kim, t):
@@ -605,11 +619,12 @@ def sesleri_hazirla(ep, ses_dir, out):
     for i, s in enumerate(ep["satirlar"]):
         dst = f"{out}/ses/{i:02d}.wav"
         if s["kim"] == "hepsi":  # 4 balık aynı anda: önce aynı uzunluğa getir, sonra karıştır
-            srcs = [f"{ses_dir}/{i:02d}_{k}.wav" for k in BALIKLAR]; ds = [dur(x) for x in srcs]; tgt = sorted(ds)[len(ds) // 2]
+            ks = [k for k in BALIKLAR if os.path.exists(f"{ses_dir}/{i:02d}_{k}.wav")]  # sesi olan balıklar (2-4)
+            srcs = [f"{ses_dir}/{i:02d}_{k}.wav" for k in ks]; ds = [dur(x) for x in srcs]; tgt = sorted(ds)[len(ds) // 2]
             ins, fl = [], []
-            for j, (x, k, dd) in enumerate(zip(srcs, BALIKLAR, ds)):
+            for j, (x, k, dd) in enumerate(zip(srcs, ks, ds)):
                 ins += ["-i", x]; fl.append(f"[{j}:a]{SES[k]}:tempo={dd / tgt:.4f},highpass=f=70,aresample=44100[a{j}]".replace("rubberband=pitch=1.45:tempo=1.25:tempo", "rubberband=pitch=1.45:tempo").replace("rubberband=pitch=1.05:tempo=0.95:tempo", "rubberband=pitch=1.05:tempo"))
-            fl.append("".join(f"[a{j}]" for j in range(4)) + "amix=inputs=4:normalize=0,volume=0.6,acompressor=threshold=-18dB:ratio=3[o]")
+            fl.append("".join(f"[a{j}]" for j in range(len(ks))) + f"amix=inputs={len(ks)}:normalize=0,volume={2.4 / len(ks):.2f},acompressor=threshold=-18dB:ratio=3[o]")
             subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fl), "-map", "[o]", "-ac", "1", dst], check=True)
         else:
             src = f"{ses_dir}/{i:02d}.wav"
