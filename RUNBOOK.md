@@ -1,4 +1,9 @@
 # Günlük eddybalik Shorts görevi
+KİLİT (HER ŞEYDEN ÖNCE — çift yüklemeyi önler; görev iki Claude hesabında birden açık kalmış olabilir):
+  a. `git pull` ile videolar dalının en güncel halini al. Bugünün İstanbul tarihi T (TZ=Europe/Istanbul date +%F).
+  b. `kilit/T.txt` varsa VEYA gecmis.json 'yuklenenler' içinde tarih==T ve video_id dolu bir kayıt varsa: bugün yükleme zaten yapılmış/başlamış demektir. HİÇBİR ŞEY YÜKLEME, Zapier'i çağırma; "bugün zaten yüklenmiş, atlandı" diye bildir ve bitir.
+  c. Yoksa `kilit/T.txt` dosyasını oluştur (içine saat ve "kilit" yaz), commit et ve HEMEN push et. Push reddedilirse (başka çalışma önce yazmış): `git pull`, b'yi tekrar kontrol et; kilit oradaysa dur. Push başarılı olmadan yükleme yapma.
+  d. Her video yüklendikten hemen sonra gecmis.json'u güncelleyip push et (sona bırakma).
 0. ÖNCE kuyruk.json: 'bekleyenler' listesinde video varsa üretim yapma; listenin ilk 2 öğesini (hazır mp4) sırayla yükle, yüklenenleri listeden çıkar, gecmis.json'a ekle. Kuyruk boşsa 1. adımdan devam et.
 1. `konu_plani.md` içinden gecmis.json'da olmayan konuları seç: 1 tane düğüm/teknik konu + 1 tane 'Tavsiye:' serisinden konu (günde 1+1 karışık). Tavsiye videolarında spec'e "pill": "İPUCU" (hata listelerinde "HATA") koy, fig olarak big_text/do/dont kullan; specs/tavsiye/ altındaki örneklere bak.
 2. Her konu için web'den kısa doğrulama yap; yalnızca emin olunan bilgiyi yaz. Kesin olmayan sayı/iddia yazma.
