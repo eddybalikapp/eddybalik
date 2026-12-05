@@ -36,24 +36,96 @@ def lerp(a, b, k): return a + (b - a) * k
 
 # ---------------- arka plan ----------------
 SEABED = 930
+def _blur(img, r):
+    from PIL import ImageFilter
+    return img.filter(ImageFilter.GaussianBlur(r))
+
 def make_bg(tekne=True):
-    a = np.linspace(0, 1, H)[:, None, None]
-    top, bot = np.array([45, 150, 210]), np.array([12, 60, 125])
-    img = Image.fromarray(np.repeat((top * (1 - a) + bot * a).astype(np.uint8), W, axis=1), "RGB").convert("RGBA")
+    """Kodla üretilen katmanlı su altı arka planı: derinlik, yumuşak ışık huzmeleri, bulanık uzak kayalar/yosunlar,
+    gölgeli kayalar, dokulu kum. Telifsiz, her bölümde aynı."""
+    rng = np.random.default_rng(11)
+    y = np.linspace(0, 1, H)[:, None]
+    top, mid, bot = np.array([70, 185, 225]), np.array([25, 120, 185]), np.array([8, 55, 115])
+    g = np.where(y < 0.5, top * (1 - y / 0.5) + mid * (y / 0.5), mid * (1 - (y - 0.5) / 0.5) + bot * ((y - 0.5) / 0.5))
+    base = np.repeat(g[:, None, :], W, axis=1).reshape(H, W, 3)
+    x = np.linspace(-1, 1, W)[None, :]
+    base = base * (1 - 0.18 * (x ** 2))[..., None]  # kenarlar biraz koyu (vinyet)
+    img = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+    # yumuşak ışık huzmeleri
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-    for i, x in enumerate(range(-300, W + 300, 210)):
-        d.polygon([(x, 0), (x + 80, 0), (x + 330, H), (x + 190, H)], fill=(255, 255, 255, 16 if i % 2 else 9))
-    d.rectangle([0, 0, W, 62], fill=(170, 220, 245, 120))  # yüzey
-    img = Image.alpha_composite(img, ov).convert("RGB"); d = ImageDraw.Draw(img)
-    # tekne gövdesi (yukarıdan sarkan)
-    if tekne: d.chord([860, -150, 1560, 120], 0, 180, fill=(120, 70, 40), outline=(60, 35, 20), width=6)
-    if tekne: d.line([(900, 40), (1520, 40)], fill=(230, 230, 230), width=8)
-    # kum ve kayalar
-    d.rectangle([0, SEABED, W, H], fill=(214, 186, 128))
-    for k in range(0, W + 160, 160): d.ellipse([k - 110, SEABED - 30, k + 110, SEABED + 30], fill=(214, 186, 128))
-    d.ellipse([1600, SEABED - 120, 1900, SEABED + 60], fill=(110, 105, 115))
-    for x in (40, 1750): d.ellipse([x, SEABED - 40, x + 70, SEABED + 10], fill=(240, 200, 170))  # deniz kabuğu
+    for i, x0 in enumerate(range(-300, W + 300, 170)):
+        w = rng.uniform(40, 110); sk = rng.uniform(150, 330)
+        d.polygon([(x0, 0), (x0 + w, 0), (x0 + w + sk, H * 0.9), (x0 + sk - w * 0.6, H * 0.9)], fill=(255, 255, 240, int(rng.uniform(14, 34))))
+    img = Image.alpha_composite(img, _blur(ov, 18))
+    # uzak katman: bulanık koyu kaya ve yosun siluetleri
+    far = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(far)
+    for k in range(14):
+        cx = rng.uniform(-100, W + 100); r = rng.uniform(90, 220)
+        d.ellipse([cx - r * 1.4, SEABED - r * 0.9, cx + r * 1.4, SEABED + r * 0.5], fill=(20, 70, 110, 150))
+    for k in range(40):
+        bx = rng.uniform(0, W); h = rng.uniform(120, 320)
+        pts = [(bx + 18 * math.sin(j * 0.7 + k), SEABED - h * j / 10) for j in range(11)]
+        d.line(pts, fill=(25, 95, 95, 140), width=int(rng.uniform(8, 16)))
+    img = Image.alpha_composite(img, _blur(far, 7))
+    # yüzey parıltısı
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    d.rectangle([0, 0, W, 58], fill=(200, 240, 255, 150))
+    for k in range(0, W, 60): d.arc([k, 40, k + 60, 76], 180, 360, fill=(230, 250, 255, 200), width=4)
+    img = Image.alpha_composite(img, _blur(ov, 2))
+    img = img.convert("RGB"); d = ImageDraw.Draw(img)
+    if tekne:
+        d.chord([860, -150, 1560, 120], 0, 180, fill=(120, 70, 40), outline=(60, 35, 20), width=6)
+        d.line([(900, 40), (1520, 40)], fill=(230, 230, 230), width=8)
+    # kum: dalgalı üst kenar, doku ve kum çizgileri
+    sand = np.zeros((H - SEABED + 40, W, 3)); yy = np.linspace(0, 1, sand.shape[0])[:, None]
+    col_top, col_bot = np.array([228, 202, 142]), np.array([176, 146, 96])
+    sand = (col_top * (1 - yy[..., None]) + col_bot * yy[..., None]).repeat(W, axis=1)
+    sand += rng.normal(0, 7, sand.shape[:2])[..., None]
+    xx = np.arange(W)[None, :]; yi = np.arange(sand.shape[0])[:, None]
+    sand += ((8 * np.sin(xx / 37.0 + yi / 9.0 + np.sin(xx / 150.0) * 3))* (yi > 20))[..., None]
+    sand_img = Image.fromarray(np.clip(sand, 0, 255).astype(np.uint8), "RGB")
+    mask = Image.new("L", sand_img.size, 0); md = ImageDraw.Draw(mask)
+    pts = [(0, sand_img.size[1])] + [(x_, 40 + 14 * math.sin(x_ / 140.0) + 8 * math.sin(x_ / 47.0)) for x_ in range(0, W + 20, 20)] + [(W, sand_img.size[1])]
+    md.polygon(pts, fill=255)
+    global SANDM
+    SANDM = _blur(mask.convert("L"), 1.5)
+    img.paste(sand_img, (0, SEABED - 40), SANDM)
+    d = ImageDraw.Draw(img)
+    # gölgeli kayalar
+    def kaya(cx, cy, rx, ry, c):
+        sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
+        sd.ellipse([cx - rx * 1.1, cy + ry * 0.55, cx + rx * 1.2, cy + ry * 0.95], fill=(40, 30, 20, 110))
+        img.paste(_blur(sh, 10), (0, 0), _blur(sh, 10))
+        for k in range(10):
+            f = k / 10; cc = tuple(int(v * (0.65 + 0.5 * f)) for v in c)
+            d.ellipse([cx - rx * (1 - f * 0.5) - rx * 0.15 * f, cy - ry * (1 - f * 0.45) - ry * 0.25 * f,
+                       cx + rx * (1 - f * 0.55) - rx * 0.15 * f, cy + ry * (1 - f * 0.6) - ry * 0.25 * f], fill=cc)
+    kaya(1750, SEABED - 40, 170, 110, (120, 118, 130))
+    kaya(110, SEABED - 10, 120, 70, (130, 120, 115))
+    kaya(1500, SEABED + 20, 70, 40, (140, 130, 120))
+    for (sx, sy, sc) in ((300, SEABED + 60, (245, 205, 175)), (1180, SEABED + 90, (250, 220, 200)), (1620, SEABED + 70, (235, 190, 160))):
+        for k in range(5):
+            d.pieslice([sx - 30, sy - 26, sx + 30, sy + 26], 200 + k * 28, 228 + k * 28, fill=sc, outline=(190, 140, 110))
+    # deniz yıldızı
+    cx, cy = 820, SEABED + 75
+    star = [(cx + (34 if i % 2 == 0 else 14) * math.cos(-math.pi / 2 + i * math.pi / 5), cy + (34 if i % 2 == 0 else 14) * math.sin(-math.pi / 2 + i * math.pi / 5)) for i in range(10)]
+    d.polygon(star, fill=(240, 120, 70), outline=(180, 70, 40))
     return img
+
+def _caustics(n=12, scale=4):
+    """Zemindeki dalgalı ışık desenleri (döngülü kareler)."""
+    w, h = W // scale, (H - SEABED + 40) // scale
+    X, Y = np.meshgrid(np.arange(w), np.arange(h)); out = []
+    for k in range(n):
+        ph = 2 * np.pi * k / n; v = np.zeros((h, w))
+        for a, fx, fy in ((1.0, 0.11, 0.07), (0.8, -0.08, 0.13), (0.6, 0.15, -0.05)):
+            v += a * np.sin(fx * X + fy * Y * 2.2 + ph + a * np.sin(0.05 * X - ph))
+        v = np.clip((np.abs(v) < 0.35) * 1.0, 0, 1)
+        m = Image.fromarray((v * 70).astype(np.uint8), "L").resize((W, h * scale), Image.BILINEAR)
+        out.append(_blur(m, 2))
+    return out
+CAUS = None; SANDM = None
+
 BG = None
 rng = np.random.default_rng(7)
 BUB = [(rng.uniform(0, W), rng.uniform(0, H), rng.uniform(4, 11), rng.uniform(30, 80)) for _ in range(34)]
@@ -65,13 +137,20 @@ def rock(d):  # saklanılan büyük kaya (balıkların önünde çizilir)
     d.ellipse([560, 760, 700, 850], fill=(112, 108, 122))
 
 def scene_bg(t):
-    img = BG.copy(); d = ImageDraw.Draw(img)
+    global CAUS
+    img = BG.copy()
+    if CAUS is None:
+        from PIL import ImageChops
+        CAUS = [ImageChops.multiply(c.crop((0, 0) + SANDM.size), SANDM) for c in _caustics()]
+    m = CAUS[int(t * 8) % len(CAUS)]
+    img.paste((255, 250, 220), (0, SEABED - 40, W, SEABED - 40 + m.size[1]), m)
+    d = ImageDraw.Draw(img)
     for x, y, r, v in BUB:
         yy = (y - t * v) % H
         d.ellipse([x - r, yy - r, x + r, yy + r], outline=(205, 238, 255), width=2)
     for x, h, ph in WEEDS:
         pts = [(x + 16 * math.sin(t * 1.8 + ph + j * 0.6) * j / 8, SEABED + 10 - h * j / 8) for j in range(9)]
-        d.line(pts, fill=(40, 150, 70), width=15, joint="curve")
+        d.line(pts, fill=(30, 120, 60), width=19, joint="curve"); d.line(pts, fill=(60, 175, 85), width=11, joint="curve")
     return img, d
 
 # ---------------- karakterler ----------------
