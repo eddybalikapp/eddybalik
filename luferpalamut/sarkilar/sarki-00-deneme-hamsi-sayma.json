@@ -1,5 +1,5 @@
 {
- "slug": "fikra-05-hamsi-sayma-sarkisi",
+ "slug": "sarki-00-deneme-hamsi-sayma",
  "baslik": "Hamsi Sayma Şarkısı",
  "alt_baslik": "Lüfer ile Palamut",
  "tekne": false,
@@ -133,5 +133,6 @@
     61.97
    ]
   }
- ]
+ ],
+ "tur": "sarki"
 }

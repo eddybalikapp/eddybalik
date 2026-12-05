@@ -1,5 +1,5 @@
 {
- "slug": "fikra-04-deniz-sarkisi",
+ "slug": "sarki-01-temiz-deniz",
  "baslik": "Temiz Deniz Şarkısı",
  "alt_baslik": "Lüfer ile Palamut",
  "satirlar": [
@@ -76,5 +76,6 @@
    "kim": "palamut",
    "soz": "Bir dahaki şarkıda görüşürüz! Haydi bakalum!"
   }
- ]
+ ],
+ "tur": "sarki"
 }

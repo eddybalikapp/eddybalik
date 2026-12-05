@@ -1,5 +1,5 @@
 {
- "slug": "fikra-05-hamsiler-kardes",
+ "slug": "sarki-02-hamsiler-kardes",
  "baslik": "Hamsiler Kardeş",
  "alt_baslik": "Lüfer ile Palamut",
  "tekne": false,
@@ -142,5 +142,6 @@
     71.6
    ]
   }
- ]
+ ],
+ "tur": "sarki"
 }
