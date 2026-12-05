@@ -1,4 +1,4 @@
-"""Gerçek el fotoğrafları + dokulu yeşil ip + metal iğne ile düğüm sahneleri.
+"""Animasyonlu düğüm sahneleri: açık zemin, dokulu yeşil ip, metal iğne (el yok).
 make_short.py, adımda "scene" alanı varsa sahne(img, ad, t) çağırır.
 Sahne kartı: 960x900, ekranda (60, 470) konumunda.
 """
@@ -7,42 +7,24 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-EL = os.path.join(HERE, "assets", "eller")
+EL = None  # el fotoğrafları kaldırıldı
 CW, CH, SS = 960, 900, 2           # kart boyutu, süper örnekleme
 CX, CY = 60, 470                   # karttaki konum
 
 def ease(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
 
-# ---------- masa zemini (Erdinç'in fotoğrafındaki gri masa) ----------
-_m = Image.open(os.path.join(EL, "el_avuc.jpg")).convert("RGB")
-TABLE = _m.crop((1020, 1150, 1660, 1750)).resize((CW * SS, CH * SS), Image.LANCZOS).filter(ImageFilter.GaussianBlur(3))
-_v = np.asarray(TABLE).astype(np.float32)
-_v = (_v - _v.mean()) * 0.6 + np.array([150, 152, 156])              # düz, hafif gri
-TABLE = Image.fromarray(np.clip(_v, 0, 255).astype(np.uint8))
+# ---------- açık stüdyo zemini (hafif vinyet) ----------
+_y, _x = np.mgrid[0:CH * SS, 0:CW * SS].astype(np.float32)
+_r = np.hypot((_x - CW * SS / 2) / (CW * SS), (_y - CH * SS * 0.45) / (CH * SS))
+_g = 246 - 40 * _r ** 2
+_n = np.random.default_rng(7).normal(0, 1.2, _g.shape)
+TABLE = Image.fromarray(np.clip(np.dstack([_g + _n - 2, _g + _n, _g + _n + 3]), 0, 255).astype(np.uint8))
 _cm = Image.new("L", (CW, CH), 0); ImageDraw.Draw(_cm).rounded_rectangle([0, 0, CW - 1, CH - 1], 36, fill=255)
 CARD_MASK = _cm
 
-# ---------- eller: (dosya, tutuş noktası px) ----------
-HANDS = {"sol": ("el_tutus_sol.png", (360, 940)),    # sağdan giren el, parmak ucu solda
-         "sag": ("el_tutus_sag.png", (1160, 850)),   # soldan giren el, parmak ucu sağda
-         "avuc": ("el_avuc.png", (830, 1150))}       # avuç ortası
-_hc = {}
-def hand_img(name, s):
-    key = (name, round(s, 3))
-    if key not in _hc:
-        f, _ = HANDS[name]; im = Image.open(os.path.join(EL, f)).convert("RGBA")
-        _hc[key] = im.resize((int(im.width * s * SS), int(im.height * s * SS)), Image.LANCZOS)
-    return _hc[key]
-
-def put_hand(cv, name, at, s=None, dx=0.0, dy=0.0):
-    s = s or {"sol": 0.48, "sag": 0.55, "avuc": 0.6}[name]
-    im = hand_img(name, s); px, py = HANDS[name][1]
-    x = int((at[0] + dx) * SS - px * s * SS); y = int((at[1] + dy) * SS - py * s * SS)
-    a = im.split()[3]
-    sh = Image.new("L", cv.size, 0); sh.paste(a, (x + 14 * SS, y + 20 * SS))
-    sh = sh.resize((cv.width // 4, cv.height // 4)).filter(ImageFilter.GaussianBlur(5)).resize(cv.size)
-    cv.paste(Image.new("RGB", cv.size, (40, 42, 46)), (0, 0), sh.point(lambda v: int(v * 0.45)))
-    cv.paste(im, (x, y), im)
+def put_hand(*a, **k):
+    """Eller kullanılmıyor (Erdinç isteği)."""
+    return
 
 # ---------- yol yardımcıları ----------
 def catmull(pts, n=20):
@@ -76,7 +58,7 @@ def offset(path, d):
 
 # ---------- ip ----------
 G_DARK, G_BASE, G_HI, G_STRIPE = (18, 82, 34), (46, 160, 64), (150, 232, 140), (24, 104, 40)
-def rope(cv, path, w=12, frac=1.0, shadow=True):
+def rope(cv, path, w=15, frac=1.0, shadow=True):
     p = partial(path, frac)
     if len(p) < 2: return
     P = [(x * SS, y * SS) for x, y in p]; ws = w * SS
@@ -85,7 +67,7 @@ def rope(cv, path, w=12, frac=1.0, shadow=True):
         sh = Image.new("L", (cv.width // 4, cv.height // 4), 0)
         ImageDraw.Draw(sh).line([(x / 4 + 2 * SS, y / 4 + 3 * SS) for x, y in P], fill=150, width=max(1, ws // 4), joint="curve")
         sh = sh.filter(ImageFilter.GaussianBlur(2.5)).resize(cv.size)
-        cv.paste(Image.new("RGB", cv.size, (40, 42, 46)), (0, 0), sh)
+        cv.paste(Image.new("RGB", cv.size, (150, 150, 156)), (0, 0), sh)
     d.line(P, fill=G_DARK, width=ws + 4 * SS, joint="curve")
     d.line(P, fill=G_BASE, width=ws, joint="curve")
     d.line(offset(P, -ws * 0.18), fill=(90, 200, 100), width=max(2, int(ws * 0.45)), joint="curve")
@@ -105,7 +87,7 @@ def rope(cv, path, w=12, frac=1.0, shadow=True):
     for q in (P[0], P[-1]):                              # yuvarlak uçlar
         r = ws / 2; d.ellipse([q[0] - r, q[1] - r, q[0] + r, q[1] + r], fill=G_BASE, outline=G_DARK, width=SS)
 
-def double_rope(cv, path, gap=15, w=10, frac=1.0):
+def double_rope(cv, path, gap=17, w=13, frac=1.0):
     """İkiye katlanmış misina: path ucu = halka (bight)."""
     a = offset(path, gap / 2); b = offset(path, -gap / 2)
     tip = path[-1]; t0 = path[-2]; ang = math.atan2(tip[1] - t0[1], tip[0] - t0[0])
@@ -142,7 +124,7 @@ def arrow(cv, p, q, col=(255, 150, 40), w=9):
     d.line([P, Q], fill=col, width=w * SS); ang = math.atan2(Q[1] - P[1], Q[0] - P[0])
     for s_ in (-1, 1): d.line([Q, (Q[0] - 34 * SS * math.cos(ang + s_ * 0.5), Q[1] - 34 * SS * math.sin(ang + s_ * 0.5))], fill=col, width=w * SS)
 
-def knot_blob(cv, c, n=3, w=11, rx=26, ry=13):
+def knot_blob(cv, c, n=3, w=14, rx=26, ry=13):
     for i in range(n):
         yy = c[1] - (n - 1) * ry * 0.7 + i * ry * 1.4
         pts = [(c[0] + math.cos(a) * rx, yy + math.sin(a) * ry) for a in np.linspace(0.15, 2 * math.pi - 0.15, 30)]
@@ -150,7 +132,7 @@ def knot_blob(cv, c, n=3, w=11, rx=26, ry=13):
 
 # ---------- PALOMAR sahneleri ----------
 E = (400, 250)                          # iğne gözü
-TOP = (840, 120)                        # sağ el tutuş noktası (ana misina)
+TOP = (1010, 90)                        # ana misina kadraj dışından gelir
 
 def palomar_1(cv, t):                   # misinayı katla, gözden geçir
     k = ease((t - 0.3) / 2.2)
@@ -195,7 +177,7 @@ def palomar_3(cv, t):                   # halkayı iğnenin üstünden geçir
     loop = catmull([(kn[0] - 10, kn[1] + 12), (cx - rx * 0.7, cy - ry * 0.55), (cx - rx, cy + 20), (cx - rx * 0.5, cy + ry * 0.85),
                     (cx, cy + ry), (cx + rx * 0.5, cy + ry * 0.85), (cx + rx, cy + 20), (cx + rx * 0.7, cy - ry * 0.55), (kn[0] + 10, kn[1] + 12)], n=14)
     double_rope(cv, loop[:len(loop) // 2 + 1], gap=0.01, w=0)  if False else None
-    rope(cv, loop, 10); rope(cv, offset(loop, 15), 10)
+    rope(cv, loop, 13); rope(cv, offset(loop, 17), 13)
     put_hand(cv, "sol", TOP)
     put_hand(cv, "sag", (cx - 10, cy + ry + 6))
     if k < 0.9: arrow(cv, (cx + 170, cy + 60), (cx + 60, cy + 60))
@@ -212,17 +194,19 @@ def palomar_4(cv, t):                   # ıslat, iki ucu birlikte çek
     hook(cv, (E[0], E[1] + pull), part="front")
     put_hand(cv, "sol", (TOP[0], TOP[1] - pull))
     put_hand(cv, "sag", (E[0] - 124, E[1] + pull + 400))
-    arrow(cv, (TOP[0] - 120, TOP[1] + 140), (TOP[0] - 40, TOP[1] + 60))
+    arrow(cv, (700, 300), (820, 220))
 
-def palomar_5(cv, t):                   # fazlalığı kes, hazır: iğne avuçta
+def palomar_5(cv, t):                   # fazlalığı kes, hazır
     k = ease(t / 1.2)
-    put_hand(cv, "avuc", (480, 640), s=0.62)
-    e2 = (560, 380)
-    hook(cv, e2, s=0.9, part="back")
-    rope(cv, catmull([(980, -20), (820, 120), (640, 300), (e2[0] + 4, e2[1] - 26)]), 12)
-    knot_blob(cv, (e2[0], e2[1] - 22), n=3, rx=22, ry=11)
-    rope(cv, [(e2[0] + 14, e2[1] - 30), (e2[0] + 14 + 30 * (1 - k) + 8, e2[1] - 44 - 40 * (1 - k))], 11, shadow=False)
-    hook(cv, e2, s=0.9, part="front")
+    e2 = (560, 230)
+    hook(cv, e2, s=1.25, part="back")
+    rope(cv, catmull([(1010, 0), (820, 80), (680, 150), (e2[0] + 4, e2[1] - 34)]), 15)
+    knot_blob(cv, (e2[0], e2[1] - 30), n=3, rx=30, ry=14, w=14)
+    rope(cv, [(e2[0] + 20, e2[1] - 40), (e2[0] + 30 + 60 * (1 - k), e2[1] - 60 - 70 * (1 - k))], 14, shadow=False)
+    hook(cv, e2, s=1.25, part="front")
+    if k < 0.95:
+        d = ImageDraw.Draw(cv); x, y = (e2[0] + 70) * SS, (e2[1] - 90) * SS
+        d.line([(x - 40 * SS, y), (x + 40 * SS, y)], fill=(230, 60, 60), width=5 * SS)
 
 SCENES = {f"palomar_{i}": globals()[f"palomar_{i}"] for i in range(1, 6)}
 
