@@ -638,8 +638,15 @@ if __name__ == "__main__":
     ep = json.load(open(sys.argv[1], encoding="utf-8")); OUT = sys.argv[2]; os.makedirs(OUT, exist_ok=True)
     ses_dir = sys.argv[sys.argv.index("--sesler") + 1]
     BG = make_bg(ep.get("tekne", True))
-    files, durs = sesleri_hazirla(ep, ses_dir, OUT)
-    T, total, end_at = build(ep, durs)
+    MZ = ep.get("muzik")  # hazır şarkı (ör. vidIQ/Lyria): {"dosya": mp3, "basla": sn}; satırlarda "t": [bas, bit]
+    if MZ:
+        SB = 5.0 + BAR  # başlık kartı + 1 ölçü
+        T = [(SB + s["t"][0], s["t"][1] - s["t"][0]) for s in ep["satirlar"]]
+        mz_dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", ses_dir], capture_output=True, text=True).stdout)
+        end_at = SB + mz_dur + 0.5; total = end_at + 7.0; files = []
+    else:
+        files, durs = sesleri_hazirla(ep, ses_dir, OUT)
+        T, total, end_at = build(ep, durs)
     frame = make_scene(ep, T, total, end_at)
     if "--kare" in sys.argv:
         pts = [2.0] + [st + du * 0.5 for st, du in T] + [total - 2]
@@ -651,6 +658,18 @@ if __name__ == "__main__":
     for i in range(int(total * FPS)): p.stdin.write(frame(i / FPS).tobytes())
     p.stdin.close(); assert p.wait() == 0
     sys.path.insert(0, os.path.join(ROOT, "tools")); import ses
+    if MZ:  # şarkı kendi müziğiyle gelir: başlıkta hafif fon, sonra şarkı, sonda tekrar fon
+        ses.uret(total, f"{OUT}/fon.wav", 21)
+        cond = f"between(t,{SB - 0.8:.2f},{end_at:.2f})"
+        fl = [f"[0:a]volume='if({cond},0,0.25)':eval=frame,aformat=sample_rates=44100:channel_layouts=stereo[m]",
+              f"[1:a]adelay={int(SB*1000)}|{int(SB*1000)},aformat=sample_rates=44100:channel_layouts=stereo,apad[s]",
+              "[m][s]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-15:TP=-1.5[out]"]
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{OUT}/fon.wav", "-i", ses_dir, "-filter_complex", ";".join(fl),
+                        "-map", "[out]", "-ar", "48000", f"{OUT}/mix.wav"], check=True)
+        final = f"{OUT}/{ep['slug']}.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{OUT}/v.mp4", "-i", f"{OUT}/mix.wav", "-map", "0:v", "-map", "1:a",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", final], check=True)
+        print(final, round(total, 1), "sn"); sys.exit()
     ses.uret(total, f"{OUT}/fon.wav", 21)
     BL = song_blocks(ep, T)
     if BL:

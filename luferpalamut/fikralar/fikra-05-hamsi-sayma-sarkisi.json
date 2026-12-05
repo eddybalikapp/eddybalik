@@ -1,0 +1,137 @@
+{
+ "slug": "fikra-05-hamsi-sayma-sarkisi",
+ "baslik": "Hamsi Sayma Şarkısı",
+ "alt_baslik": "Lüfer ile Palamut",
+ "tekne": false,
+ "muzik": {
+  "dosya": "vidIQ Lyria, Drive: f05-hamsi-sayma-sarkisi.mp3 (id 1IG2IsYsQZMF3_KNVwghQxgd1SDwpg4e3)"
+ },
+ "satirlar": [
+  {
+   "kim": "hamsi",
+   "soz": "Bir hamsi, bir hamsi, denizde yüzer",
+   "sarki": true,
+   "t": [
+    0.34,
+    4.84
+   ]
+  },
+  {
+   "kim": "hamsi",
+   "soz": "İki hamsi, iki hamsi, dalgada süzer",
+   "sarki": true,
+   "t": [
+    5.17,
+    9.57
+   ]
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Üç hamsi, üç hamsi, kuyruğunu sallar",
+   "sarki": true,
+   "t": [
+    9.97,
+    14.47
+   ]
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Dört hamsi, dört hamsi, hep birlikte hoplar",
+   "sarki": true,
+   "t": [
+    14.77,
+    19.17
+   ]
+  },
+  {
+   "kim": "hepsi",
+   "soz": "Say bakalım, say, say, say! Bir, iki, üç, dört, beş, hay hay!",
+   "sarki": true,
+   "t": [
+    19.47,
+    24.17
+   ]
+  },
+  {
+   "kim": "hepsi",
+   "soz": "Say bakalım, say, say, say! Hamsiler yüzüyor, hay hay hay!",
+   "sarki": true,
+   "t": [
+    24.17,
+    28.77
+   ]
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Beş hamsi, beş hamsi, el ele tutar",
+   "sarki": true,
+   "t": [
+    29.27,
+    33.37
+   ]
+  },
+  {
+   "kim": "lufer",
+   "soz": "Lüfer abi geldi, onlara bakar",
+   "sarki": true,
+   "t": [
+    33.77,
+    38.17
+   ]
+  },
+  {
+   "kim": "palamut",
+   "soz": "Bir, iki, üç, dört, beş, hepsi burada",
+   "sarki": true,
+   "t": [
+    38.47,
+    43.17
+   ]
+  },
+  {
+   "kim": "istavrit",
+   "soz": "Hamsiler mutlu, mavi suda",
+   "sarki": true,
+   "t": [
+    43.17,
+    47.87
+   ]
+  },
+  {
+   "kim": "hepsi",
+   "soz": "Say bakalım, say, say, say! Bir, iki, üç, dört, beş, hay hay!",
+   "sarki": true,
+   "t": [
+    48.17,
+    52.97
+   ]
+  },
+  {
+   "kim": "hepsi",
+   "soz": "Say bakalım, say, say, say! Hamsiler yüzüyor, hay hay hay!",
+   "sarki": true,
+   "t": [
+    52.97,
+    57.57
+   ]
+  },
+  {
+   "kim": "hepsi",
+   "soz": "Bir, iki, üç, dört, beş, yaşasın!",
+   "sarki": true,
+   "t": [
+    57.77,
+    59.87
+   ]
+  },
+  {
+   "kim": "hepsi",
+   "soz": "Hamsiler say say, alkışlasın!",
+   "sarki": true,
+   "t": [
+    60.07,
+    61.97
+   ]
+  }
+ ]
+}
