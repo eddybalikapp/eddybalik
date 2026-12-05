@@ -1,0 +1,42 @@
+{
+  "slug": "2026-12-05-ciftuni-animasyon",
+  "hook_top": "İki misinayı birleştir",
+  "hook_big": "ÇİFT UNİ",
+  "label": "Çift uni düğümü",
+  "steps": [
+    {
+      "title": "İki misinanın uçlarını üst üste koy",
+      "scene": "ciftuni_1",
+      "caption": "Örneğin ana misina + lider"
+    },
+    {
+      "title": "Yeşil uçla halka yap, iki misinayı sar",
+      "scene": "ciftuni_2",
+      "caption": "Turlar yan yana dizilsin"
+    },
+    {
+      "title": "Aynısını mavi uçla diğer tarafta yap",
+      "scene": "ciftuni_3",
+      "caption": "Sarımlar ters yönde olur"
+    },
+    {
+      "title": "Ana misinaları çek, düğümler birleşsin",
+      "scene": "ciftuni_4",
+      "caption": "Islat, uçları kes"
+    }
+  ],
+  "outro_line": "Kaydet, sahilde lazım olacak",
+  "title": "Çift Uni: İki Misinayı Birleştir 🎣 #shorts",
+  "description": "Ana misina ile lideri birleştirmenin kolay yolu: çift uni. Her uca bir uni düğümü, sonra birleştir. Kaydet!\n\n#balıkavı #düğüm #olta #balıkçı #shorts",
+  "tags": [
+    "çift uni düğümü",
+    "double uni knot",
+    "misina birleştirme",
+    "lider bağlama",
+    "olta düğümü",
+    "balık avı",
+    "balıkçı düğümleri",
+    "shorts"
+  ],
+  "konu": "Çift uni düğümü (animasyon)"
+}

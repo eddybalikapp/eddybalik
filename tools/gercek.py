@@ -57,8 +57,11 @@ def offset(path, d):
     return out
 
 # ---------- ip ----------
+PAL = {"g": ((18, 82, 34), (46, 160, 64), (90, 200, 100), (150, 232, 140), (24, 104, 40)),
+       "b": ((20, 58, 120), (58, 128, 210), (105, 168, 236), (205, 230, 255), (36, 92, 168))}
 G_DARK, G_BASE, G_HI, G_STRIPE = (18, 82, 34), (46, 160, 64), (150, 232, 140), (24, 104, 40)
-def rope(cv, path, w=15, frac=1.0, shadow=True):
+def rope(cv, path, w=15, frac=1.0, shadow=True, col="g"):
+    G_DARK, G_BASE, G_MID, G_HI, G_STRIPE = PAL[col]
     p = partial(path, frac)
     if len(p) < 2: return
     P = [(x * SS, y * SS) for x, y in p]; ws = w * SS
@@ -70,7 +73,7 @@ def rope(cv, path, w=15, frac=1.0, shadow=True):
         cv.paste(Image.new("RGB", cv.size, (150, 150, 156)), (0, 0), sh)
     d.line(P, fill=G_DARK, width=ws + 4 * SS, joint="curve")
     d.line(P, fill=G_BASE, width=ws, joint="curve")
-    d.line(offset(P, -ws * 0.18), fill=(90, 200, 100), width=max(2, int(ws * 0.45)), joint="curve")
+    d.line(offset(P, -ws * 0.18), fill=G_MID, width=max(2, int(ws * 0.45)), joint="curve")
     d.line(offset(P, -ws * 0.22), fill=G_HI, width=max(2, int(ws * 0.14)), joint="curve")
     # örgü/burgu çizgileri
     step, acc = ws * 0.7, 0.0
@@ -210,8 +213,18 @@ def palomar_5(cv, t):                   # fazlalığı kes, hazır
 
 SCENES = {f"palomar_{i}": globals()[f"palomar_{i}"] for i in range(1, 6)}
 
+ZOOM = {"klinc": (1.15, (480, 450)), "trilene": (1.15, (480, 450)), "uni": (1.15, (480, 450)), "snell": (1.1, (480, 450)),
+        "ciftuni": (1.4, (480, 450)), "kan": (1.45, (480, 460)), "cerrah": (1.4, (480, 380)), "albright": (1.5, (650, 450)),
+        "fg": (1.4, (600, 420)), "cilmek": (1.0, (480, 450)), "dropper": (1.2, (480, 450)), "kaymaz": (1.1, (480, 420)), "arbor": (1.15, (520, 420))}
+
 def sahne(img, name, t):
+    if name not in SCENES:
+        import dugumler  # noqa: F401  (diğer düğümleri SCENES'e ekler)
     cv = TABLE.copy()
     SCENES[name](cv, t)
+    z, (fx, fy) = ZOOM.get(name.rsplit("_", 1)[0], (1.0, (CW / 2, CH / 2)))
+    if z != 1.0:
+        w, h = CW / z, CH / z; x0 = min(max(fx - w / 2, 0), CW - w); y0 = min(max(fy - h / 2, 0), CH - h)
+        cv = cv.crop((int(x0 * SS), int(y0 * SS), int((x0 + w) * SS), int((y0 + h) * SS)))
     card = cv.resize((CW, CH), Image.LANCZOS)
     img.paste(card, (CX, CY), CARD_MASK)

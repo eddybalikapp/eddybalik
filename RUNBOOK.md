@@ -3,6 +3,7 @@
 1. `konu_plani.md` içinden gecmis.json'da olmayan konuları seç: 1 tane düğüm/teknik konu + 1 tane 'Tavsiye:' serisinden konu (günde 1+1 karışık). Tavsiye videolarında spec'e "pill": "İPUCU" (hata listelerinde "HATA") koy, fig olarak big_text/do/dont kullan; specs/tavsiye/ altındaki örneklere bak.
 2. Her konu için web'den kısa doğrulama yap; yalnızca emin olunan bilgiyi yaz. Kesin olmayan sayı/iddia yazma.
 3. `specs/<tarih>-<slug>.json` yaz (örnek: specs/ornek-iyi-dugum-kurallari.json). 3-5 adım, başlık kısa (en fazla ~45 karakter), Türkçe.
+   DÜĞÜM videoları: fig yerine "scene" kullan (tools/dugumler.py + gercek.py, açık zeminli animasyon; örn. specs/2026-12-05-klinc-animasyon.json). Gerçek el fotoğrafı KULLANMA (Erdinç istemedi).
    fig türleri: hook, hook_line, hook_knot, hook_bait, line_spool, sinker_rig, fish, big_text(value), do, dont.
 4. `python3 tools/make_short.py specs/X.json /tmp/out_X` çalıştır, kare_*.jpg dosyalarına bak; taşan/okunmayan yazı varsa düzelt.
 5. mp4'ü `shorts/<tarih>-<slug>.mp4` olarak videolar dalına commit+push et.

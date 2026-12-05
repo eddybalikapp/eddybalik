@@ -1,0 +1,42 @@
+{
+  "slug": "2026-12-05-cerrah-animasyon",
+  "hook_top": "En kolay birleştirme",
+  "hook_big": "CERRAH",
+  "label": "Cerrah düğümü",
+  "steps": [
+    {
+      "title": "Lideri ana misinanın yanına koy",
+      "scene": "cerrah_1",
+      "caption": "İkisini birlikte tutacaksın"
+    },
+    {
+      "title": "İkisiyle birlikte halka yap",
+      "scene": "cerrah_2",
+      "caption": "İki misina tek ip gibi"
+    },
+    {
+      "title": "Uçları halkadan iki kez geçir",
+      "scene": "cerrah_3",
+      "caption": "Tek değil, iki geçiş"
+    },
+    {
+      "title": "Islat, dört ucu birden çek, kes",
+      "scene": "cerrah_4",
+      "caption": "Düğüm ortada toplanır"
+    }
+  ],
+  "outro_line": "Kaydet, sahilde lazım olacak",
+  "title": "Cerrah Düğümü: Lider Eklemenin Kolay Yolu 🎣 #shorts",
+  "description": "Ana misinaya lider eklemenin en kolay yollarından biri: cerrah düğümü. 4 adımda öğren, kaydet!\n\n#balıkavı #düğüm #olta #balıkçı #shorts",
+  "tags": [
+    "cerrah düğümü",
+    "surgeon's knot",
+    "lider bağlama",
+    "misina birleştirme",
+    "olta düğümü",
+    "balık avı",
+    "balıkçı düğümleri",
+    "shorts"
+  ],
+  "konu": "Cerrah düğümü (animasyon)"
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "2026-12-05-snell-animasyon",
+  "hook_top": "İğneyi sapından bağla",
+  "hook_big": "SNELL",
+  "label": "Snell düğümü",
+  "steps": [
+    {
+      "title": "Misinayı gözden geçir, sap boyunca uzat",
+      "scene": "snell_1",
+      "caption": "Ucu iğnenin dibine kadar uzansın"
+    },
+    {
+      "title": "Ucu geri getirip sapın yanında halka yap",
+      "scene": "snell_2",
+      "caption": "Halka sapa paralel dursun"
+    },
+    {
+      "title": "Halkanın koluyla sapı 6-8 kez sar",
+      "scene": "snell_3",
+      "caption": "Sarımlar sapı ve misinayı birlikte sarar"
+    },
+    {
+      "title": "Ana misinayı çek, sarımları sıkıştır",
+      "scene": "snell_4",
+      "caption": "Islat, sonra ucu kes"
+    }
+  ],
+  "outro_line": "Kaydet, sahilde lazım olacak",
+  "title": "Snell Düğümü: Adım Adım Animasyon 🎣 #shorts",
+  "description": "İğneyi gözünden değil sapından bağlayan snell düğümü. Yemli avda çekiş iğneyle aynı hatta olur. Kaydet!\n\n#balıkavı #düğüm #olta #balıkçı #shorts",
+  "tags": [
+    "snell düğümü",
+    "snell knot",
+    "iğne bağlama",
+    "yemli av",
+    "olta düğümü",
+    "balık avı",
+    "balıkçı düğümleri",
+    "shorts"
+  ],
+  "konu": "Snell düğümü (animasyon)"
+}
