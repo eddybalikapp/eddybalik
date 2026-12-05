@@ -5,16 +5,72 @@
  "etiket": "@luferpalamut",
  "son_soz": "Devamı gelecek bölümde!",
  "beats": [
-  {"tip": "baslik", "sure": 2.6},
-  {"tip": "konus", "kim": "lufer", "soz": "Ula Palamut! Bugün deniz pek sakin, hee?"},
-  {"tip": "konus", "kim": "palamut", "soz": "Sakin ama karnum aç uşağum. Hamsiler nerde daa?"},
-  {"tip": "golge", "kim": "lufer", "soz": "Uyy anam! Arkana bak, arkana!", "sure": 3.2},
-  {"tip": "kovala", "kim": "palamut", "soz": "Hayde kaçalum! Kaçalum!", "sure": 2.8},
-  {"tip": "kovala", "kim": "avci", "soz": "Gelin bakalım küçükler! Ham ham ham!"},
-  {"tip": "saklan", "kim": "lufer", "soz": "Şşşt! Kımıldama, taşın arkasındayuk!", "sure": 3.4},
-  {"tip": "saklan", "kim": "avci", "soz": "Hıh! Nereye kayboldu bu ikisi?", "sure": 3.0},
-  {"tip": "rahat", "kim": "palamut", "soz": "Ha bu da az kalsın bizi yiyordi!"},
-  {"tip": "rahat", "kim": "lufer", "soz": "Biz Karadeniz uşağiyuk, kolay yakalanmayuk!"},
-  {"tip": "son", "sure": 3.5}
+  {
+   "tip": "baslik",
+   "sure": 2.6
+  },
+  {
+   "tip": "konus",
+   "kim": "palamut",
+   "soz": "Haçan uyda, nasılsın?"
+  },
+  {
+   "tip": "konus",
+   "kim": "lufer",
+   "soz": "Uy uşağım, iyi misin? Ula Palamut, ne diyorsun?"
+  },
+  {
+   "tip": "konus",
+   "kim": "lufer",
+   "soz": "Ben Lüfer!"
+  },
+  {
+   "tip": "konus",
+   "kim": "palamut",
+   "soz": "Ben da Palamut! Karnum aç uşağum, hamsiler nerde daa?"
+  },
+  {
+   "tip": "golge",
+   "kim": "lufer",
+   "soz": "Uyy anam! Arkana bak, arkana!",
+   "sure": 3.2
+  },
+  {
+   "tip": "kovala",
+   "kim": "palamut",
+   "soz": "Hayde kaçalum! Kaçalum!",
+   "sure": 2.8
+  },
+  {
+   "tip": "kovala",
+   "kim": "avci",
+   "soz": "Gelin bakalım küçükler! Ham ham ham!"
+  },
+  {
+   "tip": "saklan",
+   "kim": "lufer",
+   "soz": "Şşşt! Kımıldama, taşın arkasındayuk!",
+   "sure": 3.4
+  },
+  {
+   "tip": "saklan",
+   "kim": "avci",
+   "soz": "Hıh! Nereye kayboldu bu ikisi?",
+   "sure": 3.0
+  },
+  {
+   "tip": "rahat",
+   "kim": "palamut",
+   "soz": "Ha bu da az kalsın bizi yiyordi!"
+  },
+  {
+   "tip": "rahat",
+   "kim": "lufer",
+   "soz": "Biz Karadeniz uşağiyuk, kolay yakalanmayuk!"
+  },
+  {
+   "tip": "son",
+   "sure": 3.5
+  }
  ]
 }

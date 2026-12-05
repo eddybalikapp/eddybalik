@@ -110,7 +110,7 @@ def fish(d, cx, cy, s, pal, t, kind, mood="normal", talk=False, face=1):
         d.chord([hx - 62 * s, hy - 48 * s, hx + 62 * s, hy + 40 * s], 180, 360, fill=(70, 60, 50))
         d.polygon([(hx + face * 40 * s, hy - 4 * s), (hx + face * 105 * s, hy + 2 * s), (hx + face * 40 * s, hy + 6 * s)], fill=(55, 45, 38))
 
-def bubble(d, x, y, text, tail_x, tail_y, alpha=1.0, color=(255, 255, 255)):
+def bubble(d, x, y, text, tail_x, tail_y, alpha=1.0, color=(255, 255, 255), below=False):
     f = F(48, "Bold"); maxw = 760
     words, lines, cur = text.split(), [], ""
     for w_ in words:
@@ -119,10 +119,17 @@ def bubble(d, x, y, text, tail_x, tail_y, alpha=1.0, color=(255, 255, 255)):
         else: lines.append(cur); cur = w_
     lines.append(cur)
     tw = max(d.textlength(l, font=f) for l in lines); th = len(lines) * 60
-    x0 = max(30, min(W - 30 - tw - 60, x - tw / 2 - 30)); y0 = y - th - 40
-    d.polygon([(tail_x - 26, y0 + th + 34), (tail_x + 26, y0 + th + 34), (tail_x, tail_y)], fill=color, outline=(20, 20, 30))
-    d.rounded_rectangle([x0, y0, x0 + tw + 60, y0 + th + 40], 30, fill=color, outline=(20, 20, 30), width=5)
-    d.rectangle([tail_x - 23, y0 + th + 30, tail_x + 23, y0 + th + 38], fill=color)
+    x0 = max(30, min(W - 30 - tw - 60, x - tw / 2 - 30))
+    if below:
+        y0 = y
+        d.polygon([(tail_x - 26, y0 + 6), (tail_x + 26, y0 + 6), (tail_x, tail_y)], fill=color, outline=(20, 20, 30))
+        d.rounded_rectangle([x0, y0, x0 + tw + 60, y0 + th + 40], 30, fill=color, outline=(20, 20, 30), width=5)
+        d.rectangle([tail_x - 23, y0 + 2, tail_x + 23, y0 + 10], fill=color)
+    else:
+        y0 = y - th - 40
+        d.polygon([(tail_x - 26, y0 + th + 34), (tail_x + 26, y0 + th + 34), (tail_x, tail_y)], fill=color, outline=(20, 20, 30))
+        d.rounded_rectangle([x0, y0, x0 + tw + 60, y0 + th + 40], 30, fill=color, outline=(20, 20, 30), width=5)
+        d.rectangle([tail_x - 23, y0 + th + 30, tail_x + 23, y0 + th + 38], fill=color)
     for i, l in enumerate(lines):
         d.text((x0 + 30, y0 + 20 + i * 60), l, font=f, fill=(20, 20, 30))
 
@@ -210,8 +217,11 @@ def draw_beat(b, t, T):
         elif kim == "palamut": tx_, ty_ = px + 110, py - 140
         else: tx_, ty_ = (ax + 470, 1260) if tip == "kovala" else (min(W - 120, max(120, -500 + (W + 1000) * (t / T) + 250)), 360)
         by = (ty_ - 90) if (tip == "kovala" and kim == "avci") else max(260, ty_ - 30)
-        bubble(d, tx_, by, soz, max(80, min(W - 80, tx_)), ty_, a,
-               color=(255, 225, 225) if kim == "avci" else (255, 255, 255))
+        if kim == "palamut" and tip in ("konus", "rahat", "baslik"):
+            bubble(d, px, py + 160, soz, px + 60, py + 70, a, below=True)
+        else:
+            bubble(d, tx_, by, soz, max(80, min(W - 80, tx_)), ty_, a,
+                   color=(255, 225, 225) if kim == "avci" else (255, 255, 255))
     if ep.get("etiket"):
         f = F(30, "Bold"); d.text((40, 60), ep["etiket"], font=f, fill=(230, 245, 255))
     return img
