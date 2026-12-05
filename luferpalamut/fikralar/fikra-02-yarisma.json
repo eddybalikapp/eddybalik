@@ -3,6 +3,7 @@
  "baslik": "Denizin Sesi Yarışması",
  "alt_baslik": "Lüfer ile Palamut",
  "tekne": false,
+ "sahne_baslik": "DENİZİN SESİ",
  "satirlar": [
   {"kim": "lufer", "soz": "Da uşaklar, duydunuz mu? Bu akşam koyda büyük yarışma var!"},
   {"kim": "palamut", "soz": "Ne yarışması? Yemek yeme yarışması mı? Ben varum!"},

@@ -198,23 +198,33 @@ def outline_text(d, cx, y, text, f, fill, sw=8):
 # ---------------- zaman çizelgesi ----------------
 BPM = 100; BAR = 4 * 60 / BPM
 def build(ep, durs, title_s=5.0, end_s=7.0):
-    T, t, s0 = [], title_s, None
+    T, t, s0, prev = [], title_s, None, False
     for s, du in zip(ep["satirlar"], durs):
         pre = 1.1 if s.get("olay") else 0.35
+        if not s.get("sarki"): s0 = None
         if s.get("sarki"):
-            if s0 is None: s0 = t + pre + BAR  # 1 ölçü giriş müziği
+            if s0 is None: s0 = t + pre + BAR  # her şarkı bloğu: 1 ölçü giriş müziği
             st = s0 + math.ceil((t + 0.25 - s0) / BAR - 1e-6) * BAR if t + 0.25 > s0 else s0
             T.append((st, du)); t = st + du
             continue
         T.append((t + pre, du)); t += pre + du
     return T, t + 0.8 + end_s, t + 0.8
 
+def song_blocks(ep, T):
+    S, out, cur = ep["satirlar"], [], []
+    for i, s in enumerate(S):
+        if s.get("sarki"): cur.append(i)
+        elif cur: out.append(cur); cur = []
+    if cur: out.append(cur)
+    res = []
+    for idx in out:
+        a = T[idx[0]][0] - BAR; b = T[idx[-1]][0] + T[idx[-1]][1]
+        res.append((a, a + math.ceil((b - a) / BAR + 0.25) * BAR))
+    return res
+
 def song_span(ep, T):
-    idx = [i for i, s in enumerate(ep["satirlar"]) if s.get("sarki")]
-    if not idx: return None
-    a = T[idx[0]][0] - BAR; b = T[idx[-1]][0] + T[idx[-1]][1]
-    b = a + math.ceil((b - a) / BAR + 0.5) * BAR
-    return a, b
+    B = song_blocks(ep, T)
+    return (B[0][0], B[-1][1]) if B else None
 
 def beat_track(dur, out, seed=3):
     """Neşeli 100 bpm ritim: davul, bas, ukulele benzeri akor (kodla üretilir, telifsiz)."""
@@ -281,11 +291,29 @@ def make_scene(ep, T, total, end_at):
     HIDE = {"lufer": (360, 770, 1, 0.75), "palamut": (560, 800, 1, 0.70), "istavrit": (720, 780, -1, 0.65), "hamsi": (470, 700, 1, 0.6)}
     def mv(a, b, k): k = ease(k); return (lerp(a[0], b[0], k), lerp(a[1], b[1], k), b[2] if k > 0.5 else a[2], lerp(a[3], b[3], k))
     SONG = {"lufer": (400, 600, 1, 1.0), "palamut": (820, 640, 1, 0.95), "hamsi": (1180, 540, -1, 0.8), "istavrit": (1540, 600, -1, 0.9)}
-    SP = song_span(ep, T)
+    SP = song_span(ep, T); BL = song_blocks(ep, T)
+    STAGE = "sahne" in ev
+    AUD = {"lufer": (300, 780, 1, 0.8), "palamut": (640, 820, 1, 0.75), "hamsi": (1280, 760, -1, 0.6), "istavrit": (1640, 720, -1, 0.8)}
+    CENTER = (960, 520, 1, 1.15)
+    def solo_at(t):
+        for i, (st, du) in enumerate(T):
+            s_ = S[i]
+            if s_.get("solo") and st - 1.6 < t < st + du + 0.4: return s_["solo"], st, du
+        return None, 0, 0
 
     def pos(kim, t):
         p = pos0(kim, t)
-        if SP and SP[0] - 1.5 < t < SP[1] + 1.5:
+        if STAGE and E("sahne") < t < E("sahne_bit") + 1.5:
+            k = ease((t - E("sahne")) / 1.3) - ease((t - E("sahne_bit")) / 1.3)
+            who, st, du = solo_at(t); tgt = AUD[kim]
+            if who == kim or who == "hepsi":
+                kk = ease((t - st + 1.6) / 1.0) - ease((t - st - du) / 0.4)
+                c = CENTER if who == kim else (360 + 400 * BALIKLAR.index(kim), 580, 1 if kim in ("lufer", "palamut") else -1, 0.9)
+                tgt = mv(AUD[kim], c, kk)
+                ph = ((t - st) * BPM / 60) % 1
+                if st < t < st + du: tgt = (tgt[0], tgt[1] - 20 * abs(math.sin(math.pi * ph)), tgt[2], tgt[3])
+            return lerp(p[0], tgt[0], k), lerp(p[1], tgt[1], k), (tgt[2] if k > 0.5 else p[2]), lerp(p[3], tgt[3], k), p[4]
+        if SP and not STAGE and SP[0] - 1.5 < t < SP[1] + 1.5:
             k = ease((t - SP[0] + 1.5) / 1.3) - ease((t - SP[1]) / 1.3)
             sx, sy, sf, ss = SONG[kim]; ph = ((t - SP[0]) * BPM / 60) % 1
             bob = -22 * abs(math.sin(math.pi * ph)) if SP[0] < t < SP[1] else 0
@@ -347,7 +375,15 @@ def make_scene(ep, T, total, end_at):
         for i, (st, du) in enumerate(T):
             if st <= t < st + du + 0.5: cur = i
             if st <= t < st + du: talk = ep["satirlar"][i]["kim"]
-        in_song = bool(SP and SP[0] <= t < SP[1])
+        in_song = any(a <= t < b for a, b in BL)
+        if STAGE and E("sahne") < t < E("sahne_bit") + 1.0:  # spot ışığı ve jüri masası
+            who, st, du = solo_at(t)
+            ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+            od.rectangle([0, 0, W, H], fill=(0, 10, 30, 70))
+            if who and who != "hepsi": od.polygon([(880, 0), (1040, 0), (1260, 760), (660, 760)], fill=(255, 250, 200, 60))
+            img.paste(ov, (0, 0), ov); d = ImageDraw.Draw(img)
+            d.rounded_rectangle([1520, 790, 1860, 900], 14, fill=(150, 40, 50), outline=(20, 20, 30), width=5)
+            outline_text(d, 1690, 820, "JÜRİ", F(44, "Black"), (255, 220, 90), 0)
         P = {}
         for kim in ("istavrit", "lufer", "palamut", "hamsi"):
             x, y, fc, sc, fast = pos(kim, t); P[kim] = (x, y, sc)
@@ -361,8 +397,9 @@ def make_scene(ep, T, total, end_at):
             for k in range(7):
                 nx = (200 + k * 260 + 40 * math.sin(t + k)) % W; ny = 360 - ((t * 60 + k * 70) % 260)
                 d.ellipse([nx, ny, nx + 26, ny + 20], fill=(255, 230, 90)); d.line([(nx + 24, ny + 10), (nx + 24, ny - 40)], fill=(255, 230, 90), width=5)
-            d.rounded_rectangle([W / 2 - 260, 96, W / 2 + 260, 170], 30, fill=(255, 205, 40), outline=(20, 20, 30), width=5)
-            outline_text(d, W / 2, 108, "♪ BALIK ŞARKISI ♪", F(46, "Black"), (20, 20, 30), 0)
+            ttl = ep.get("sahne_baslik", "BALIK ŞARKISI")
+            d.rounded_rectangle([W / 2 - 300, 96, W / 2 + 300, 170], 30, fill=(255, 205, 40), outline=(20, 20, 30), width=5)
+            outline_text(d, W / 2, 108, ttl, F(46, "Black"), (20, 20, 30), 0)
             if cur is not None and ep["satirlar"][cur].get("sarki"):
                 s = ep["satirlar"][cur]; f = F(48, "ExtraBold")
                 words, lines, c = s["soz"].split(), [], ""
@@ -376,6 +413,13 @@ def make_scene(ep, T, total, end_at):
                 d.text((180, y0 + 14), AD[s["kim"]], font=F(34, "Black"), fill=RENK.get(s["kim"], (200, 60, 40)))
                 for j, l in enumerate(lines): outline_text(d, W / 2, y0 + 56 + j * 62, l, f, (20, 20, 30), 0)
             cur = None
+        if cur is not None and ep["satirlar"][cur].get("puan"):
+            hedef, puan = ep["satirlar"][cur]["puan"]; st, du = T[cur]
+            if t > st + du * 0.55:
+                a = min(1, (t - st - du * 0.55) / 0.3); cx = 960 if hedef == "hepsi" else P[hedef][0]; cy = 300
+                sz = int(80 + 40 * a)
+                d.rounded_rectangle([cx - sz, cy - sz * 0.8, cx + sz, cy + sz * 0.8], 22, fill=(255, 255, 255), outline=(20, 20, 30), width=6)
+                outline_text(d, cx, cy - sz * 0.55, puan, F(int(sz * 0.9), "Black"), (220, 50, 40), 0)
         if cur is not None:
             s = ep["satirlar"][cur]
             if s["kim"] in PP:
@@ -449,14 +493,15 @@ if __name__ == "__main__":
     p.stdin.close(); assert p.wait() == 0
     sys.path.insert(0, os.path.join(ROOT, "tools")); import ses
     ses.uret(total, f"{OUT}/fon.wav", 21)
-    SP = song_span(ep, T)
-    if SP:
-        beat_track(SP[1] - SP[0], f"{OUT}/ritim.wav")
-        inputs = ["-i", f"{OUT}/fon.wav", "-i", f"{OUT}/ritim.wav"]
-        fl = [f"[0:a]volume='if(between(t,{SP[0]-0.5:.2f},{SP[1]+0.5:.2f}),0.04,0.28)':eval=frame,aformat=sample_rates=44100:channel_layouts=stereo[m0]",
-              f"[1:a]adelay={int(SP[0]*1000)}|{int(SP[0]*1000)},volume=0.55,aformat=sample_rates=44100:channel_layouts=stereo,apad[r]",
-              "[m0][r]amix=inputs=2:normalize=0:duration=first[m]"]
-        off = 2
+    BL = song_blocks(ep, T)
+    if BL:
+        inputs = ["-i", f"{OUT}/fon.wav"]; cond = "+".join(f"between(t,{a-0.5:.2f},{b+0.5:.2f})" for a, b in BL)
+        fl = [f"[0:a]volume='if({cond},0.04,0.28)':eval=frame,aformat=sample_rates=44100:channel_layouts=stereo[m0]"]
+        for j, (a, b) in enumerate(BL, 1):
+            beat_track(b - a, f"{OUT}/ritim{j}.wav", seed=j); inputs += ["-i", f"{OUT}/ritim{j}.wav"]
+            fl.append(f"[{j}:a]adelay={int(a*1000)}|{int(a*1000)},volume=0.55,aformat=sample_rates=44100:channel_layouts=stereo,apad[r{j}]")
+        fl.append("[m0]" + "".join(f"[r{j}]" for j in range(1, len(BL) + 1)) + f"amix=inputs={len(BL)+1}:normalize=0:duration=first[m]")
+        off = len(BL) + 1
     else:
         inputs = ["-i", f"{OUT}/fon.wav"]; fl = ["[0:a]volume=0.28,aformat=sample_rates=44100:channel_layouts=stereo[m]"]; off = 1
     vs = []
