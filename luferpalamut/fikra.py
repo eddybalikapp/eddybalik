@@ -21,8 +21,10 @@ ENC = ["-c:v", "libx264", "-crf", "21", "-preset", "veryfast", "-pix_fmt", "yuv4
 # Gemini sesinden karakter sesi: perde (pitch) ve hız
 SES = {"palamut": "rubberband=pitch=1.22", "lufer": "rubberband=pitch=0.84",
        "hamsi": "rubberband=pitch=1.45:tempo=1.25", "istavrit": "rubberband=pitch=1.05:tempo=0.95",
-       "balikci": "rubberband=pitch=0.92"}
-AD = {"lufer": "Lüfer", "palamut": "Palamut", "hamsi": "Hamsi", "istavrit": "İstavrit", "balikci": "Balıkçı"}
+       "balikci": "rubberband=pitch=0.92", "baba": "rubberband=pitch=0.92", "cocuk": "rubberband=pitch=1.15"}
+BALIKLAR = ("lufer", "palamut", "hamsi", "istavrit")
+RENK = {"lufer": (90, 110, 140), "palamut": (35, 60, 130), "hamsi": (200, 50, 50), "istavrit": (170, 130, 20), "hepsi": (200, 60, 40)}
+AD = {"lufer": "Lüfer", "palamut": "Palamut", "hamsi": "Hamsi", "istavrit": "İstavrit", "balikci": "Balıkçı", "baba": "Baba", "cocuk": "Çocuk", "hepsi": "Hep birlikte"}
 
 def F(sz, w="ExtraBold"):
     for p in (f"/usr/share/fonts/opentype/inter/Inter-{w}.otf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
@@ -34,7 +36,7 @@ def lerp(a, b, k): return a + (b - a) * k
 
 # ---------------- arka plan ----------------
 SEABED = 930
-def make_bg():
+def make_bg(tekne=True):
     a = np.linspace(0, 1, H)[:, None, None]
     top, bot = np.array([45, 150, 210]), np.array([12, 60, 125])
     img = Image.fromarray(np.repeat((top * (1 - a) + bot * a).astype(np.uint8), W, axis=1), "RGB").convert("RGBA")
@@ -44,15 +46,15 @@ def make_bg():
     d.rectangle([0, 0, W, 62], fill=(170, 220, 245, 120))  # yüzey
     img = Image.alpha_composite(img, ov).convert("RGB"); d = ImageDraw.Draw(img)
     # tekne gövdesi (yukarıdan sarkan)
-    d.chord([860, -150, 1560, 120], 0, 180, fill=(120, 70, 40), outline=(60, 35, 20), width=6)
-    d.line([(900, 40), (1520, 40)], fill=(230, 230, 230), width=8)
+    if tekne: d.chord([860, -150, 1560, 120], 0, 180, fill=(120, 70, 40), outline=(60, 35, 20), width=6)
+    if tekne: d.line([(900, 40), (1520, 40)], fill=(230, 230, 230), width=8)
     # kum ve kayalar
     d.rectangle([0, SEABED, W, H], fill=(214, 186, 128))
     for k in range(0, W + 160, 160): d.ellipse([k - 110, SEABED - 30, k + 110, SEABED + 30], fill=(214, 186, 128))
     d.ellipse([1600, SEABED - 120, 1900, SEABED + 60], fill=(110, 105, 115))
     for x in (40, 1750): d.ellipse([x, SEABED - 40, x + 70, SEABED + 10], fill=(240, 200, 170))  # deniz kabuğu
     return img
-BG = make_bg()
+BG = None
 rng = np.random.default_rng(7)
 BUB = [(rng.uniform(0, W), rng.uniform(0, H), rng.uniform(4, 11), rng.uniform(30, 80)) for _ in range(34)]
 WEEDS = [(x, rng.uniform(140, 280), rng.uniform(0, 6)) for x in list(range(60, 400, 110)) + list(range(1450, W, 120))]
@@ -194,12 +196,82 @@ def outline_text(d, cx, y, text, f, fill, sw=8):
     tw = d.textlength(text, font=f); d.text((cx - tw / 2, y), text, font=f, fill=fill, stroke_width=sw, stroke_fill=(20, 20, 30))
 
 # ---------------- zaman çizelgesi ----------------
+BPM = 100; BAR = 4 * 60 / BPM
 def build(ep, durs, title_s=5.0, end_s=7.0):
-    T, t = [], title_s
+    T, t, s0 = [], title_s, None
     for s, du in zip(ep["satirlar"], durs):
         pre = 1.1 if s.get("olay") else 0.35
+        if s.get("sarki"):
+            if s0 is None: s0 = t + pre + BAR  # 1 ölçü giriş müziği
+            st = s0 + math.ceil((t + 0.25 - s0) / BAR - 1e-6) * BAR if t + 0.25 > s0 else s0
+            T.append((st, du)); t = st + du
+            continue
         T.append((t + pre, du)); t += pre + du
     return T, t + 0.8 + end_s, t + 0.8
+
+def song_span(ep, T):
+    idx = [i for i, s in enumerate(ep["satirlar"]) if s.get("sarki")]
+    if not idx: return None
+    a = T[idx[0]][0] - BAR; b = T[idx[-1]][0] + T[idx[-1]][1]
+    b = a + math.ceil((b - a) / BAR + 0.5) * BAR
+    return a, b
+
+def beat_track(dur, out, seed=3):
+    """Neşeli 100 bpm ritim: davul, bas, ukulele benzeri akor (kodla üretilir, telifsiz)."""
+    import wave
+    SR = 44100; n = int(dur * SR); x = np.zeros(n); rng = np.random.default_rng(seed)
+    beat = 60 / BPM; t = np.arange(n) / SR
+    def add(sig, at):
+        i = int(at * SR); j = min(n, i + len(sig))
+        if i < n: x[i:j] += sig[:j - i]
+    tt = np.arange(int(0.25 * SR)) / SR
+    kick = np.sin(2 * np.pi * (55 + 90 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 9)
+    sn = rng.standard_normal(len(tt)) * np.exp(-tt * 22) * 0.45 + np.sin(2 * np.pi * 190 * tt) * np.exp(-tt * 20) * 0.3
+    hat = rng.standard_normal(int(0.05 * SR)); hat = np.diff(np.concatenate([[0], hat])) * np.exp(-np.arange(len(hat)) / SR * 70) * 0.12
+    chords = [(261.6, 329.6, 392.0), (196.0, 246.9, 293.7), (220.0, 261.6, 329.6), (174.6, 220.0, 261.6)]  # C G Am F
+    tp = np.arange(int(0.6 * SR)) / SR
+    def pluck(f): return (np.sin(2 * np.pi * f * tp) + 0.4 * np.sin(4 * np.pi * f * tp)) * np.exp(-tp * 6) * 0.16
+    def bass(f): return np.sin(2 * np.pi * f / 2 * tp) * np.exp(-tp * 4) * 0.5
+    k = 0
+    while k * beat < dur:
+        at = k * beat; ch = chords[(k // 4) % 4]
+        if k % 2 == 0: add(kick, at)
+        else: add(sn, at)
+        add(hat, at); add(hat, at + beat / 2)
+        add(bass(ch[0]), at)
+        for m, f in enumerate(ch): add(pluck(f), at + beat / 2 + m * 0.03)
+        k += 1
+    x = x / (np.abs(x).max() + 1e-9) * 0.8
+    w = wave.open(out, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+    w.writeframes((x * 32767).astype(np.int16).tobytes()); w.close()
+
+def pier(img, t, talker):
+    """Sol üstte su üstü penceresi: iskele, çocuk ve babası."""
+    pw, ph, px, py = 640, 330, 30, 80
+    p = Image.new("RGB", (pw, ph), (150, 205, 240)); d = ImageDraw.Draw(p)
+    d.ellipse([480, 20, 560, 100], fill=(255, 220, 90))
+    d.rectangle([0, 230, pw, ph], fill=(40, 120, 190))
+    for k in range(0, pw, 40): d.arc([k, 222, k + 40, 240], 0, 180, fill=(230, 245, 255), width=3)
+    d.rectangle([60, 200, 520, 222], fill=(150, 100, 60), outline=(90, 60, 35), width=3)
+    for x in (90, 250, 410, 500): d.rectangle([x, 222, x + 14, ph], fill=(120, 80, 45))
+    def kisi(x, h, shirt, talk):
+        y0 = 200 - h; hb = 12 * math.sin(t * 9) if talk else 0
+        d.rectangle([x - 18, y0 + h * 0.45, x + 18, 200 - h * 0.35], fill=shirt)
+        d.line([(x - 8, 200 - h * 0.35), (x - 10, 200)], fill=(40, 50, 90), width=10)
+        d.line([(x + 8, 200 - h * 0.35), (x + 10, 200)], fill=(40, 50, 90), width=10)
+        r = h * 0.17; cy = y0 + r + 2
+        d.ellipse([x - r, cy - r, x + r, cy + r], fill=(240, 200, 165), outline=(80, 50, 30), width=2)
+        d.ellipse([x + r * 0.2, cy - r * 0.3, x + r * 0.45, cy - r * 0.05], fill=(20, 20, 30))
+        mo = 4 + (abs(math.sin(t * 15)) * 8 if talk else 0)
+        d.ellipse([x + r * 0.3, cy + r * 0.3, x + r * 0.7, cy + r * 0.3 + mo], fill=(150, 40, 40))
+        d.line([(x + 18, y0 + h * 0.5), (x + 34, y0 + h * 0.62 + hb)], fill=shirt, width=9)
+        return x, cy - r
+    k = kisi(220, 110, (230, 80, 60), talker == "cocuk")
+    b = kisi(330, 170, (60, 110, 160), talker == "baba")
+    d.rounded_rectangle([0, 0, pw - 1, ph - 1], 24, outline=(20, 20, 30), width=6)
+    m = Image.new("L", (pw, ph), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, pw - 1, ph - 1], 24, fill=255)
+    img.paste(p, (px, py), m)
+    return {"cocuk": (px + k[0], py + k[1]), "baba": (px + b[0], py + b[1])}
 
 def make_scene(ep, T, total, end_at):
     S = ep["satirlar"]
@@ -208,8 +280,19 @@ def make_scene(ep, T, total, end_at):
     HOME = {"lufer": (520, 640, 1, 1.15), "palamut": (1000, 700, -1, 1.05), "istavrit": (1480, 560, -1, 0.95), "hamsi": (760, 330, 1, 0.85)}
     HIDE = {"lufer": (360, 770, 1, 0.75), "palamut": (560, 800, 1, 0.70), "istavrit": (720, 780, -1, 0.65), "hamsi": (470, 700, 1, 0.6)}
     def mv(a, b, k): k = ease(k); return (lerp(a[0], b[0], k), lerp(a[1], b[1], k), b[2] if k > 0.5 else a[2], lerp(a[3], b[3], k))
+    SONG = {"lufer": (400, 600, 1, 1.0), "palamut": (820, 640, 1, 0.95), "hamsi": (1180, 540, -1, 0.8), "istavrit": (1540, 600, -1, 0.9)}
+    SP = song_span(ep, T)
 
     def pos(kim, t):
+        p = pos0(kim, t)
+        if SP and SP[0] - 1.5 < t < SP[1] + 1.5:
+            k = ease((t - SP[0] + 1.5) / 1.3) - ease((t - SP[1]) / 1.3)
+            sx, sy, sf, ss = SONG[kim]; ph = ((t - SP[0]) * BPM / 60) % 1
+            bob = -22 * abs(math.sin(math.pi * ph)) if SP[0] < t < SP[1] else 0
+            return lerp(p[0], sx, k), lerp(p[1], sy + bob, k), (sf if k > 0.5 else p[2]), lerp(p[3], ss, k), p[4]
+        return p
+
+    def pos0(kim, t):
         h, hd = HOME[kim], HIDE[kim]
         hide_k = ease((t - E("saklan")) / 1.2) - ease((t - E("rahat")) / 1.5)
         if kim == "istavrit":
@@ -264,23 +347,47 @@ def make_scene(ep, T, total, end_at):
         for i, (st, du) in enumerate(T):
             if st <= t < st + du + 0.5: cur = i
             if st <= t < st + du: talk = ep["satirlar"][i]["kim"]
+        in_song = bool(SP and SP[0] <= t < SP[1])
         P = {}
         for kim in ("istavrit", "lufer", "palamut", "hamsi"):
             x, y, fc, sc, fast = pos(kim, t); P[kim] = (x, y, sc)
             if -400 < x < W + 400 and y > -300:
                 mood = "hiz" if fast else ("kork" if kim == "lufer" and E("olta_in") < t < E("cizme_tak") else "normal")
                 if kim == "hamsi" and E("hamsi_kac") < t < E("hamsi_kac") + 0.3: mood = "kork"
-                fish(d, kim, x, y, sc, t, fc, talk == kim, mood)
+                fish(d, kim, x, y, sc, t, fc, talk == kim or (talk == "hepsi" and kim in BALIKLAR), mood)
         if E("saklan") - 0.2 < t < E("rahat") + 1.6: rock(d)
+        PP = pier(img, t, talk) if E("iskele") < t < E("iskele_kapa") + 1.0 else {}
+        if in_song:  # nota ve karaoke
+            for k in range(7):
+                nx = (200 + k * 260 + 40 * math.sin(t + k)) % W; ny = 360 - ((t * 60 + k * 70) % 260)
+                d.ellipse([nx, ny, nx + 26, ny + 20], fill=(255, 230, 90)); d.line([(nx + 24, ny + 10), (nx + 24, ny - 40)], fill=(255, 230, 90), width=5)
+            d.rounded_rectangle([W / 2 - 260, 96, W / 2 + 260, 170], 30, fill=(255, 205, 40), outline=(20, 20, 30), width=5)
+            outline_text(d, W / 2, 108, "♪ BALIK ŞARKISI ♪", F(46, "Black"), (20, 20, 30), 0)
+            if cur is not None and ep["satirlar"][cur].get("sarki"):
+                s = ep["satirlar"][cur]; f = F(48, "ExtraBold")
+                words, lines, c = s["soz"].split(), [], ""
+                for w_ in words:
+                    tt = (c + " " + w_).strip()
+                    if d.textlength(tt, font=f) <= 1500: c = tt
+                    else: lines.append(c); c = w_
+                lines.append(c)
+                h = 70 + 62 * len(lines); y0 = H - h - 30
+                d.rounded_rectangle([140, y0, W - 140, H - 30], 30, fill=(255, 255, 255), outline=(20, 20, 30), width=6)
+                d.text((180, y0 + 14), AD[s["kim"]], font=F(34, "Black"), fill=RENK.get(s["kim"], (200, 60, 40)))
+                for j, l in enumerate(lines): outline_text(d, W / 2, y0 + 56 + j * 62, l, f, (20, 20, 30), 0)
+            cur = None
         if cur is not None:
             s = ep["satirlar"][cur]
-            if s["kim"] == "balikci": bx, by, tx, ty = 1210, 330, 1210, 110
+            if s["kim"] in PP:
+                tx, ty = PP[s["kim"]]; bx, by = tx + 260, 470; ty = 80 + 330
+            elif s["kim"] in ("cocuk", "baba"): bx, by, tx, ty = 330, 470, 250, 420
+            elif s["kim"] == "balikci": bx, by, tx, ty = 1210, 330, 1210, 110
             else:
                 x, y, sc = P[s["kim"]]
                 hidden = E("saklan") < T[cur][0] < E("rahat")
                 tx, ty = x, (680 if hidden else y - 110 * sc - 30)
                 bx, by = x, ty - 20
-            bubble(d, bx, by, s["soz"], tx, ty, AD[s["kim"]])
+            bubble(d, bx, by + (140 if s["kim"] in ("cocuk", "baba") else 0), s["soz"], tx, ty, AD[s["kim"]])
         # başlık / bitiş kartları
         if t < 5.0:
             a = min(1, t / 0.6) * min(1, (5.0 - t) / 0.5)
@@ -305,10 +412,21 @@ def make_scene(ep, T, total, end_at):
 
 def sesleri_hazirla(ep, ses_dir, out):
     os.makedirs(f"{out}/ses", exist_ok=True); files, durs = [], []
+    def dur(f):
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True); return float(r.stdout)
     for i, s in enumerate(ep["satirlar"]):
-        src, dst = f"{ses_dir}/{i:02d}.wav", f"{out}/ses/{i:02d}.wav"
-        af = SES[s["kim"]] + ",highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=80"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", af, "-ar", "44100", "-ac", "1", dst], check=True)
+        dst = f"{out}/ses/{i:02d}.wav"
+        if s["kim"] == "hepsi":  # 4 balık aynı anda: önce aynı uzunluğa getir, sonra karıştır
+            srcs = [f"{ses_dir}/{i:02d}_{k}.wav" for k in BALIKLAR]; ds = [dur(x) for x in srcs]; tgt = sorted(ds)[len(ds) // 2]
+            ins, fl = [], []
+            for j, (x, k, dd) in enumerate(zip(srcs, BALIKLAR, ds)):
+                ins += ["-i", x]; fl.append(f"[{j}:a]{SES[k]}:tempo={dd / tgt:.4f},highpass=f=70,aresample=44100[a{j}]".replace("rubberband=pitch=1.45:tempo=1.25:tempo", "rubberband=pitch=1.45:tempo").replace("rubberband=pitch=1.05:tempo=0.95:tempo", "rubberband=pitch=1.05:tempo"))
+            fl.append("".join(f"[a{j}]" for j in range(4)) + "amix=inputs=4:normalize=0,volume=0.6,acompressor=threshold=-18dB:ratio=3[o]")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fl), "-map", "[o]", "-ac", "1", dst], check=True)
+        else:
+            src = f"{ses_dir}/{i:02d}.wav"
+            af = SES[s["kim"]] + ",highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=80"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", af, "-ar", "44100", "-ac", "1", dst], check=True)
         r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", dst], capture_output=True, text=True)
         files.append(dst); durs.append(float(r.stdout))
     return files, durs
@@ -316,6 +434,7 @@ def sesleri_hazirla(ep, ses_dir, out):
 if __name__ == "__main__":
     ep = json.load(open(sys.argv[1], encoding="utf-8")); OUT = sys.argv[2]; os.makedirs(OUT, exist_ok=True)
     ses_dir = sys.argv[sys.argv.index("--sesler") + 1]
+    BG = make_bg(ep.get("tekne", True))
     files, durs = sesleri_hazirla(ep, ses_dir, OUT)
     T, total, end_at = build(ep, durs)
     frame = make_scene(ep, T, total, end_at)
@@ -330,8 +449,18 @@ if __name__ == "__main__":
     p.stdin.close(); assert p.wait() == 0
     sys.path.insert(0, os.path.join(ROOT, "tools")); import ses
     ses.uret(total, f"{OUT}/fon.wav", 21)
-    inputs = ["-i", f"{OUT}/fon.wav"]; fl = ["[0:a]volume=0.28,aformat=sample_rates=44100:channel_layouts=stereo[m]"]; vs = []
-    for j, ((st, du), wav) in enumerate(zip(T, files), 1):
+    SP = song_span(ep, T)
+    if SP:
+        beat_track(SP[1] - SP[0], f"{OUT}/ritim.wav")
+        inputs = ["-i", f"{OUT}/fon.wav", "-i", f"{OUT}/ritim.wav"]
+        fl = [f"[0:a]volume='if(between(t,{SP[0]-0.5:.2f},{SP[1]+0.5:.2f}),0.04,0.28)':eval=frame,aformat=sample_rates=44100:channel_layouts=stereo[m0]",
+              f"[1:a]adelay={int(SP[0]*1000)}|{int(SP[0]*1000)},volume=0.55,aformat=sample_rates=44100:channel_layouts=stereo,apad[r]",
+              "[m0][r]amix=inputs=2:normalize=0:duration=first[m]"]
+        off = 2
+    else:
+        inputs = ["-i", f"{OUT}/fon.wav"]; fl = ["[0:a]volume=0.28,aformat=sample_rates=44100:channel_layouts=stereo[m]"]; off = 1
+    vs = []
+    for j, ((st, du), wav) in enumerate(zip(T, files), off):
         inputs += ["-i", wav]; fl.append(f"[{j}:a]adelay={int(st * 1000)}|{int(st * 1000)},aformat=sample_rates=44100:channel_layouts=stereo[a{j}]"); vs.append(f"[a{j}]")
     fl.append("".join(vs) + f"amix=inputs={len(vs)}:normalize=0,asplit=2[ses][yan]")
     fl.append("[m][yan]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[mk]")
