@@ -1,0 +1,45 @@
+{
+  "slug": "2026-12-05-palomar-gercek",
+  "hook_top": "En kolay güçlü düğüm",
+  "hook_big": "PALOMAR",
+  "label": "Palomar düğümü",
+  "steps": [
+    {
+      "title": "Misinayı ikiye katla, gözden geçir",
+      "scene": "palomar_1",
+      "caption": "15 cm kadar katlı misina yeter"
+    },
+    {
+      "title": "Katlı misinayla basit bir düğüm at",
+      "scene": "palomar_2",
+      "caption": "Sıkma, gevşek bırak"
+    },
+    {
+      "title": "Halkayı iğnenin üstünden geçir",
+      "scene": "palomar_3",
+      "caption": "Halka iğnenin tamamını geçsin"
+    },
+    {
+      "title": "Islat, iki ucu birlikte çek",
+      "scene": "palomar_4",
+      "caption": "Islatmak sürtünmeyi azaltır"
+    },
+    {
+      "title": "Fazlalığı kes, iğne hazır",
+      "scene": "palomar_5",
+      "caption": "Ucu çok dipten kesme"
+    }
+  ],
+  "outro_line": "Kaydet, sahilde lazım olacak",
+  "title": "Palomar Düğümü: Gerçek Ellerle 5 Adım 🎣 #shorts",
+  "description": "İğne ve fırdöndü bağlamak için en kolay ve güçlü düğümlerden biri: palomar. Bu kez gerçek ellerle, adım adım. Kaydet!\n\n#balıkavı #düğüm #palomar #olta #shorts",
+  "tags": [
+    "palomar düğümü",
+    "palomar knot",
+    "iğne bağlama",
+    "olta düğümü",
+    "balık avı",
+    "balıkçı düğümleri",
+    "shorts"
+  ]
+}

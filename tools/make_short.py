@@ -1,6 +1,7 @@
 """eddybalik Shorts üretici.
 Kullanım:  python3 tools/make_short.py specs/ORNEK.json cikti_klasoru
 Spec alanları: slug, hook_top, hook_big, label, steps[{title, fig, caption?, value?}], outro_line
+scene: gercek.py sahnesi (ör. palomar_1) verilirse fig yerine gerçek el + ip sahnesi çizilir
 fig türleri: hook, hook_line, hook_knot, hook_bait, line_spool, sinker_rig, fish, big_text (value ile), do, dont
 """
 import json, math, os, subprocess, sys
@@ -212,7 +213,9 @@ def step_fn(n, st):
         d.rounded_rectangle([(W - tw) / 2 - 34, 180, (W + tw) / 2 + 34, 262], 41, fill=ORANGE)
         d.text(((W - tw) / 2, 196), pill, font=F(44), fill=(20, 20, 20))
         ctext(d, 300, st["title"], F(62), alpha=ease(t / 0.4))
-        fig(d, st.get("fig", "hook"), t, st.get("value", ""))
+        if st.get("scene"):
+            import gercek; gercek.sahne(img, st["scene"], t); d = ImageDraw.Draw(img)
+        else: fig(d, st.get("fig", "hook"), t, st.get("value", ""))
         if st.get("caption"): ctext(d, 1400, st["caption"], F(44, "SemiBold"), fill=(210, 225, 235), alpha=ease((t - 0.8) / 0.5))
         footer(img, d); return img
     return fn
