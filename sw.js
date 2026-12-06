@@ -1,6 +1,6 @@
 /* Eddy'nin Balık Günlüğü — service worker: çevrimdışı kabuk + (destekleniyorsa) arka plan kontrolü */
 importScripts("data.js", "districts.js", "core.js");
-const CACHE = "balik-kabuk-v12";
+const CACHE = "balik-kabuk-v13";
 const SHELL = ["./", "index.html", "style.css", "data.js", "districts.js", "core.js", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "logo.webp", "hero.jpg", "tonguc.jpg", "privacy.html"];
 
 self.addEventListener("install", (e) => {
