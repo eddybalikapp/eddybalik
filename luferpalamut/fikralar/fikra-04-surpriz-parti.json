@@ -1,0 +1,27 @@
+{
+ "slug": "fikra-04-surpriz-parti",
+ "baslik": "Hamsi'ye Sürpriz Parti",
+ "alt_baslik": "Lüfer ile Palamut",
+ "satirlar": [
+  {"kim": "palamut", "soz": "Uy uşağum Lüfer, bugün ne gün biliyor musun?"},
+  {"kim": "lufer", "soz": "Biliyrum. Bugün Hamsi'nin doğum günü. Ona sürpriz parti yapacağuz."},
+  {"kim": "palamut", "soz": "Ama nasıl? Hamsi o kadar hızlı ki, biz hazırlanmadan gelir!"},
+  {"kim": "lufer", "soz": "Kayanın arkasına saklanacağuz. O gelince hep birlikte sürpriz diyeceğuz."},
+  {"kim": "palamut", "soz": "Tamam! Ben yosundan pasta yaptum. Mum yerine de parlak bir deniz kabuğu koydum!"},
+  {"kim": "lufer", "soz": "Aferin uşağum. Hadi, herkes kayanın arkasına! Sessiz olun!", "olay": "saklan"},
+  {"kim": "palamut", "soz": "Şşşt. Ben çok sessizum. Hiç ses çıkarmayrum. Bak, duyuyor musun ne kadar sessizum?"},
+  {"kim": "lufer", "soz": "Ula Palamut, en çok sen konuşaysun!"},
+  {"kim": "hamsi", "soz": "Vıııın! Selam uşaklar! Ne yapayruz? Kimden saklanayruz?", "olay": "hamsi_gir"},
+  {"kim": "palamut", "soz": "Hamsi'den saklanayruz! O gelince sürpriz yapacağuz!"},
+  {"kim": "hamsi", "soz": "Hamsi'den mi? Vay! O zaman ben de saklanayrum! Gelince bana da haber verin!"},
+  {"kim": "lufer", "soz": "Uşağum... Hamsi sensun!"},
+  {"kim": "hamsi", "soz": "Ha? Ben miyum? Durun durun, ben kendimi hiç göremedum ki!"},
+  {"kim": "palamut", "soz": "Eh, sürpriz bozuldu. Hadi çıkalum bari.", "olay": "rahat"},
+  {"kim": "palamut", "soz": "Sürpriiiz! İyi ki doğdun Hamsi! Bak, sana yosun pastası!"},
+  {"kim": "hamsi", "soz": "Bana mı? Pasta mı? Yaşasın! Kabuğu hemen üflerum!"},
+  {"kim": "lufer", "soz": "Dur uşağum, önce bir dilek tut!"},
+  {"kim": "hamsi", "soz": "Tuttum bile! Dileğum şu: seneye yine sürpriz olsun. Ama bu sefer ben de saklanayum!"},
+  {"kim": "lufer", "soz": "Sizin en sevdiğiniz doğum günü sürprizi ne? Yorumlara yazın!", "olay": "son"},
+  {"kim": "palamut", "soz": "Bir dahaki macerada görüşürüz uşaklar! Haydi bakalum!"}
+ ]
+}

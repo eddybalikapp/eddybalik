@@ -499,7 +499,7 @@ def make_scene(ep, T, total, end_at):
             base = mv(h, near, (t - T[28][0]) / 1.0) if t < E("saklan") else near
             if t < T[28][0]: base = h
         else: base = h
-        if hide_k > 0 and not (kim == "hamsi" and E("cizme2") < t):
+        if hide_k > 0 and not (kim == "hamsi" and E("cizme2") < t) and not (kim == "istavrit" and t < E("istavrit_gir")):
             x = mv(base, hd, hide_k)
             if t > E("rahat"): x = mv(hd, h, ease((t - E("rahat")) / 1.5))
             base = x
@@ -686,7 +686,7 @@ if __name__ == "__main__":
     for j, ((st, du), wav) in enumerate(zip(T, files), off):
         inputs += ["-i", wav]; fl.append(f"[{j}:a]adelay={int(st * 1000)}|{int(st * 1000)},aformat=sample_rates=44100:channel_layouts=stereo[a{j}]"); vs.append(f"[a{j}]")
     fl.append("".join(vs) + f"amix=inputs={len(vs)}:normalize=0,asplit=2[ses][yan]")
-    fl.append("[m][yan]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[mk]")
+    fl.append("[yan]apad[yanp]"); fl.append("[m][yanp]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[mk]")
     fl.append("[mk][ses]amix=inputs=2:normalize=0,loudnorm=I=-16:TP=-1.5[out]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(fl), "-map", "[out]", "-ar", "48000", f"{OUT}/mix.wav"], check=True)
     final = f"{OUT}/{ep['slug']}.mp4"
