@@ -1,1 +1,2 @@
 2026-12-06 18:42:13 kilit
+18:42:40 HATA: Zapier upload_video 'throttled without retry' (klinc-animasyon). Hiçbir video yüklenmedi. Yeniden denemek için kanalı kontrol edip bu dosyayı silin.
