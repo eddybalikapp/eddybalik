@@ -1,0 +1,19 @@
+{
+ "slug": "fikra-05-tosun-dayi",
+ "baslik": "Tosun Dayı Geliyor!",
+ "alt_baslik": "Lüfer ile Palamut",
+ "bicim": "dikey kısa (30-40 sn)",
+ "not": "İlk yeni-kadro bölümü (7 Aralık 2026). Yeni karakterler: mezgit, ton, kalkan. Çizimleri fikra.py'ye eklenecek; olay adları yeni.",
+ "satirlar": [
+  {"kim": "mezgit", "soz": "Duydunuz mi? Duymadunuz mi? Koca bir canavar geliyor!", "olay": "mezgit_gir"},
+  {"kim": "palamut", "soz": "Canavar mı? Uy anam! Herkes kayanın arkasına!", "olay": "saklan"},
+  {"kim": "hamsi", "soz": "Nereye saklanayrum? Sağa mı, sola mı? Vıııın!", "olay": "hamsi_kac"},
+  {"kim": "lufer", "soz": "Ula Hamsi, dur bir yerde! Bak, gölgesi geliyor!", "olay": "golge"},
+  {"kim": "ton", "soz": "Gel bakayım yeğenum! Dayın geldi!", "olay": "ton_gir"},
+  {"kim": "palamut", "soz": "Tosun Dayı! Canavar dediğiniz benim dayum!"},
+  {"kim": "mezgit", "soz": "Ha? Ben koca dedum, siz canavar anladunuz!"},
+  {"kim": "ton", "soz": "Ben size deniz kestanesi getirdum, kimse saklanmasun!"},
+  {"kim": "kalkan", "soz": "Uy uşaklar... Duyduğunuz her lafa inanmayun. Önce bir bakun.", "olay": "kalkan_ders"},
+  {"kim": "lufer", "soz": "Kalkan Dede haklı. Ama Dede... sen yine ters tarafa bakaysun!", "olay": "son"}
+ ]
+}
