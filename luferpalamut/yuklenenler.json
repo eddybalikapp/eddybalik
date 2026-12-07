@@ -21,7 +21,7 @@
    "tur": "bolum",
    "dosya": "lufer-palamut-bolum-1-karadeniz.mp4",
    "video_id": "vufdNrLR90w",
-   "not": "2026-12-07 Karadeniz ağzıyla Gemini sesli sürüm (Puck/Algenib/Gacrux, balon_degistir.py). Önceki sessiz yükleme YShNRbxNLw4 gizlenecek."
+   "not": "2026-12-07 Karadeniz ağzıyla Gemini sesli sürüm. Eski sessiz yükleme YShNRbxNLw4 silindi."
   },
   {
    "tarih": "2026-12-06",
@@ -31,11 +31,12 @@
    "video_id": null
   },
   {
-   "tarih": "2026-12-06",
+   "tarih": "2026-12-07",
    "baslik": "Lüfer mi, Palamut mu?",
    "tur": "bolum",
-   "dosya": "lufer-palamut-bolum-2.mp4",
-   "video_id": null
+   "dosya": "lufer-palamut-bolum-2-karadeniz.mp4",
+   "video_id": "57b_R2PAfs0",
+   "not": "Karadeniz ağzıyla Gemini sesli sürüm (balon_degistir.py + seslendir_parca.py). Sessiz sürüm hiç yüklenmedi."
   },
   {
    "tarih": "2026-12-07",
@@ -48,15 +49,17 @@
    "tarih": "2026-12-07",
    "baslik": "Haftada 2 Kez Balık",
    "tur": "bolum",
-   "dosya": "lufer-palamut-bolum-3.mp4",
-   "video_id": null
+   "dosya": "lufer-palamut-bolum-3-karadeniz.mp4",
+   "video_id": "ZcAY5e3XSo0",
+   "not": "Karadeniz ağzıyla Gemini sesli sürüm (balon_degistir.py + seslendir_parca.py). Sessiz sürüm hiç yüklenmedi."
   },
   {
-   "tarih": "2026-12-08",
+   "tarih": "2026-12-07",
    "baslik": "Aşçı Martı'nın Izgara Balığı",
    "tur": "bolum",
-   "dosya": "lufer-palamut-bolum-4.mp4",
-   "video_id": null
+   "dosya": "lufer-palamut-bolum-4-karadeniz.mp4",
+   "video_id": "btvmnI1p15Q",
+   "not": "Karadeniz ağzıyla Gemini sesli sürüm (balon_degistir.py + seslendir_parca.py). Sessiz sürüm hiç yüklenmedi."
   },
   {
    "tarih": "2026-12-09",
