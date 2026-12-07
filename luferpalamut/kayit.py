@@ -7,8 +7,30 @@ Komut satırı: python3 luferpalamut/kayit.py <kayit> [n]  -> parçaları ve sü
 """
 import json, os, re, subprocess, sys
 
-# perde katsayısı (>1 ince, <1 kalın). Palamut ve Lüfer değerlerini Erdinç 5 Aralık'ta onayladı.
-PERDE = {"palamut": 1.35, "lufer": 0.88, "balikci": 0.80, "avci": 0.72}
+# Her karakterin sesi Erdinç'in TEK kaydından türetilir (7 Aralık 2026 kararı: herkes farklı duyulsun).
+#  k   : asetrate katsayısı (>1 ince+küçük gırtlak, <1 kalın+iri gövde). Süre korunur.
+#  rb  : ek perde (rubberband, formant korunur) -> aynı "gövde", farklı perde; ses tonunu ayırır.
+#  efekt: karakteri belirgin kılan ek ffmpeg filtreleri (titreme, burun sesi, yankı...).
+# Palamut 1.35 ve Lüfer 0.88 değerlerini Erdinç 5 Aralık'ta onayladı; onlara dokunma.
+SES = {
+    # ana kadro
+    "lufer":     dict(k=0.88),
+    "palamut":   dict(k=1.35),
+    "hamsi":     dict(k=1.60, efekt="treble=g=4:f=4000"),                                   # minik, cırtlak, heyecanlı
+    "istavrit":  dict(k=1.08, rb=1.10, efekt="equalizer=f=1400:t=q:w=1.2:g=7,highpass=f=250"),  # ukala, burnundan konuşur
+    "balikci":   dict(k=0.80),
+    "avci":      dict(k=0.72, efekt="aecho=0.8:0.6:60:0.25"),
+    "marti":     dict(k=1.22, efekt="equalizer=f=2500:t=q:w=1:g=5"),                      # Aşçı Martı: tiz, keskin
+    # yeni kadro (7 Aralık 2026)
+    "ton":       dict(k=0.64, efekt="equalizer=f=120:t=q:w=1:g=5,aecho=0.8:0.5:40:0.2"),  # Tosun Dayı: dev, gümbür gümbür
+    "kalkan":    dict(k=0.82, rb=0.92, efekt="vibrato=f=5.5:d=0.18,lowpass=f=5000"),      # Kalkan Dede: yaşlı, titrek
+    "mezgit":    dict(k=1.28, rb=1.08, efekt="equalizer=f=1800:t=q:w=1:g=6"),             # Mezgit Teyze: ince, cıvıl
+    "mutur":     dict(k=1.45, efekt="aecho=0.8:0.7:25:0.25,treble=g=3"),                  # Mutur Mustafa: neşeli, parlak
+    "barbun":    dict(k=1.05, rb=0.90, efekt="chorus=0.6:0.9:50:0.4:0.25:2"),            # Barbun Bey: gösterişli, tok
+    "yengec":    dict(k=0.90, rb=0.84, efekt="highpass=f=300,lowpass=f=3200,equalizer=f=900:t=q:w=1:g=6"),  # Yengeç Yaşar: kısık, hırıltılı
+    "karabatak": dict(k=0.94, rb=0.88, efekt="flanger=delay=2:depth=3:speed=0.3,aecho=0.8:0.6:90:0.3"),    # Karabatak Kemal: sinsi kötü
+}
+PERDE = {k: v["k"] for k, v in SES.items()}  # eski kodla uyum
 SR = 48000
 
 
@@ -51,9 +73,12 @@ def bol(kayit, n, klasor):
 
 
 def karakter(girdi, kim, cikti):
-    k = PERDE.get(kim, 1.0)
-    af = (f"highpass=f=80,lowpass=f=9000,asetrate={int(SR * k)},aresample={SR},atempo={1 / k:.4f},"
-          "acompressor=threshold=-20dB:ratio=3:attack=5:release=80,volume=1.4")
+    s = SES.get(kim, {})
+    k = s.get("k", 1.0)
+    af = f"aresample={SR},highpass=f=80,lowpass=f=9000,asetrate={int(SR * k)},aresample={SR},atempo={1 / k:.4f}"
+    if s.get("rb"): af += f",rubberband=pitch={s['rb']}:formant=preserved"
+    if s.get("efekt"): af += "," + s["efekt"]
+    af += ",acompressor=threshold=-20dB:ratio=3:attack=5:release=80,volume=1.4,alimiter=limit=0.95"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", girdi, "-af", af, "-ac", "1", "-ar", "44100", cikti], check=True)
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", cikti],
                        capture_output=True, text=True)
