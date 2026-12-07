@@ -227,7 +227,7 @@ def body_layer(d, kind, cx, cy, s, face):
     d._image.paste(lay, (int(cx - ox), int(cy - oy)), lay) if hasattr(d, "_image") else None
 
 BUYUK = 1.12  # karakterler bir tık büyük
-def fish(d, kind, cx, cy, s, t, face=1, talk=False, mood="normal"):
+def fish(d, kind, cx, cy, s, t, face=1, talk=False, mood="normal", acik=None):
     s = s * BUYUK
     pal = PAL[kind]; L, hk = SHAPE[kind]
     fast = mood == "hiz"
@@ -264,6 +264,7 @@ def fish(d, kind, cx, cy, s, t, face=1, talk=False, mood="normal"):
         d.line([P(L * 0.45, -48), P(L * 0.75, -36)], fill=(20, 20, 30), width=max(3, int(8 * s)))
     # ağız
     mo = (abs(math.sin(t * 17)) * 20 + 2 if talk else 4) * s
+    if acik is not None: mo = (4 + 26 * acik) * s  # sese göre ağız (0-1)
     mx, my = P(L * 0.92, 18)
     d.ellipse([mx - 20 * s, my - mo / 2 - 3, mx + 20 * s, my + mo / 2 + 3], fill=(150, 30, 40))
     if kind == "lufer":
