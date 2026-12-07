@@ -647,6 +647,9 @@ if __name__ == "__main__":
     else:
         files, durs = sesleri_hazirla(ep, ses_dir, OUT)
         T, total, end_at = build(ep, durs)
+    AD = {"palamut": "Palamut", "lufer": "Lüfer", "hamsi": "Hamsi", "istavrit": "İstavrit", "balikci": "Balıkçı", "hepsi": "Hepsi"}
+    json.dump([[round(st, 2), round(st + du, 2), AD.get(s["kim"], s["kim"].title()) + ": " + s["soz"]] for (st, du), s in zip(T, ep["satirlar"])],
+              open(f"{OUT}/altyazi.json", "w", encoding="utf-8"), ensure_ascii=False)  # kisa_kes.py dikey Shorts altyazısı için
     frame = make_scene(ep, T, total, end_at)
     if "--kare" in sys.argv:
         pts = [2.0] + [st + du * 0.5 for st, du in T] + [total - 2]
