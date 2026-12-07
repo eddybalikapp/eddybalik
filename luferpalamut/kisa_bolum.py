@@ -4,7 +4,7 @@ Kullanım:
   python3 luferpalamut/kisa_bolum.py <fikra.json> <cikti_klasoru> --sesler <klasor> [--kare]
   <klasor>/NN.wav : her satırın KARAKTER SESİ (kayit.karakter ile perdelenmiş hali).
 Ağızlar sesin yüksekliğine göre açılıp kapanır (dudak senkronu).
-Sahne düzeni bölüme özel: KOREO[slug] (aşağıda). Yeni bölüm = yeni koreografi fonksiyonu.
+Sahne düzeni: KOREO[slug] varsa ona özel, yoksa koreo_genel (JSON olaylarından otomatik; ayrıntı koreo_genel belgesinde).
 """
 import json, math, os, subprocess, sys, wave
 import numpy as np
@@ -156,11 +156,76 @@ def koreo_tosun(ep, T):
     return yer, ek, mood, gizli, ["kalkan", "lufer", "palamut", "mezgit", "hamsi", "ton"]
 
 
+def koreo_genel(ep, T):
+    """JSON'dan otomatik sahne. İsteğe bağlı ep["kadro"] = {kim: [x, y, yon, olcek]}.
+    Olaylar: <kim>_gir (ekrana girer), <kim>_cik (çıkar), saklan / rahat (kaya arkası), golge (karartma + büyük gölge),
+    hamsi_kac (Hamsi panikle fırlar). Kumdakiler (kalkan, yengec) saklanmaz."""
+    S = ep["satirlar"]
+    ev = {s["olay"]: T[i][0] - 0.9 for i, s in enumerate(S) if s.get("olay")}
+    E = lambda k: ev.get(k, 1e9)
+    kims = list(dict.fromkeys([s["kim"] for s in S if s["kim"] not in ("hepsi", "balikci")] + list(ep.get("kadro", {}))))
+    OLC = {"ton": 1.05, "hamsi": 0.65, "mutur": 0.8, "karabatak": 0.75, "kalkan": 0.85, "yengec": 0.8}
+    KUM = {"kalkan": (870, 1700, 1), "yengec": (250, 1640, 1)}
+    SLOT = [(290, 700, 1), (790, 1020, -1), (300, 1300, 1), (790, 500, -1), (760, 1330, -1), (540, 860, 1)]
+    HIDE = [(170, 1420), (440, 1440), (300, 1380), (610, 1400), (520, 1450)]
+    HOME, j = {}, 0
+    for k in kims:
+        if k in ep.get("kadro", {}): HOME[k] = tuple(ep["kadro"][k])
+        elif k in KUM: HOME[k] = KUM[k] + (OLC.get(k, 0.82),)
+        else: HOME[k] = SLOT[j % len(SLOT)] + (OLC.get(k, 0.82),); j += 1
+    G = lambda k: ev.get(k + "_gir", -1e9)  # giriş olayı yoksa baştan sahnede
+    gizlenen = [k for k in kims if k not in KUM and G(k) < E("saklan")]
+    HID = {k: HIDE[i % len(HIDE)] + (1, HOME[k][3] * 0.78) for i, k in enumerate(gizlenen)}
+    OFF = {k: ((-420 if HOME[k][0] < 540 else W + 420), HOME[k][1], 1 if HOME[k][0] < 540 else -1, HOME[k][3]) for k in kims}
+    sakla = lambda t: ease((t - E("saklan")) / 1.0) - ease((t - E("rahat")) / 1.4)
+    gelis = sorted(v for k, v in ev.items() if k.endswith("_gir"))
+
+    def yer(kim, t):
+        h = HOME[kim]; fast = False
+        if kim in KUM: return h + (False,)
+        if t < G(kim): return OFF[kim] + (False,)
+        if kim == "hamsi" and E("hamsi_kac") <= t < E("hamsi_kac") + 2.6:
+            k = t - E("hamsi_kac"); xs = [h[0], 170, 910, 200, 540]; i = min(3, int(k / 0.55)); f = (k % 0.55) / 0.55
+            if k < 2.2: return lerp(xs[i], xs[i + 1], ease(f)), 820 + 80 * math.sin(k * 7), 1 if xs[i + 1] > xs[i] else -1, h[3], True
+            b = mv((540, 900, 1, h[3]), HID.get(kim, h), (k - 2.2) / 0.4); return b + (True,)
+        base = h
+        if G(kim) > -1e8 and t < G(kim) + 1.2:
+            base = mv(OFF[kim], h, (t - G(kim)) / 1.1); fast = True
+        if t > E(kim + "_cik"):
+            base = mv(h, OFF[kim], (t - E(kim + "_cik")) / 1.0); fast = t - E(kim + "_cik") < 1.0
+            base = (base[0], base[1], -OFF[kim][2], base[3])
+        if kim in HID and t > G(kim):
+            hk = sakla(t)
+            if hk > 0 and not (kim == "hamsi" and E("hamsi_kac") <= t < E("hamsi_kac") + 2.6): base = mv(base, HID[kim], hk)
+        return base[0], base[1] + 10 * math.sin(t * 2 + len(kim)), base[2], base[3], fast
+
+    def ek(img, d, t, P):
+        g = E("golge")
+        if g - 0.2 < t < 1e8:
+            bit = next((v for v in gelis if v > g), g + 3.0)
+            k = ease((t - g) / 1.0) * (1 - ease((t - bit - 0.2) / 1.0))
+            if k > 0.01:
+                ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+                od.rectangle([0, 0, W, H], fill=(0, 10, 40, int(110 * k)))
+                gx = lerp(1600, 700, ease((t - g) / (bit - g + 1.0)))
+                od.ellipse([gx - 400, 840, gx + 400, 1170], fill=(0, 5, 20, int(170 * k)))
+                od.polygon([(gx + 370, 1005), (gx + 580, 850), (gx + 580, 1160)], fill=(0, 5, 20, int(170 * k)))
+                img.paste(ov, (0, 0), ov)
+        if E("saklan") - 0.2 < t < E("rahat") + 1.4: kaya(ImageDraw.Draw(img))
+
+    def mood(kim, t):
+        g = E("golge"); bit = next((v for v in gelis if v > g), g + 3.0)
+        return "kork" if g < t < bit + 0.3 else "normal"
+    gizli = lambda i: S[i]["kim"] in HID and E("saklan") <= T[i][0] < E("rahat")
+    sira = [k for k in kims if k in KUM] + sorted([k for k in kims if k not in KUM], key=lambda k: HOME[k][3])
+    return yer, ek, mood, gizli, sira
+
+
 KOREO = {"fikra-05-tosun-dayi": koreo_tosun}
 
 
 def make_frame(ep, T, total, end_at, Z):
-    yer, ek, mood, gizli, sira = KOREO[ep["slug"]](ep, T)
+    yer, ek, mood, gizli, sira = KOREO.get(ep["slug"], koreo_genel)(ep, T)
     S = ep["satirlar"]
     kadro_ad = list(dict.fromkeys(s["kim"] for s in S))
 
