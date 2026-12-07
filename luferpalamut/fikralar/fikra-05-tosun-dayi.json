@@ -11,7 +11,7 @@
   {"kim": "lufer", "soz": "Ula Hamsi, dur bir yerde! Bak, gölgesi geliyor!", "olay": "golge"},
   {"kim": "ton", "soz": "Gel bakayım yeğenum! Dayın geldi!", "olay": "ton_gir"},
   {"kim": "palamut", "soz": "Tosun Dayı! Canavar dediğiniz benim dayum!"},
-  {"kim": "mezgit", "soz": "Ha? Ben koca dedum, siz canavar anladunuz!"},
+  {"kim": "mezgit", "soz": "Ha? Koca olduğu doğru... Canavar kısmını galiba ben uydurdum!"},
   {"kim": "ton", "soz": "Ben size deniz kestanesi getirdum, kimse saklanmasun!"},
   {"kim": "kalkan", "soz": "Uy uşaklar... Duyduğunuz her lafa inanmayun. Önce bir bakun.", "olay": "kalkan_ders"},
   {"kim": "lufer", "soz": "Kalkan Dede haklı. Ama Dede... sen yine ters tarafa bakaysun!", "olay": "son"}
