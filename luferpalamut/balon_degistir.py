@@ -1,6 +1,6 @@
 """Hazır bir bölümdeki konuşma balonlarının metnini değiştirir (eski balonun üstüne yenisini çizer).
 Kullanım: python3 luferpalamut/balon_degistir.py <video.mp4> <balonlar.json> <cikti_sessiz.mp4>
-balonlar.json: [{"bas": 0.8, "bit": 2.5, "soz": "Yeni metin", "genislik_min": 0, "genislik_max": 9999}, ...]
+balonlar.json: [{"bas": 0.8, "merkez": [cx, cy] (isteğe bağlı; bilgi kartlarını ayırmak için), "bit": 2.5, "soz": "Yeni metin", "genislik_min": 0, "genislik_max": 9999}, ...]
 Zaman pencereleri ±0.1 sn esnektir; çakışırsa en son başlayan kayıt seçilir. Her karede beyaz balon kutuları bulunur (min. 150x40 px); kutu, zamanı (ve genişliği) tutan kaydın metniyle yeniden çizilir.
 Balonun alt kenarı sabit kalır (kuyruk yerinde), gerekirse balon yukarı ve yanlara büyür. Ses kopyalanır.
 """
@@ -25,7 +25,14 @@ def sar(soz, maxw=W - 60):
         t = (cur + " " + k).strip()
         if FONT.getlength(t) + 60 > maxw and cur: satirlar.append(cur); cur = k
         else: cur = t
-    satirlar.append(cur); return satirlar
+    satirlar.append(cur)
+    if len(satirlar) > 1 and maxw == W - 60:  # dengeli kır: son satır tek kelime kalmasın
+        hedef = FONT.getlength(soz) / len(satirlar) + 60
+        while hedef < maxw:
+            dene = sar(soz, hedef)
+            if len(dene) == len(satirlar): return dene
+            hedef += 20
+    return satirlar
 
 
 def ciz(img, box, soz):
@@ -56,14 +63,19 @@ while True:
     if adaylar:
         lab, _ = ndimage.label(a.min(axis=2) > 243)
         kutular = []
-        for s in ndimage.find_objects(lab):
-            h = s[0].stop - s[0].start; w = s[1].stop - s[1].start
-            if w > 150 and 40 < h < 300: kutular.append((s[1].start, s[0].start, s[1].stop, s[0].stop))
+        for li, s in enumerate(ndimage.find_objects(lab), 1):
+            w = s[1].stop - s[1].start
+            if w <= 150: continue
+            m = lab[s] == li; rw = m.sum(axis=1); ys = np.where(rw >= 0.7 * rw.max())[0]
+            y0 = s[0].start + ys.min(); y1 = s[0].start + ys.max() + 1  # kuyruksuz dikdörtgen
+            if 40 < y1 - y0 < 300: kutular.append((s[1].start, y0, s[1].stop, y1))
         if kutular:
             img = Image.fromarray(a.copy())
             for k in kutular:
                 w = k[2] - k[0]
-                uy = [b for b in adaylar if b.get("genislik_min", 0) <= w <= b.get("genislik_max", 9999)]
+                cx, cy = (k[0] + k[2]) / 2, (k[1] + k[3]) / 2
+                uy = [b for b in adaylar if b.get("genislik_min", 0) <= w <= b.get("genislik_max", 9999)
+                      and ("merkez" not in b or (abs(b["merkez"][0] - cx) < 90 and abs(b["merkez"][1] - cy) < 90))]
                 if uy: ciz(img, k, uy[0]["soz"]); sayac[uy[0]["soz"]] = sayac.get(uy[0]["soz"], 0) + 1
             a = np.asarray(img)
     enc.stdin.write(a.tobytes())
