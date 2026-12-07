@@ -1,52 +1,11 @@
 [
-{
-"bas": 0.7,
-"bit": 2.5,
-"soz": "Uy uşağum, bak parlak bir şey!"
-},
-{
-"bas": 2.5,
-"bit": 4.4,
-"soz": "Ula Palamut, dokunma! O oltadur!"
-},
-{
-"bas": 5.8,
-"bit": 8.4,
-"soz": "Ayyy! Uçayrum, uçayrum!",
-"genislik_min": 400
-},
-{
-"bas": 6.9,
-"bit": 9.1,
-"soz": "Eyvah... gitti bizum uşak!",
-"genislik_max": 399
-},
-{
-"bas": 10.2,
-"bit": 12.9,
-"soz": "Geldi da! Bu akşam ızgara yapacağum!",
-"genislik_min": 500
-},
-{
-"bas": 12.7,
-"bit": 15.5,
-"soz": "Anaaa! Kurtarın beni!",
-"genislik_max": 499
-},
-{
-"bas": 16.7,
-"bit": 19.1,
-"soz": "Ha bu ne? Düğüm koptu da!"
-},
-{
-"bas": 19.7,
-"bit": 22.3,
-"soz": "Ben sana demedum mi, ha?"
-},
-{
-"bas": 22.3,
-"bit": 31,
-"soz": "Ama bak... bedava küpe oldi!",
-"genislik_max": 850
-}
+ {"bas": 0.7, "bit": 2.5, "soz": "Uy uşağum, bak a, parlak bir şey!"},
+ {"bas": 2.5, "bit": 4.4, "soz": "Ula Palamut, dokunma! O oltadur, bilaysun!"},
+ {"bas": 5.8, "bit": 8.4, "soz": "Uy anam! Uçayrum, uçayrum!", "genislik_min": 400},
+ {"bas": 6.9, "bit": 9.1, "soz": "Eyvah... gitti bizum uşak!", "genislik_max": 399},
+ {"bas": 10.2, "bit": 12.9, "soz": "Geldi da! Bu akşam ızgara yapacağum!", "genislik_min": 500},
+ {"bas": 12.7, "bit": 15.5, "soz": "Anaaa! Kurtarun beni!", "genislik_max": 499},
+ {"bas": 16.7, "bit": 19.1, "soz": "Ha bu ne? Düğüm koptu da!"},
+ {"bas": 19.7, "bit": 22.3, "soz": "Ben sana demedum mi, ha?"},
+ {"bas": 22.3, "bit": 31, "soz": "Ama bak a... bedava küpe oldi!", "genislik_max": 850}
 ]
