@@ -23,7 +23,7 @@ SES = {
     "marti":     dict(k=1.22, efekt="equalizer=f=2500:t=q:w=1:g=5"),                      # Aşçı Martı: tiz, keskin
     # yeni kadro (7 Aralık 2026)
     "ton":       dict(k=0.64, efekt="equalizer=f=120:t=q:w=1:g=5,aecho=0.8:0.5:40:0.2"),  # Tosun Dayı: dev, gümbür gümbür
-    "kalkan":    dict(k=0.82, rb=0.92, efekt="vibrato=f=5.5:d=0.18,lowpass=f=5000"),      # Kalkan Dede: yaşlı, titrek
+    "kalkan":    dict(k=0.82, rb=0.92, efekt="lowpass=f=5000,vibrato=f=5.5:d=0.18"),      # Kalkan Dede: yaşlı, titrek
     "mezgit":    dict(k=1.28, rb=1.08, efekt="equalizer=f=1800:t=q:w=1:g=6"),             # Mezgit Teyze: ince, cıvıl
     "mutur":     dict(k=1.45, efekt="aecho=0.8:0.7:25:0.25,treble=g=3"),                  # Mutur Mustafa: neşeli, parlak
     "barbun":    dict(k=1.05, rb=0.90, efekt="chorus=0.6:0.9:50:0.4:0.25:2"),            # Barbun Bey: gösterişli, tok
@@ -78,7 +78,7 @@ def karakter(girdi, kim, cikti):
     af = f"aresample={SR},highpass=f=80,lowpass=f=9000,asetrate={int(SR * k)},aresample={SR},atempo={1 / k:.4f}"
     if s.get("rb"): af += f",rubberband=pitch={s['rb']}:formant=preserved"
     if s.get("efekt"): af += "," + s["efekt"]
-    af += ",acompressor=threshold=-20dB:ratio=3:attack=5:release=80,volume=1.4,alimiter=limit=0.95"
+    af += ",acompressor=threshold=-20dB:ratio=3:attack=5:release=80,volume=1.4,alimiter=limit=0.95,afade=t=in:d=0.03"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", girdi, "-af", af, "-ac", "1", "-ar", "44100", cikti], check=True)
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", cikti],
                        capture_output=True, text=True)
