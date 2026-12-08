@@ -68,3 +68,8 @@ Bu görevlerin tam metinleri şirket hesabındaki görev listesinde duruyor; öz
 - Yeni düğüm eklemek için: `dugumler.py`'ye `<ad>_1..N` sahne fonksiyonları yaz, gerekirse `gercek.ZOOM`'a yakınlaştırma ekle, `specs/` altına spec yaz, `make_short.py` ile üret, karelere bak.
 - Sponsor: Tonguç Balıkçılık (tools/sponsor.json). Açıklamanın sonuna sponsor satırı ve sponsor tagları eklenir.
 - Kural: yalnızca doğrulanmış bilgi; kaynakta net olmayan sayı yazılmaz.
+
+## 4. Yükleme yolları (8 Aralık 2026)
+- **Eddy Balık → Metricool** (blogId 8492043, ücretsiz plan ayda 20 yayın). Shorts Pzt/Cum/Paz 19:11 (1 video), tanıtım Çarşamba 13:41. Zapier kullanılmaz.
+- **Lüfer Palamut → Zapier** (ücretsiz, ayda 100 işlem). Pzt-Cum 15:37 günlük yeni video (Pzt/Cum hikâye, Salı tarif "Sakın bizi yemeyun!", Çarşamba şarkı, Perşembe beslenme bilgisi), Cumartesi 17:37 haftalık bölüm, Pazar 12:47 kuyruktan 1 kesit. Kanal kontrolü Zapier'le değil yuklenenler.json ile yapılır.
+- Kanal tanıtımı: luferpalamut/fikralar/tanitim-01-kanal.json (kCAf-MBUKSk). kisa_bolum.py artık JSON'da "kart_kadro" ve "bitis" alanlarını okur.
