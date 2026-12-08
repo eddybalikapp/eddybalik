@@ -1,87 +1,94 @@
 {
-  "not": "Lüfer Palamut yüklemeleri. tur: fikra | sarki | bolum. video_id null olanlar ayrı zamanlanmış görevlerle yükleniyor (planlanan tarih).",
-  "bolumler": [
-    {
-      "tarih": "2026-12-05",
-      "baslik": "Balıkçının Çizmesi",
-      "tur": "fikra",
-      "dosya": "fikra-01-cizme.mp4",
-      "video_id": "BX8cK74Hp1U"
-    },
-    {
-      "tarih": "2026-12-05",
-      "baslik": "Denizin Sesi Yarışması",
-      "tur": "fikra",
-      "dosya": "fikra-02-denizin-sesi.mp4",
-      "video_id": "uO0eUVm2ljI"
-    },
-    {
-      "tarih": "2026-12-06",
-      "baslik": "Balığı Tam Kıyıda Kaçırmak",
-      "tur": "bolum",
-      "dosya": "lufer-palamut-bolum-1-karadeniz2.mp4",
-      "video_id": "poBhFeXCBKQ",
-      "not": "2026-12-07 koyu Karadeniz şiveli Gemini sesli sürüm. Önceki yüklemeler (YShNRbxNLw4 sessiz, vufdNrLR90w hafif şive) silindi."
-    },
-    {
-      "tarih": "2026-12-06",
-      "baslik": "Parlayan Her Şey Altın Değil",
-      "tur": "fikra",
-      "dosya": "fikra-03-parlak-sey.mp4",
-      "video_id": null
-    },
-    {
-      "tarih": "2026-12-07",
-      "baslik": "Lüfer mi, Palamut mu?",
-      "tur": "bolum",
-      "dosya": "lufer-palamut-bolum-2-karadeniz.mp4",
-      "video_id": "57b_R2PAfs0",
-      "not": "Karadeniz ağzıyla Gemini sesli sürüm (balon_degistir.py + seslendir_parca.py). Sessiz sürüm hiç yüklenmedi."
-    },
-    {
-      "tarih": "2026-12-07",
-      "baslik": "Temiz Deniz Şarkısı",
-      "tur": "sarki",
-      "dosya": "sarki-01-temiz-deniz.mp4",
-      "video_id": null
-    },
-    {
-      "tarih": "2026-12-07",
-      "baslik": "Haftada 2 Kez Balık",
-      "tur": "bolum",
-      "dosya": "lufer-palamut-bolum-3-karadeniz.mp4",
-      "video_id": "ZcAY5e3XSo0",
-      "not": "Karadeniz ağzıyla Gemini sesli sürüm (balon_degistir.py + seslendir_parca.py). Sessiz sürüm hiç yüklenmedi."
-    },
-    {
-      "tarih": "2026-12-07",
-      "baslik": "Aşçı Martı'nın Izgara Balığı",
-      "tur": "bolum",
-      "dosya": "lufer-palamut-bolum-4-karadeniz.mp4",
-      "video_id": "btvmnI1p15Q",
-      "not": "Karadeniz ağzıyla Gemini sesli sürüm (balon_degistir.py + seslendir_parca.py). Sessiz sürüm hiç yüklenmedi."
-    },
-    {
-      "tarih": "2026-12-09",
-      "baslik": "Hamsiler Kardeş",
-      "tur": "sarki",
-      "dosya": "sarki-02-hamsiler-kardes.mp4",
-      "video_id": null
-    },
-    {
-      "tarih": "2026-12-06",
-      "baslik": "Hamsi'ye Sürpriz Parti",
-      "tur": "fikra",
-      "dosya": "fikra-04-surpriz-parti.mp4",
-      "video_id": null,
-      "not": "Zapier YouTube yüklemesi throttled (2026-12-06); video main dalında hazır, elle veya sonraki görevle yüklenmeli"
-    },
-    {
-      "tarih": "2026-12-08",
-      "baslik": "Tosun Dayı Geliyor! 🐟😱 | Lüfer ile Palamut #shorts",
-      "tur": "kisa",
-      "dosya": "kisa-tosun-dayi.mp4",
-      "video_id": "YrISGivIa0Y"
-    }
-  ]
+ "not": "Lüfer Palamut yüklemeleri. tur: fikra | sarki | bolum. video_id null olanlar ayrı zamanlanmış görevlerle yükleniyor (planlanan tarih).",
+ "bolumler": [
+  {
+   "tarih": "2026-12-05",
+   "baslik": "Balıkçının Çizmesi",
+   "tur": "fikra",
+   "dosya": "fikra-01-cizme.mp4",
+   "video_id": "BX8cK74Hp1U"
+  },
+  {
+   "tarih": "2026-12-05",
+   "baslik": "Denizin Sesi Yarışması",
+   "tur": "fikra",
+   "dosya": "fikra-02-denizin-sesi.mp4",
+   "video_id": "uO0eUVm2ljI"
+  },
+  {
+   "tarih": "2026-12-06",
+   "baslik": "Balığı Tam Kıyıda Kaçırmak",
+   "tur": "bolum",
+   "dosya": "lufer-palamut-bolum-1-karadeniz2.mp4",
+   "video_id": "poBhFeXCBKQ",
+   "not": "2026-12-07 koyu Karadeniz şiveli Gemini sesli sürüm. Önceki yüklemeler (YShNRbxNLw4 sessiz, vufdNrLR90w hafif şive) silindi."
+  },
+  {
+   "tarih": "2026-12-06",
+   "baslik": "Parlayan Her Şey Altın Değil",
+   "tur": "fikra",
+   "dosya": "fikra-03-parlak-sey.mp4",
+   "video_id": null
+  },
+  {
+   "tarih": "2026-12-07",
+   "baslik": "Lüfer mi, Palamut mu?",
+   "tur": "bolum",
+   "dosya": "lufer-palamut-bolum-2-karadeniz.mp4",
+   "video_id": "57b_R2PAfs0",
+   "not": "Karadeniz ağzıyla Gemini sesli sürüm (balon_degistir.py + seslendir_parca.py). Sessiz sürüm hiç yüklenmedi."
+  },
+  {
+   "tarih": "2026-12-07",
+   "baslik": "Temiz Deniz Şarkısı",
+   "tur": "sarki",
+   "dosya": "sarki-01-temiz-deniz.mp4",
+   "video_id": null
+  },
+  {
+   "tarih": "2026-12-07",
+   "baslik": "Haftada 2 Kez Balık",
+   "tur": "bolum",
+   "dosya": "lufer-palamut-bolum-3-karadeniz.mp4",
+   "video_id": "ZcAY5e3XSo0",
+   "not": "Karadeniz ağzıyla Gemini sesli sürüm (balon_degistir.py + seslendir_parca.py). Sessiz sürüm hiç yüklenmedi."
+  },
+  {
+   "tarih": "2026-12-07",
+   "baslik": "Aşçı Martı'nın Izgara Balığı",
+   "tur": "bolum",
+   "dosya": "lufer-palamut-bolum-4-karadeniz.mp4",
+   "video_id": "btvmnI1p15Q",
+   "not": "Karadeniz ağzıyla Gemini sesli sürüm (balon_degistir.py + seslendir_parca.py). Sessiz sürüm hiç yüklenmedi."
+  },
+  {
+   "tarih": "2026-12-09",
+   "baslik": "Hamsiler Kardeş",
+   "tur": "sarki",
+   "dosya": "sarki-02-hamsiler-kardes.mp4",
+   "video_id": null
+  },
+  {
+   "tarih": "2026-12-06",
+   "baslik": "Hamsi'ye Sürpriz Parti",
+   "tur": "fikra",
+   "dosya": "fikra-04-surpriz-parti.mp4",
+   "video_id": null,
+   "not": "Zapier YouTube yüklemesi throttled (2026-12-06); video main dalında hazır, elle veya sonraki görevle yüklenmeli"
+  },
+  {
+   "tarih": "2026-12-08",
+   "baslik": "Tosun Dayı Geliyor! 🐟😱 | Lüfer ile Palamut #shorts",
+   "tur": "kisa",
+   "dosya": "kisa-tosun-dayi.mp4",
+   "video_id": "YrISGivIa0Y"
+  },
+  {
+   "tarih": "2026-12-08",
+   "baslik": "Palamut Kaşığı Küpe Sandı! 😄🐟 | Lüfer ile Palamut #shorts",
+   "tur": "kisa",
+   "dosya": "kisa-cizme-kasik.mp4",
+   "video_id": "BWVxWGeI7Fs"
+  }
+ ]
 }
