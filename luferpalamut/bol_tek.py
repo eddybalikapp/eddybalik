@@ -33,6 +33,11 @@ def sec(gaps, bas, son, uz):
     hedef = [bas + (son - bas) * k for k in kum]
     G = [g for g in gaps if bas < g[0] and g[1] < son and g[1] - g[0] >= 0.2]
     if len(G) < N - 1: raise SystemExit(f"BOLME_TUTMADI: {N} replik için {len(G)} boşluk var")
+    # Gemini replik aralarına (boş satır) ~1 sn sessizlik koyar; cümle içi duraklamalar genelde <0.5 sn.
+    # Uzun boşlukların sayısı tam N-1 ise doğrudan onları kullan (9 Aralık 2026 toplu testinde DP 2 sınırı kaydırdı).
+    for esik in (0.7, 0.6, 0.8, 0.5):
+        uzun = [g for g in G if g[1] - g[0] >= esik]
+        if len(uzun) == N - 1: return uzun
     INF = 1e18; M = len(G)
     cost = lambda k, j: abs((G[j][0] + G[j][1]) / 2 - hedef[k]) * 2.0 - (G[j][1] - G[j][0])
     D = np.full((N - 1, M), INF); B = np.zeros((N - 1, M), int)

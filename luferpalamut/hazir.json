@@ -1,0 +1,4 @@
+{
+ "aciklama": "Pazar toplu üretim görevinin hazırladığı videolar. Günlük görev, tarih==bugün ve video_id null olan kaydı yalnızca yükler (1 Zapier işlemi).",
+ "hazirlar": []
+}
