@@ -1,0 +1,68 @@
+{
+ "slug": "bilgi-01-hamsi-istavrit",
+ "baslik": "Hamsi mi, İstavrit mi?",
+ "not": "Toplu üretim (17 Aralık 2026 Perşembe). Bilgiler: TÜİK Su Ürünleri 2024 (153.175 / 290.068 ton deniz balığı hamsi); Trachurus yan çizgisi boyunca sert, kalkan gibi pullar (Naturalis/FishBase).",
+ "satirlar": [
+  {
+   "kim": "hamsi",
+   "soz": "Çekil İstavrit! Karadeniz'un yıldızı benum!"
+  },
+  {
+   "kim": "istavrit",
+   "soz": "Ehem! Yanumda sert pullar var. Zırhlıyum!"
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Avlanan balığın yarıdan çoğu benum!"
+  },
+  {
+   "kim": "lufer",
+   "soz": "Ula, yakalanmakla övünülür mi?",
+   "olay": "lufer_gir"
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Ha?! Uy anam, ben kaçayrum! Vıııın!",
+   "olay": "hamsi_kac"
+  },
+  {
+   "kim": "istavrit",
+   "soz": "Zırhlı İstavrit kazandı!"
+  },
+  {
+   "kim": "lufer",
+   "soz": "Sen seç uşağum: Hamsi mi, İstavrit mi?"
+  }
+ ],
+ "kart_kadro": [
+  [
+   "hamsi",
+   300,
+   950,
+   0.85,
+   1
+  ],
+  [
+   "istavrit",
+   780,
+   1150,
+   0.9,
+   -1
+  ],
+  [
+   "lufer",
+   540,
+   1600,
+   0.8,
+   1
+  ]
+ ],
+ "bitis": {
+  "ust": "Sen seç uşağum:",
+  "alt": "Hamsi mi, İstavrit mi?",
+  "kim": "hamsi",
+  "soru": "Hamsi mi, İstavrit mi?"
+ },
+ "alt_baslik": "Lüfer ile Palamut",
+ "bicim": "dikey kısa (kisa_bolum.py)"
+}

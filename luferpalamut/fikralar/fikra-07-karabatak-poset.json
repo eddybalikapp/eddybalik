@@ -1,0 +1,78 @@
+{
+ "slug": "fikra-07-karabatak-poset",
+ "baslik": "Karabatak Poşete Takıldı!",
+ "not": "Toplu üretim (14 Aralık 2026 Pazartesi). Ders: denize çöp atma.",
+ "satirlar": [
+  {
+   "kim": "hamsi",
+   "soz": "Uy anam, Karabatak dalayr! Saklanun!",
+   "olay": "saklan"
+  },
+  {
+   "kim": "karabatak",
+   "soz": "Yakalayacağum sizi! ...Ay! Bu poşet ne?!",
+   "olay": "karabatak_gir"
+  },
+  {
+   "kim": "palamut",
+   "soz": "Ula Kemal, poşete dolandun!",
+   "olay": "rahat"
+  },
+  {
+   "kim": "karabatak",
+   "soz": "Kurtarun beni! Bir daha kovalamam!"
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Ben çekerum! Çektum! Kemal kurtuldu! Vıııın!",
+   "olay": "hamsi_kac"
+  },
+  {
+   "kim": "karabatak",
+   "soz": "Sağolun... Ama yarın yine kovalarum!",
+   "olay": "karabatak_cik"
+  },
+  {
+   "kim": "lufer",
+   "soz": "Denize çöp atmayun! Poşet Kemal'i bile yakaladı!"
+  }
+ ],
+ "kart_kadro": [
+  [
+   "karabatak",
+   540,
+   880,
+   0.9,
+   -1
+  ],
+  [
+   "hamsi",
+   300,
+   1300,
+   0.75,
+   1
+  ],
+  [
+   "palamut",
+   790,
+   1330,
+   0.8,
+   -1
+  ],
+  [
+   "lufer",
+   540,
+   1620,
+   0.8,
+   1
+  ]
+ ],
+ "bitis": {
+  "ust": "Denize çöp atma,",
+  "alt": "poşet herkesi yakalar!",
+  "kim": "lufer",
+  "soru": "Kemal'i kurtarmak: doğru mu, yanlış mı?"
+ },
+ "alt_baslik": "Lüfer ile Palamut",
+ "bicim": "dikey kısa (kisa_bolum.py)"
+}

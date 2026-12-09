@@ -22,7 +22,7 @@ rng = np.random.default_rng(7)
 FK.BUB = [(rng.uniform(0, W), rng.uniform(0, H), rng.uniform(4, 11), rng.uniform(30, 80)) for _ in range(26)]
 FK.WEEDS = [(x, rng.uniform(160, 320), rng.uniform(0, 6)) for x in (40, 130, 960, 1050)]
 ENC = ["-c:v", "libx264", "-crf", "21", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(FPS)]
-TITLE, END = 2.6, 3.8
+TITLE, END = 1.0, 3.8  # KURALLAR 2: başlık kartı en fazla 1 sn
 
 
 def ease(x): return FK.ease(x)
