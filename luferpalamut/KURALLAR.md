@@ -70,6 +70,7 @@ Av malzemeleri: LRF, kamış, makine, yem, misina, iğne
 ## 8. Kayıtlar ve kilitler
 - `yuklenenler.json` "bolumler": her yüklemede `{tarih, baslik, tur ("fikra"/"tarif"/"sarki"/"bilgi"/"kisa"), dosya, video_id}`. Kanal kontrolü Zapier'le değil bu dosyayla yapılır.
 - `hazir.json` "hazirlar": Pazar toplu üretiminin hazırladığı videolar `{tarih, gun, tur, slug, json, video_url, baslik, aciklama, tags, category_id, video_id}`. Günlük görev, tarih == bugün ve video_id null olan kaydı YENİ ÜRETMEDEN aynen yükler (1 çağrı) ve video_id'yi doldurur.
+- Erken yükleme (Erdinç 9 Aralık 2026): Erdinç hazır videoları gününden önce yükletirse, yüklenen kayıtlar `hazirlar`dan çıkarılıp `erken_yuklenenler` listesine taşınır (video_id ile) ve `yuklenenler.json`'a yükleme tarihiyle eklenir. Böylece o tarihler boş sayılır ve sonraki Pazar toplu üretimi o günler için yeni bölüm hazırlar. Toplu üretim tekrar kontrolünde `erken_yuklenenler`deki konuları da eski bölüm sayar.
 - `kisalar/kuyruk.json` "kisalar": yüklenemeyen ya da kesit videolar; Pazar kesit görevi yükler.
 - `rapor/istatistik.json` "anlik": haftalık raporun izlenme anlıkları.
 - Kilitler `kilit/` altında: günlük ve Cumartesi `<T>.txt`, Pazar kesiti `kesit-<T>.txt`, toplu üretim `toplu-<T>.txt` (T = İstanbul tarihi). Kilit varsa görev bitirir; yoksa işe başlamadan commit+push eder.

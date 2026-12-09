@@ -1,6 +1,7 @@
 {
- "aciklama": "Pazar toplu üretim görevinin hazırladığı videolar. Günlük görev, tarih==bugün ve video_id null olan kaydı yalnızca yükler (1 Zapier işlemi).",
- "hazirlar": [
+ "aciklama": "Pazar toplu üretim görevinin hazırladığı videolar. Günlük görev, tarih==bugün ve video_id null olan kaydı yalnızca yükler (1 Zapier işlemi). Erken yüklenen kayıtlar 'erken_yuklenenler'e taşınır; tarihleri boş sayılır ve sonraki toplu üretim o günler için yeni bölüm hazırlar.",
+ "hazirlar": [],
+ "erken_yuklenenler": [
   {
    "tarih": "2026-12-14",
    "gun": "Pazartesi",
