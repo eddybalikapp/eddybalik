@@ -7,7 +7,8 @@
    "dosya": "shorts/2026-12-06-tanitim-kontrol-listesi.mp4",
    "spec": "specs/2026-12-06-tanitim-kontrol-listesi.json",
    "video_id": null,
-   "durum": "hata: Zapier throttled, yüklenmedi; sonraki çalışma önce bunu yüklemeli"
+   "durum": "hata: 2026-12-09 Metricool createScheduledPost 'Publication date cannot be in the past' (araç çağrısı ~6 saat gecikti, tarih geçmişte kaldı); planlayıcıda kayıt yok, yüklenmedi. Sonraki çalışma önce bunu yüklemeli.",
+   "metricool_id": null
   }
  ]
 }
