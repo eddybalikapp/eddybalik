@@ -1,0 +1,83 @@
+# Lüfer ile Palamut — kanal kuralları (tek kaynak)
+
+Bütün Lüfer Palamut zamanlanmış görevleri bu dosyayı okuyup uygular. Bir kural değişecekse YALNIZCA burada değiştirilir (Erdinç 9 Aralık 2026'da istedi). Görev talimatı "ne yapılacağını" (hangi gün, kaç video, kaç Zapier çağrısı) söyler; "nasıl yapılacağı" buradadır.
+
+Kanal: @luferpalamut, kanal ID `UCsm4IKpqwT506A5nnq-dHuw`. Ailelere yönelik, Karadeniz ağzıyla konuşan balıkların çizgi film serisi. Eddy Balık ayrı kanaldır, ona dokunma.
+
+## 1. Genel
+- Erdinç'e soru sorma; görevler o izlemezken çalışır.
+- Şirket (SOCRadar) hesabı ve oguz.turker@socradar.io ile ilgili hiçbir connector kullanılmaz. Kullanılanlar: Zapier (YouTube bağlantısı `020a0baa-b39e-8d72-b12f-51b3871a1dbc` = Lüfer Palamut; Google AI Studio; Google Drive eddybalikapp@gmail.com), Claude'un Google Drive connector'ı, vidIQ (yalnızca şarkı müziği), GitHub deposu eddybalikapp/eddybalik.
+- Yalnızca ücretsiz araçlar. Bilgi veriliyorsa yalnızca güvenilir kaynakta doğrulanmış bilgi; sayı uydurma.
+- Git: `git -c user.name=eddybalikapp -c user.email=eddybalikapp@gmail.com commit`, `git -c push.negotiate=true push`; reddedilirse `pull --rebase` edip tekrar. Senaryolar/kayıtlar `videolar` dalında; videolar `main` dalında YALNIZCA `videos/lufer-palamut/` altında (`git fetch --depth 1 origin +refs/heads/main:refs/remotes/origin/main && git worktree add --detach /tmp/main origin/main`). Shell raw.githubusercontent.com'a erişemez; bu normal.
+
+## 2. İzlenme kuralları (9 Aralık 2026)
+Kanal verisi: soru/çatışma başlıkları ~1.200-1.400 izlenme; saf bilgi videosu 663; kanal tanıtımı 11.
+- **İlk replik = en heyecanlı an.** Ortam kurma, karakter tanıtma, selamlaşma yok. Panik, şaşkınlık ya da soruyla aç ("Uy anam, kanca geliyor!", "Bu canavar da ne?!"). Başlık kartı en fazla 1 sn. Şarkı nakaratla açılır.
+- **Kısa:** 20-30 saniye, 6-7 kısa replik. Son sahne ilk sahneye bağlanacak şekilde yazılır (döngü hissi).
+- **Soru iki seçenekli:** `bitis.soru` ve açıklamadaki yorum sorusu iki şıklı ("Lüfer mi 🐟 Palamut mu 🐟?", "Kaçmalı mı, saklanmalı mı?"). Açık uçlu "Yorumlara yaz" sorusu yok.
+- **Başlık:** en fazla 40 karakter + " #shorts"; merak uyandıran olay ya da soru. "| Lüfer ile Palamut" ve "Karadeniz Fıkrası Tadında Çizgi Film" ekleri YOK. yuklenenler.json'daki hiçbir başlıkla aynı olmaz.
+- Bilgi hiçbir zaman ders gibi tek başına anlatılmaz; hep bir çatışma/yarışma/şaka içinde verilir.
+- Konu/espri tekrarı yok: yuklenenler.json'u ve luferpalamut/ altındaki eski senaryoları oku.
+
+## 3. Türler ve günler (İstanbul saatine göre)
+| Gün | Tür | Not |
+|---|---|---|
+| Pazartesi, Cuma | AİLE HİKÂYESİ (fıkra) | tek komik olay, net son espri, sonda küçük ders (paylaşmak, dinlemek, denizi temiz tutmak) |
+| Salı | TARİF | Kalkan Dede, Mezgit Teyze, Tosun Dayı ya da Barbun Bey kolay bir balık tarifini 3 kısa adımda anlatır; Lüfer, Palamut, Hamsi panikle "Sakın bizi yemeyun!" diye girer (video bu panikle açılır), komik kaçışla biter. Tarif gerçek ve doğru; "ocağı/ateşi büyükler yaksın" uyarısı şart. |
+| Çarşamba | ŞARKI | vidIQ'da 25 krediden az varsa (`vidiq_balance`) şarkı yerine fıkra yap ve bildir |
+| Perşembe | "X MI, Y MI?" | iki balık üstünlük taslar, her biri kendisi hakkında doğrulanmış bir bilgi söyler (önce web'de kontrol), sonda "Sen seç: X mi, Y mi?". Başlık "X mi, Y mi? <emoji> #shorts", yuklenenler.json'da olmayan bir çift. Beslenme bilgisi varsa kaynak + "Beslenme kararları için doktorunuza danışın." açıklamaya. |
+| Cumartesi | fıkra / şarkı sırayla | yuklenenler.json'da tur "fikra" ya da "sarki" olan son kayıt "sarki" ise fıkra, "fikra" ise şarkı ("kisa", "bolum", "tarif", "bilgi", "tanitim" sayılmaz) |
+| Pazar | kuyruktan kesit + toplu üretim + rapor | |
+
+## 4. Dil ve kadro
+- Aile dostu, KOYU Karadeniz şivesi: "uşağum", "ula", "uy anam", "hayde", "da" eki, "benum/senun/bizum", "-um/-un" sonları (yapayrum, bilaysun, gideyruk).
+- Kadro kodları (karakterler.md): lufer, palamut, hamsi, istavrit, ton (Tosun Dayı), kalkan (Kalkan Dede), mezgit (Mezgit Teyze), mutur (Mutur Mustafa), barbun (Barbun Bey), yengec (Yengeç Yaşar), karabatak (Karabatak Kemal). YALNIZCA bunlar ("marti", "balikci" çizilmez). Bölüm başına en fazla 4 konuşan karakter.
+
+## 5. Senaryo JSON'u
+- Konuşmalı: `{"slug","baslik","alt_baslik":"Lüfer ile Palamut","satirlar":[{"kim","soz","olay"?}],"kart_kadro":[[kim,x,y,olcek,yon],...],"bitis":{"ust","alt","kim","soru"}}`. Olaylar (replik satırında): `<kim>_gir`, `<kim>_cik`, `saklan`, `rahat`, `golge`, `hamsi_kac`. Örnekler: fikralar/fikra-05-tosun-dayi.json, fikralar/tanitim-01-kanal.json.
+- Yer: fıkra `fikralar/fikra-NN-<slug>.json`, tarif `tarifler/tarif-NN-<slug>.json`, X mi Y mi `bilgiler/bilgi-NN-<slug>.json`, şarkı `sarkilar/sarki-NN-<slug>.json` (numara her türün kendi sırası; klasör yoksa oluştur).
+
+## 6. Üretim
+**Konuşmalı (fıkra / tarif / bilgi):**
+1. Sahte sesle kontrol: her replik için `ffmpeg anullsrc` ile ≈ harf×0.07 sn sessiz wav; `python3 luferpalamut/kisa_bolum.py <json> /tmp/x/out --sesler <klasor> --kare`. Balonlar okunuyor mu, karakterler üst üste mi, başlık kartında yazı taşıyor mu, tahmini süre ≤30 sn mi; gerekirse düzelt.
+2. Seslendirme (TEK çağrı): Zapier `execute_zapier_write_action`, selected_api `GoogleMakerSuiteCLIAPI`, action `generate_audio`, tool_name `google_ai_studio_gemini_generate_audio`, params `{model "gemini-3.8-flash-tts", voiceName "Fenrir", apiVersion "v1beta", prompt}`. prompt = replikler sırayla, aralarında BOŞ SATIR, başka HİÇBİR şey (Gemini talimatı da okur). 429'da diğer Gemini bağlantısını (`022d67e8-a91b-8e5b-9d2e-db01035caf29` veya `0205ccf0-727e-86a7-bd94-4a88dccc16cb`) bir kez dene.
+3. Ses url'sini Zapier Google Drive Upload File ile al: selected_api `GoogleDriveCLIAPI`, action `file`, tool_name `google_drive_upload_file`, params `{folder "1ez4JptgphuuwumFc1qj_kAoKnggKFjqJ", file <url>, new_name <ad>, new_extension "wav"}`. Sonra Claude'un Google Drive connector'ında `download_file_content` (dosyayı diske kaydeder) → /tmp/x/ham.wav.
+4. Bölme: tek bölüm `python3 luferpalamut/bol_tek.py <json> /tmp/x/ham.wav /tmp/x` (→ /tmp/x/ses); birden çok bölüm `python3 luferpalamut/bol_toplu.py /tmp/x/ham.wav /tmp/x/ses <json'lar sırayla>` (→ /tmp/x/ses/<slug>/ses). Çıktıda her satır doğru karakter ve repliğe mi denk geliyor, süreler makul mü kontrol et. BOLME_TUTMADI → dur, bildir.
+5. Render: `python3 luferpalamut/kisa_bolum.py <json> /tmp/x/out --sesler <ses klasörü>` (çıktı <slug>.mp4; sondaki ffmpeg uyarısı zararsız). ffprobe ile 1080x1920 ve ≤35 sn; ilk kareye bak (olay hemen görünüyor mu).
+
+**Şarkı:** anlamlı, tam kafiyeli, basit, tekrarlı, özgün Türkçe sözler (bilinen şarkı yok), küçük bir hikâye ve iyi mesaj. [Chorus] 4 satır (hepsi) İLE BAŞLA, sonra [Verse] 4 satır (sırayla palamut, lufer, hamsi, istavrit). `vidiq_generate_music` (durationSeconds 28, prompt: "Upbeat Turkish children's song, bouncy happy tempo at 100 BPM, bright xylophone, playful ukulele and acoustic guitar, light hand claps, starts immediately with the chorus, verses sung by different cheerful character voices taking turns line by line, chorus sung together by a happy group choir of voices, clear Turkish pronunciation, extremely catchy sing-along melody, warm and cheerful", lyrics = sözler); `vidiq_job_poll` ile bekle. mp3 url'sini Drive Upload File ile aynı klasöre yükle, Claude Drive connector'ıyla indir. Zapier Gemini "Understand Audio" (model gemini-3.5-flash-lite, fileUrl = mp3 url) ile satır zamanları. JSON `{"slug","baslik","alt_baslik":"Lüfer ile Palamut","tekne":false,"tur":"sarki","muzik":{"dosya"},"satirlar":[{"kim","soz","sarki":true,"t":[bas,bit]}]}`. Render: `python3 luferpalamut/fikra.py <json> <out> --sesler <sarki.mp3>`, sonra `python3 luferpalamut/kisa_kes.py <yatay.mp4> 0 <süre> "<Ad>" "<kısa alt satır>" <dikey.mp4> <out>/altyazi.json`.
+
+**Yayına hazırlık:** video main dalında `videos/lufer-palamut/<slug>-dikey.mp4`; JSON videolar dalında. Video url'si: `https://raw.githubusercontent.com/eddybalikapp/eddybalik/main/videos/lufer-palamut/<slug>-dikey.mp4`.
+
+## 7. Yükleme (video başına TAM 1 Zapier çağrısı)
+Zapier `execute_zapier_write_action`, selected_api `YouTubeV4CLIAPI`, action `upload_video`, tool_name `youtube_upload_video`, connection_id `020a0baa-b39e-8d72-b12f-51b3871a1dbc`; params: video = url, title, description, tags, privacy_status "public", made_for_kids "false", notify_subscribers "true", default_language "tr", default_audio_language "tr", category_id.
+- **Başlık** (bkz. 2): tarif ör. "<Yemek> Tarifi? Sakın Bizi Yemeyun! 🍳 #shorts"; şarkı "<Ad> 🎵🐟 #shorts".
+- **Açıklama:** 1-2 cümle merak uyandıran özet + "Aileyle birlikte izlenecek, Karadeniz ağzıyla konuşan balıkların çizgi film macerası." (şarkıda "…balıkların şarkılı macerası. Nakarata sen de eşlik et!") + (tarifte adımların kısa yazılı hali; X mi Y mi'de kaynak ve gerekiyorsa doktor notu) + İKİ SEÇENEKLİ yorum sorusu + şu blok (reklam beyanı zorunlu):
+```
+🎣 Bu video Tonguç Balıkçılık iş birliğiyle hazırlanmıştır. #reklam #işbirliği #sponsor
+Av malzemeleri: LRF, kamış, makine, yem, misina, iğne
+🌐 https://www.tongucbalikcilik.com/?utm_source=youtube&utm_medium=video&utm_campaign=luferpalamut
+📞 0533 725 29 26
+📍 Cumhuriyet Mah., Aşık Veysel Cd. No:51/A, 34290 Küçükçekmece / İstanbul
+
+🔔 Abone ol: @luferpalamut
+
+#LüferPalamut #çizgifilm #karadeniz #balık #shorts
+```
+- **Tags:** Lüfer Palamut, lüfer, palamut, çizgi film, shorts, balık, aile, reklam, işbirliği, sponsor, Tonguç Balıkçılık + türe göre (fıkra: karadeniz fıkrası, komik; tarif: balık tarifi, kolay tarif; şarkı: balık şarkısı, çocuk şarkısı; X mi Y mi: balık bilgisi, hangisi) + konuya özel 2-3 tag.
+- **category_id:** fıkra ve şarkı "24", tarif "26", X mi Y mi "27".
+
+## 8. Kayıtlar ve kilitler
+- `yuklenenler.json` "bolumler": her yüklemede `{tarih, baslik, tur ("fikra"/"tarif"/"sarki"/"bilgi"/"kisa"), dosya, video_id}`. Kanal kontrolü Zapier'le değil bu dosyayla yapılır.
+- `hazir.json` "hazirlar": Pazar toplu üretiminin hazırladığı videolar `{tarih, gun, tur, slug, json, video_url, baslik, aciklama, tags, category_id, video_id}`. Günlük görev, tarih == bugün ve video_id null olan kaydı YENİ ÜRETMEDEN aynen yükler (1 çağrı) ve video_id'yi doldurur.
+- `kisalar/kuyruk.json` "kisalar": yüklenemeyen ya da kesit videolar; Pazar kesit görevi yükler.
+- `rapor/istatistik.json` "anlik": haftalık raporun izlenme anlıkları.
+- Kilitler `kilit/` altında: günlük ve Cumartesi `<T>.txt`, Pazar kesiti `kesit-<T>.txt`, toplu üretim `toplu-<T>.txt` (T = İstanbul tarihi). Kilit varsa görev bitirir; yoksa işe başlamadan commit+push eder.
+
+## 9. Zapier kotası ve hatalar
+- Ücretsiz plan: ayda 100 işlem, hepsi Lüfer Palamut'a ayrıldı (Eddy Balık Metricool kullanır). Kanal kontrolü için Zapier okuma çağrısı yapma.
+- Tipik maliyet: hazır video yükleme 1; tek bölüm üretim + yükleme 3; şarkı 4; toplu üretim 2 (+1 yedek Gemini).
+- "throttled" ya da başka hata: TEKRAR DENEME. Üretilmiş video varsa commit et ve `kisalar/kuyruk.json`'a `{dosya, video_url, baslik, aciklama, tags, category_id, video_id: null}` olarak ekle (Pazar kesiti yükler); bildir ve bitir.
+
+## 10. Bildirim
+Her görev sonunda PushNotification (`<routine_summary>`; ilk cümle en önemli bilgi): tür, bölüm adı, karakterler, süre, hazır videodan mı yeni üretimden mi, `https://www.youtube.com/shorts/VIDEO_ID` linki ya da kuyruğa eklendiyse bu, varsa hatalar ve harcanan Zapier işlemi.

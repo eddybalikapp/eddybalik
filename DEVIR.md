@@ -73,3 +73,9 @@ Bu görevlerin tam metinleri şirket hesabındaki görev listesinde duruyor; öz
 - **Eddy Balık → Metricool** (blogId 8492043, ücretsiz plan ayda 20 yayın). Shorts Pzt/Cum/Paz 19:11 (1 video), tanıtım Çarşamba 13:41. Zapier kullanılmaz.
 - **Lüfer Palamut → Zapier** (ücretsiz, ayda 100 işlem). Pzt-Cum 15:37 günlük yeni video (Pzt/Cum hikâye, Salı tarif "Sakın bizi yemeyun!", Çarşamba şarkı, Perşembe beslenme bilgisi), Cumartesi 17:37 haftalık bölüm, Pazar 12:47 kuyruktan 1 kesit. Kanal kontrolü Zapier'le değil yuklenenler.json ile yapılır.
 - Kanal tanıtımı: luferpalamut/fikralar/tanitim-01-kanal.json (kCAf-MBUKSk). kisa_bolum.py artık JSON'da "kart_kadro" ve "bitis" alanlarını okur.
+
+## 5. Güncel düzen (9 Aralık 2026) — ÖNCE BUNU OKU
+- Kanal kuralları tek kaynakta: **Eddy Balık → `KURALLAR.md`**, **Lüfer Palamut → `luferpalamut/KURALLAR.md`**. Zamanlanmış görevlerin talimatları kısadır ve bu dosyaları uygular; kural değişikliği yalnızca bu dosyalarda yapılır. 4. bölümdeki saatler eskidir.
+- Lüfer Palamut takvimi (İstanbul): Pzt-Cum 18:43 günlük video (hazır video varsa yalnızca yükler), Cumartesi 17:37 haftalık bölüm, Pazar 15:23 haftalık toplu üretim (konuşmalı bölümler tek seslendirmede, `bol_toplu.py`, `hazir.json`), Pazar 19:13 kuyruktan kesit, Pazar ~20:50 haftalık rapor.
+- Eddy Balık takvimi: Shorts Pzt/Cum/Paz 19:11, uygulama tanıtımı Çarşamba 19:27, haftalık rapor Pazar 21:13.
+- Lüfer Palamut kanal fragmanı (abone olmayanlara): 57b_R2PAfs0 "Lüfer mi, Palamut mu?".
