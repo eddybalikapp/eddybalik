@@ -7,8 +7,8 @@
    "dosya": "shorts/2026-12-06-tanitim-kontrol-listesi.mp4",
    "spec": "specs/2026-12-06-tanitim-kontrol-listesi.json",
    "video_id": null,
-   "durum": "hata: 2026-12-09 Metricool createScheduledPost 'Publication date cannot be in the past' (araç çağrısı ~6 saat gecikti, tarih geçmişte kaldı); planlayıcıda kayıt yok, yüklenmedi. Sonraki çalışma önce bunu yüklemeli.",
-   "metricool_id": null
+   "durum": "planlandi: 2026-12-09 19:55 (Istanbul) Metricool'da yayina planlandi (Erdinc'in istegiyle elle yeniden denendi)",
+   "metricool_id": 461150090
   }
  ]
 }
