@@ -20,11 +20,13 @@ Kanal verisi: sorun/fayda anlatan başlıklar 150-220 izlenme; "Yem Serisi #N", 
 - **Yorum sorusu iki seçenekli** ("🎣 Sen hangisini kullanıyorsun: KLİNÇ mi, PALOMAR mı? Yorumlara yaz!"); açık uçlu soru yok.
 
 ## 3. Açıklama ve etiketler
-Açıklama her zaman şu iki satırla başlar:
+Açıklama her zaman şu üç satırla başlar (üçüncü satır = test kullanıcısı daveti; Erdinç 9 Aralık 2026'da her videoya eklenmesini istedi, Play'de yayına çıkana kadar ASLA çıkarılmaz):
 ```
 🔔 Abone olup destekleyin! Her gün yeni balıkçılık ipucu ve düğüm videosu: @eddybalik
 📱 Eddy Balık uygulamasını dene (tahmin ve av günlüğü): https://www.eddybalik.com
+🧪 Eddy Balık Android uygulamasının test kullanıcısı ol, Google Play'e çıkmasına destek ol: https://play.google.com/apps/testing/com.eddybalik.gunluk
 ```
+Hazır/kuyruktaki eski kayıtların açıklamasında bu davet satırı yoksa yüklemeden ÖNCE eklenir.
 Sonra boş satır, 1-2 cümle özet + "Kaydet!", boş satır, iki seçenekli yorum sorusu, hashtag satırı (#balıkavı … #shorts). Video içinde Tonguç Balıkçılık sponsor rozeti/kartı varsa (tools/make_short.py otomatik ekler) en sona tools/sponsor.json 'aciklama' bloğu (reklam beyanı zorunlu) ve tags'e 'taglar' listesi eklenir. Açıklama 5000 karakteri geçmez.
 Tags: Eddy Balık, balık avı, balıkçı, balıkçılık, shorts + konuya özel 3-5 tag (+ sponsor taglar).
 

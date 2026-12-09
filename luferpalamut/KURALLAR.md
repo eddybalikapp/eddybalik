@@ -61,9 +61,11 @@ Av malzemeleri: LRF, kamış, makine, yem, misina, iğne
 📍 Cumhuriyet Mah., Aşık Veysel Cd. No:51/A, 34290 Küçükçekmece / İstanbul
 
 🔔 Abone ol: @luferpalamut
+🧪 Eddy Balık Android uygulamasının test kullanıcısı ol, Google Play'e çıkmasına destek ol: https://play.google.com/apps/testing/com.eddybalik.gunluk
 
 #LüferPalamut #çizgifilm #karadeniz #balık #shorts
 ```
+- **Test daveti (ZORUNLU):** Erdinç 9 Aralık 2026'da istedi: her Lüfer Palamut videosunun açıklamasında yukarıdaki "🧪 Eddy Balık Android uygulamasının test kullanıcısı ol…" satırı bulunur (Play'de yayına çıkana kadar). hazir.json ya da kisalar/kuyruk.json'daki eski kayıtların açıklamasında yoksa yüklemeden ÖNCE "🔔 Abone ol" satırının altına eklenir.
 - **Tags:** Lüfer Palamut, lüfer, palamut, çizgi film, shorts, balık, aile, reklam, işbirliği, sponsor, Tonguç Balıkçılık + türe göre (fıkra: karadeniz fıkrası, komik; tarif: balık tarifi, kolay tarif; şarkı: balık şarkısı, çocuk şarkısı; X mi Y mi: balık bilgisi, hangisi) + konuya özel 2-3 tag.
 - **category_id:** fıkra ve şarkı "24", tarif "26", X mi Y mi "27".
 
