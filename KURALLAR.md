@@ -54,7 +54,7 @@ Tags: Eddy Balık, balık avı, balıkçı, balıkçılık, shorts + konuya öze
 
 ## 5. Kayıtlar ve kilitler
 - Shorts: `kuyruk.json` ('bekleyenler', 'atlananlar'), `gecmis.json` 'yuklenenler' `{tarih, konu, baslik, metricool_id, video_id, yol: "metricool"}`, kilit `kilit/<T>.txt`. 30 günden eski shorts/*.mp4 silinir (kuyrukta bekleyenlere dokunulmaz).
-- Tanıtım: `tanitim/gecmis.json` 'tanitimlar' `{tarih, ozellik, baslik, dosya, spec, metricool_id, video_id}`, kilit `tanitim/kilit/<T>.txt`. Video `shorts/`, spec `specs/` altında; örnek spec specs/2026-12-06-tanitim-kontrol-listesi.json + `python3 tools/make_short.py <spec> <klasör>`.
+- Tanıtım: `tanitim/gecmis.json` 'tanitimlar' `{tarih, ozellik, baslik, dosya, spec, metricool_id, video_id}`, kilit `tanitim/kilit/<T>.txt`. Video `shorts/`, spec `specs/` altında; 10 Aralık 2026'dan itibaren tanıtım da yeni tarzda (KURALLAR 2b, `tools/make_kaptan.py`); normalde Pazar toplu üretimi hazırlar, hazır kayıt yoksa tanıtım görevi kendisi üretir (2 Zapier çağrısı).
 - Kilit varsa görev bitirir; yoksa işe başlamadan commit+push eder (push başarılı olmadan yükleme yok). Kayıtlar her yüklemeden hemen sonra güncellenip push edilir.
 
 ## 6. Bildirim
