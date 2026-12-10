@@ -1,4 +1,6 @@
 # Lüfer ile Palamut — macera serisi (@luferpalamut)
+> 10 Aralık 2026: kanal YALNIZCA dikey Shorts yayınlar (KURALLAR 2). Aşağıdaki yatay macera sistemi (macera.py, seslendir.py) emekli; yeni video için kullanılmaz.
+
 Erdinç'in kararı (5 Aralık 2026): Lüfer ve Palamut iki çizgi kahraman; her bölüm bir macera (ör. büyük balıktan kaçış).
 - Ses (5 Aralık akşamı güncel karar): Erdinç'in KENDİ sesi. Replikleri tek kayıtta, aralarında 2 sn susarak okur; kayit.py kaydı böler ve karaktere göre perde verir (Palamut 1.35 ince, Lüfer 0.88 kalın, balıkçı 0.80, avcı 0.72). Kayıt yoksa espeak yedek olarak kalır.
 - Karakter kadrosu ve her karakterin ses ayarı: karakterler.md (7 Aralık: Tosun Dayı (ton balığı) dahil 7 yeni karakter; herkesin sesi Erdinç kaydından farklı farklı türetilir, kayit.py SES).

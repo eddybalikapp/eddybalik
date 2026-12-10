@@ -11,6 +11,7 @@ Kanal: @luferpalamut, kanal ID `UCsm4IKpqwT506A5nnq-dHuw`. Ailelere yönelik, Ka
 - Git: `git -c user.name=eddybalikapp -c user.email=eddybalikapp@gmail.com commit`, `git -c push.negotiate=true push`; reddedilirse `pull --rebase` edip tekrar. Senaryolar/kayıtlar `videolar` dalında; videolar `main` dalında YALNIZCA `videos/lufer-palamut/` altında (`git fetch --depth 1 origin +refs/heads/main:refs/remotes/origin/main && git worktree add --detach /tmp/main origin/main`). Shell raw.githubusercontent.com'a erişemez; bu normal.
 
 ## 2. İzlenme kuralları (9 Aralık 2026)
+- **YALNIZCA SHORTS (Erdinç 10 Aralık 2026):** Shorts videoları çok daha fazla izleniyor; bundan sonra kanala yalnızca dikey Shorts yüklenir: 1080x1920, en fazla 35 sn, başlık " #shorts" ile biter. Yatay/uzun bölüm (macera.py, seslendir.py, `bolumler/`) üretilmez ve yüklenmez; şarkıda fikra.py'nin yatay çıktısı yalnızca kisa_kes.py'ye ara dosyadır, kendisi yüklenmez. Hazır ya da kuyruktaki bir video bu şartlara uymuyorsa yüklenmez, bildirimde belirtilir.
 Kanal verisi: soru/çatışma başlıkları ~1.200-1.400 izlenme; saf bilgi videosu 663; kanal tanıtımı 11.
 - **İlk replik = en heyecanlı an.** Ortam kurma, karakter tanıtma, selamlaşma yok. Panik, şaşkınlık ya da soruyla aç ("Uy anam, kanca geliyor!", "Bu canavar da ne?!"). Başlık kartı en fazla 1 sn. Şarkı nakaratla açılır.
 - **Kısa:** 20-30 saniye, 6-7 kısa replik. Son sahne ilk sahneye bağlanacak şekilde yazılır (döngü hissi).
