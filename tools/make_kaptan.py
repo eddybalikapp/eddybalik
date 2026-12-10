@@ -6,7 +6,7 @@ Kullanım:
   --sahte : ses yerine harf*0.065 sn sessizlik (taslak kontrolü için).
 Spec: {slug, etiket ("DOĞRU MU, YANLIŞ MI?"), secenekler ["DOĞRU","YANLIŞ"], cevap "YANLIŞ",
        satirlar [{soz, ikon}], outro_ust, outro_alt}
-ikon: makara, makara_sik, kopan, igne_cikan, yuzde (deger), el_cek, soru
+ikon: makara, makara_sik, kopan, igne_cikan, yuzde (deger), el_cek, yazi (deger; "\\n" ile 2 satır), balik (deger), dogru (deger), yanlis (deger), soru
 Satır 0 = kanca (iddia + soru, seçenek düğmeleri), satır 1 = cevap damgası.
 """
 import json, math, os, subprocess, sys, wave
@@ -247,6 +247,27 @@ def ikon(img, d, kind, t, k, val=None):
         d.line([(x - 60, y - 40), (x + 180 + pull, y - 260)], fill=WHITE, width=6)
         hx, hy = x + 190 + pull, y - 270
         d.rounded_rectangle([hx - 50, hy - 40, hx + 70, hy + 50], 30, fill=(250, 200, 160), outline=INK, width=6)
+    elif kind == "yazi":  # büyük yazı kartı (deger): sayı, kısa kural, iki seçenek "A / B"
+        sc = pop(k * 3); x, y = 540, 960; lines = (val or "?").split("\n"); fs = 92
+        while fs > 40 and max(d.textlength(l, font=F(fs)) for l in lines) > 860: fs -= 4
+        f = F(int(fs * sc)); hh = len(lines) * int(fs * 1.2)
+        w_ = max(d.textlength(l, font=f) for l in lines)
+        d.rounded_rectangle([x - w_ / 2 - 40, y - hh / 2 - 30, x + w_ / 2 + 40, y + hh / 2 + 30], 36, fill=WHITE, outline=INK, width=8)
+        for n, l in enumerate(lines): d.text((x, y - hh / 2 + fs * 0.6 + n * int(fs * 1.2)), l, font=f, fill=ORANGE if n == 0 else INK, anchor="mm")
+    elif kind == "balik":  # yüzen balık (canlı yem, tür, av)
+        bx = x + 60 * math.sin(t * 2); by = y + 20 * math.sin(t * 3)
+        d.ellipse([bx - 190, by - 85, bx + 120, by + 85], fill=(150, 175, 195), outline=INK, width=8)
+        d.polygon([(bx + 110, by), (bx + 210, by - 80 + 15 * math.sin(t * 8)), (bx + 210, by + 80 + 15 * math.sin(t * 8))], fill=(150, 175, 195), outline=INK)
+        d.ellipse([bx - 150, by - 35, bx - 110, by + 5], fill=WHITE, outline=INK, width=4); d.ellipse([bx - 138, by - 24, bx - 122, by - 8], fill=INK)
+        if val: d.text((x, y + 170), val, font=F(70), fill=WHITE, anchor="mm", stroke_width=6, stroke_fill=INK)
+    elif kind == "dogru":
+        d.ellipse([x - 150, y - 150, x + 150, y + 150], fill=GREEN, outline=INK, width=8)
+        d.line([(x - 70, y), (x - 15, y + 60), (x + 80, y - 60)], fill=WHITE, width=30)
+        if val: d.text((x, y + 220), val, font=F(64), fill=WHITE, anchor="mm", stroke_width=6, stroke_fill=INK)
+    elif kind == "yanlis":
+        d.ellipse([x - 150, y - 150, x + 150, y + 150], fill=RED, outline=INK, width=8)
+        d.line([(x - 65, y - 65), (x + 65, y + 65)], fill=WHITE, width=30); d.line([(x + 65, y - 65), (x - 65, y + 65)], fill=WHITE, width=30)
+        if val: d.text((x, y + 220), val, font=F(64), fill=WHITE, anchor="mm", stroke_width=6, stroke_fill=INK)
     elif kind == "soru":
         s = 1 + 0.08 * math.sin(t * 6)
         d.text((x, y), "?", font=F(int(300 * s)), fill=WHITE, anchor="mm", stroke_width=10, stroke_fill=INK)

@@ -79,7 +79,7 @@ Av malzemeleri: LRF, kamış, makine, yem, misina, iğne
 - Kilitler `kilit/` altında: günlük ve Cumartesi `<T>.txt`, Pazar kesiti `kesit-<T>.txt`, toplu üretim `toplu-<T>.txt` (T = İstanbul tarihi). Kilit varsa görev bitirir; yoksa işe başlamadan commit+push eder.
 
 ## 9. Zapier kotası ve hatalar
-- Ücretsiz plan: ayda 100 işlem, hepsi Lüfer Palamut'a ayrıldı (Eddy Balık Metricool kullanır). Kanal kontrolü için Zapier okuma çağrısı yapma.
+- Ücretsiz plan: ayda 100 işlem. Lüfer Palamut'un yanında Eddy Balık seslendirmesi de kullanır (10 Aralık 2026'dan itibaren haftada ≈2, kuyruk boşalırsa +2; Eddy Balık yüklemesi Metricool'la). Kanal kontrolü için Zapier okuma çağrısı yapma.
 - Tipik maliyet: hazır video yükleme 1; tek bölüm üretim + yükleme 3; şarkı 4; toplu üretim 2 (+1 yedek Gemini).
 - "throttled" ya da başka hata: TEKRAR DENEME. Üretilmiş video varsa commit et ve `kisalar/kuyruk.json`'a `{dosya, video_url, baslik, aciklama, tags, category_id, video_id: null}` olarak ekle (Pazar kesiti yükler); bildir ve bitir.
 
