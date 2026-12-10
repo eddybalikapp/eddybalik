@@ -6,7 +6,7 @@ Kanal: @eddybalik, kanal ID `UCQSX7B8IdK6KU6SXo5TGIzQ`. Türkçe balıkçılık 
 
 ## 1. Genel
 - Erdinç'e soru sorma; görevler o izlemezken çalışır.
-- Şirket (SOCRadar) hesabı ve oguz.turker@socradar.io ile ilgili hiçbir connector kullanılmaz. Kullanılanlar: Metricool (yükleme), GitHub deposu eddybalikapp/eddybalik, Claude'un Google Drive connector'ı (ses indirme) ve Zapier YALNIZCA seslendirme için (bkz. 2b): Pazar toplu üretimi 2 çağrı; tanıtım görevi yalnızca hazır tanıtım yoksa 2 çağrı. Zapier ücretsiz planı (ayda 100) Lüfer Palamut'la paylaşılır; bunun dışında Zapier çağrısı yok (haftalık rapor okuma hariç). "throttled"/hata: TEKRAR DENEME, bildir.
+- Şirket (SOCRadar) hesabı ve oguz.turker@socradar.io ile ilgili hiçbir connector kullanılmaz. Kullanılanlar: Metricool (yükleme), GitHub deposu eddybalikapp/eddybalik, Claude'un Google Drive connector'ı (ses indirme; erdincoguzturker@gmail.com, ses klasörü bu hesapla paylaşıldı) ve Zapier YALNIZCA seslendirme için (bkz. 2b): Pazar toplu üretimi 2 çağrı; tanıtım görevi yalnızca hazır tanıtım yoksa 2 çağrı. Zapier ücretsiz planı (ayda 100) Lüfer Palamut'la paylaşılır; bunun dışında Zapier çağrısı yok (haftalık rapor okuma hariç). "throttled"/hata: TEKRAR DENEME, bildir.
 - `main` dalı Erdinç'in uygulama sitesidir: yalnızca OKU. Bütün yazma işlemleri `videolar` dalında.
 - Yalnızca doğrulanmış bilgi; emin olunmayan sayı/iddia yok. Uygulama hakkında yalnızca main dalındaki kodda/sitede gerçekten var olan özellikler anlatılır.
 - Gerçek el fotoğrafı ve yapay zeka video klibi yok. Eski tarz sessiz animasyonlar (tools/make_short.py, dugumler.py) 10 Aralık 2026'dan itibaren Shorts için KULLANILMAZ; bkz. 2b.

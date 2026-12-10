@@ -6,7 +6,7 @@ Kanal: @luferpalamut, kanal ID `UCsm4IKpqwT506A5nnq-dHuw`. Ailelere yönelik, Ka
 
 ## 1. Genel
 - Erdinç'e soru sorma; görevler o izlemezken çalışır.
-- Şirket (SOCRadar) hesabı ve oguz.turker@socradar.io ile ilgili hiçbir connector kullanılmaz. Kullanılanlar: Zapier (YouTube bağlantısı `020a0baa-b39e-8d72-b12f-51b3871a1dbc` = Lüfer Palamut; Google AI Studio; Google Drive eddybalikapp@gmail.com), Claude'un Google Drive connector'ı, vidIQ (yalnızca şarkı müziği), GitHub deposu eddybalikapp/eddybalik.
+- Şirket (SOCRadar) hesabı ve oguz.turker@socradar.io ile ilgili hiçbir connector kullanılmaz. Kullanılanlar: Zapier (YouTube bağlantısı `020a0baa-b39e-8d72-b12f-51b3871a1dbc` = Lüfer Palamut; Google AI Studio; Google Drive eddybalikapp@gmail.com), Claude'un Google Drive connector'ı (10 Aralık 2026'dan beri erdincoguzturker@gmail.com; "Lüfer Palamut sesler" klasörü bu hesapla paylaşıldı), vidIQ (yalnızca şarkı müziği), GitHub deposu eddybalikapp/eddybalik.
 - Yalnızca ücretsiz araçlar. Bilgi veriliyorsa yalnızca güvenilir kaynakta doğrulanmış bilgi; sayı uydurma.
 - Git: `git -c user.name=eddybalikapp -c user.email=eddybalikapp@gmail.com commit`, `git -c push.negotiate=true push`; reddedilirse `pull --rebase` edip tekrar. Senaryolar/kayıtlar `videolar` dalında; videolar `main` dalında YALNIZCA `videos/lufer-palamut/` altında (`git fetch --depth 1 origin +refs/heads/main:refs/remotes/origin/main && git worktree add --detach /tmp/main origin/main`). Shell raw.githubusercontent.com'a erişemez; bu normal.
 
