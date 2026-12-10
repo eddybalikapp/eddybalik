@@ -1,0 +1,18 @@
+{
+ "slug": "bilgi-02-kalkan-barbun",
+ "baslik": "Kalkan mı, Barbun mu?",
+ "not": "Günlük görev 2026-12-10 Perşembe. Bilgiler: kalkanın gözleri sol üst yanda, rengini zemine uydurabilir (MarLIN, Scophthalmus maximus); barbunyagiller çene bıyıklarıyla dibi yoklayıp 'tadına bakarak' yem bulur (Fishes of Australia, Mullidae).",
+ "satirlar": [
+  {"kim": "barbun", "soz": "Uy anam! Bu kum konuşayi mi?!"},
+  {"kim": "kalkan", "soz": "Kum değilum uşağum! Rengumi kuma uyduriyrum."},
+  {"kim": "barbun", "soz": "Ha! Benum bıyıklarum kumda yemeğun tadına bakayi!"},
+  {"kim": "kalkan", "soz": "Benum iki gözüm aynı yanda. Her şeyi görürum!"},
+  {"kim": "palamut", "soz": "Dede, o zaman beni niye görmedun?", "olay": "palamut_gir"},
+  {"kim": "kalkan", "soz": "Ha? Ula, yine yanlış yöne bakayrdum da!"},
+  {"kim": "palamut", "soz": "Sen seç uşağum: Kalkan mı, Barbun mu?"}
+ ],
+ "kart_kadro": [["barbun", 300, 1000, 0.85, 1], ["palamut", 780, 1200, 0.8, -1], ["kalkan", 540, 1640, 0.85, 1]],
+ "bitis": {"ust": "Sen seç uşağum:", "alt": "Kalkan mı, Barbun mu?", "kim": "kalkan", "soru": "Kalkan mı, Barbun mu?"},
+ "alt_baslik": "Lüfer ile Palamut",
+ "bicim": "dikey kısa (kisa_bolum.py)"
+}
