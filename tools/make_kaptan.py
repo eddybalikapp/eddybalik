@@ -163,11 +163,40 @@ def balikci(d, cx, cy, s, t, acik, goz=1.0):
     for sg in (-1, 1): d.line([(cx + sg * S(178), cy - S(90)), (cx + sg * S(138), cy - S(272))], fill=INK, width=L(8))
     d.rectangle([cx - S(163), cy - S(140), cx + S(163), cy - S(100)], fill=HAT_D)
     d.chord(BR, 0, 180, fill=HAT, outline=INK, width=L(7))
-    # şapkada küçük balık logosu
-    fx, fy = cx, cy - S(215)
-    d.ellipse([fx - S(46), fy - S(16), fx + S(30), fy + S(16)], fill=WHITE)
-    d.polygon([(fx + S(26), fy), (fx + S(56), fy - S(20)), (fx + S(56), fy + S(20))], fill=WHITE)
-    d.ellipse([fx - S(34), fy - S(6), fx - S(24), fy + S(4)], fill=HAT)
+    # şapkada sponsor yazısı (gerçek şapkadaki gibi): balık + TONGUÇ / BALIKÇILIK
+    fx, fy = cx + S(10), cy - S(262)
+    d.ellipse([fx - S(34), fy - S(10), fx + S(22), fy + S(10)], fill=WHITE)
+    d.polygon([(fx + S(18), fy), (fx + S(40), fy - S(13)), (fx + S(40), fy + S(13))], fill=WHITE)
+    d.text((cx, cy - S(218)), "TONGUÇ", font=F(max(8, int(S(46)))), fill=WHITE, anchor="mm")
+    d.text((cx, cy - S(172)), "BALIKÇILIK", font=F(max(8, int(S(36)))), fill=WHITE, anchor="mm")
+    # yelekte sponsor arması
+    bx, by = cx + S(168), cy + S(262)
+    d.rounded_rectangle([bx - S(62), by - S(24), bx + S(62), by + S(24)], S(10), fill=NAVY, outline=WHITE, width=L(3))
+    d.text((bx, by), "TONGUÇ", font=F(max(8, int(S(28)))), fill=WHITE, anchor="mm")
+
+
+SP = json.load(open(os.path.join(HERE, "sponsor.json"), encoding="utf-8"))
+SHOP = Image.open(os.path.join(HERE, "assets", "tonguc.jpg")).convert("RGB")
+
+
+def sponsor_pill(d, y):
+    txt = f"{SP['ad']} sponsorluğunda · {SP['etiket']}"
+    f = F(34, "Bold"); tw = d.textlength(txt, font=f)
+    d.rounded_rectangle([(W - tw) / 2 - 26, y, (W + tw) / 2 + 26, y + 58], 29, fill=WHITE, outline=ORANGE, width=4)
+    d.text(((W - tw) / 2, y + 10), txt, font=f, fill=INK)
+
+
+def sponsor_card(img, d, y):
+    th = SHOP.resize((384, 216), Image.LANCZOS)
+    d.rounded_rectangle([50, y - 20, 1030, y + 236], 28, fill=WHITE, outline=ORANGE, width=6)
+    img.paste(th, (70, y))
+    x = 480
+    d.text((x, y + 2), "SPONSORUMUZ", font=F(30, "Bold"), fill=ORANGE)
+    d.text((x, y + 40), SP["ad"], font=F(50), fill=INK)
+    d.text((x, y + 102), "LRF, kamış, makine, yem, misina", font=F(29, "SemiBold"), fill=(60, 70, 85))
+    d.text((x, y + 142), SP["web"], font=F(34, "ExtraBold"), fill=(0, 110, 160))
+    d.text((x, y + 184), f"{SP['tel']} · {SP['yer']}", font=F(29, "SemiBold"), fill=(60, 70, 85))
+
 
 # ---------- ikonlar ----------
 def makara(d, x, y, r, aci, sik=False):
@@ -296,7 +325,7 @@ if __name__ == "__main__":
     T, t = [], 0.15
     for i, du in enumerate(durs):
         T.append((t, du)); t += du + (0.9 if i == 0 else 0.25)  # kancadan sonra düşünme molası (geri sayım)
-    END = 2.6; ses_son = t; total = t + END
+    END = 3.4; ses_son = t; total = t + END
     print(f"toplam {total:.1f} sn")
 
     def frame(tt):
@@ -311,13 +340,15 @@ if __name__ == "__main__":
         if tt >= ses_son:  # bitiş kartı
             k = ease((tt - ses_son) / 0.4)
             ov = Image.new("RGBA", (W, H), (*SEA2, int(225 * k))); img.paste(ov, (0, 0), ov); d = ImageDraw.Draw(img)
-            balikci(d, 540, 640, 0.8, tt, 0.15 + 0.15 * math.sin(tt * 8))
-            kutu_yazi(d, 540, 1220, "Abone olup destekleyin!", F(64), WHITE, RED)
-            kutu_yazi(d, 540, 1380, "Eddy Balık uygulamasını dene", F(52, "ExtraBold"), INK, YEL)
-            d.text((540, 1490), "www.eddybalik.com", font=F(64), fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=INK)
+            balikci(d, 540, 520, 0.68, tt, 0.15 + 0.15 * math.sin(tt * 8))
+            kutu_yazi(d, 540, 1010, "Abone olup destekleyin!", F(62), WHITE, RED)
+            kutu_yazi(d, 540, 1135, "Eddy Balık uygulamasını dene", F(50, "ExtraBold"), INK, YEL)
+            d.text((540, 1232), "www.eddybalik.com", font=F(60), fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=INK)
+            sponsor_card(img, d, 1370)
             return img
         # etiket
         kutu_yazi(d, 540, 110, spec.get("etiket", "DOĞRU MU, YANLIŞ MI?"), F(54), WHITE, INK)
+        sponsor_pill(d, 168)
         s = S[cur] if cur is not None else S[0]; st, du = T[cur] if cur is not None else T[0]
         k = (tt - st) / max(du, 0.1)
         ikon(img, d, s.get("ikon", "soru"), tt, k, s.get("deger"))
@@ -342,7 +373,7 @@ if __name__ == "__main__":
         # altyazı (kelime kelime, harf oranıyla zamanlanır)
         words = s["soz"].split(); L = np.cumsum([len(w) + 1 for w in words]) / (sum(len(w) + 1 for w in words))
         i_cur = int(np.searchsorted(L, min(0.999, max(0, (tt - st) / du)))) if tt < st + du else len(words) - 1
-        altyazi(d, words, i_cur, 230)
+        altyazi(d, words, i_cur, 262)
         # maskot sol alt
         goz = 0.1 if (tt % 3.3) < 0.12 else 1.0
         balikci(d, 290, 1400 + 6 * math.sin(tt * 2), 0.9, tt, ac, goz)
