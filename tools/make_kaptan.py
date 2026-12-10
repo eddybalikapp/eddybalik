@@ -93,6 +93,82 @@ def kaptan(d, cx, cy, s, t, acik, goz=1.0):
     d.text((cx, cy - S(175)), "EDDY", font=F(int(S(46))), fill=INK, anchor="mm")
 
 
+
+SKIN, SKIN_D = (226, 172, 138), (196, 140, 110)
+HAT, HAT_D = (72, 90, 124), (48, 60, 88)
+VEST, VEST_D = (128, 128, 110), (92, 92, 78)
+TEE, NAVY = (206, 210, 214), (30, 38, 70)
+HAIR = (34, 26, 30)
+
+
+def balikci(d, cx, cy, s, t, acik, goz=1.0):
+    """Erdinç'e benzeyen balıkçı (tools/assets/erdinc.webp'den: lacivert balıkçı şapkası, koyu çerçeveli
+    dikdörtgen gözlük, geniş gülümseme, koyu kısa saç, gri-haki balıkçı yeleği, balık desenli açık gri tişört)."""
+    S = lambda v: v * s; L = lambda v: max(1, int(v * s))
+    # gövde: tişört + yelek
+    d.rounded_rectangle([cx - S(250), cy + S(190), cx + S(250), cy + S(700)], S(110), fill=TEE, outline=INK, width=L(8))
+    for k in range(5):  # tişört balık deseni
+        fx, fy = cx - S(40) + S(60) * (k % 2), cy + S(300 + 70 * k)
+        d.ellipse([fx - S(18), fy - S(8), fx + S(14), fy + S(8)], fill=(150, 160, 170))
+        d.polygon([(fx + S(12), fy), (fx + S(24), fy - S(8)), (fx + S(24), fy + S(8))], fill=(150, 160, 170))
+    for sg in (-1, 1):  # yelek panelleri
+        x0 = cx + sg * S(250); x1 = cx + sg * S(85)
+        d.polygon([(x0, cy + S(250)), (cx + sg * S(140), cy + S(190)), (x1, cy + S(230)), (x1, cy + S(700)), (x0, cy + S(700))], fill=VEST, outline=INK)
+        px = cx + sg * S(168)
+        for k in range(2):
+            py = cy + S(330 + k * 150)
+            d.rounded_rectangle([px - S(55), py, px + S(55), py + S(100)], S(12), fill=VEST_D, outline=INK, width=L(4))
+            d.line([(px - S(55), py + S(26)), (px + S(55), py + S(26))], fill=INK, width=L(4))
+    d.chord([cx - S(90), cy + S(150), cx + S(90), cy + S(260)], 0, 180, fill=NAVY)  # yaka
+    # boyun
+    d.rectangle([cx - S(60), cy + S(130), cx + S(60), cy + S(205)], fill=SKIN_D)
+    # kulaklar
+    for sg in (-1, 1):
+        d.ellipse([cx + sg * S(160) - S(28), cy - S(10), cx + sg * S(160) + S(28), cy + S(70)], fill=SKIN, outline=INK, width=L(5))
+    # yüz (geniş, yuvarlak) + hafif sakal gölgesi, sonra dış çizgi
+    FB = [cx - S(162), cy - S(150), cx + S(162), cy + S(195)]
+    d.ellipse(FB, fill=(214, 162, 132))  # sakal gölgesi (alt yüz)
+    d.ellipse([cx - S(162), cy - S(150), cx + S(162), cy + S(110)], fill=SKIN)
+    d.ellipse(FB, outline=INK, width=L(8))
+    # favoriler
+    for sg in (-1, 1):
+        d.rectangle([cx + sg * S(150) - S(14), cy - S(80), cx + sg * S(150) + S(14), cy + S(10)], fill=HAIR)
+    # gözler + gözlük
+    for sg in (-1, 1):
+        ex, ey = cx + sg * S(70), cy - S(20)
+        if goz > 0.3:
+            d.ellipse([ex - S(16), ey - S(12), ex + S(16), ey + S(14)], fill=WHITE)
+            d.ellipse([ex - S(9), ey - S(8), ex + S(9), ey + S(10)], fill=INK)
+        else:
+            d.arc([ex - S(18), ey - S(10), ex + S(18), ey + S(14)], 200, 340, fill=INK, width=L(5))
+        d.rounded_rectangle([ex - S(58), ey - S(36), ex + S(52), ey + S(36)], S(16), outline=(35, 28, 30), width=L(11))
+    d.line([(cx - S(18), cy - S(26)), (cx + S(18), cy - S(26))], fill=(35, 28, 30), width=L(9))
+    for sg in (-1, 1): d.line([(cx + sg * S(122), cy - S(30)), (cx + sg * S(162), cy - S(20))], fill=(35, 28, 30), width=L(9))
+    # burun
+    d.polygon([(cx - S(4), cy + S(2)), (cx - S(26), cy + S(62)), (cx + S(20), cy + S(64))], fill=SKIN_D)
+    d.arc([cx - S(30), cy + S(40), cx + S(26), cy + S(72)], 20, 160, fill=INK, width=L(5))
+    # geniş gülümseme (konuşurken açılır)
+    mw, mt = S(78), cy + S(96); mh = S(26 + 50 * acik)
+    d.chord([cx - mw, mt - S(22), cx + mw, mt + mh], 0, 180, fill=(110, 30, 40), outline=INK, width=L(6))
+    d.chord([cx - mw + S(10), mt - S(10), cx + mw - S(10), mt + S(22)], 0, 180, fill=WHITE)  # üst dişler
+    if acik > 0.3: d.ellipse([cx - S(30), mt + mh * .45, cx + S(30), mt + mh * .95], fill=(220, 90, 100))
+    for sg in (-1, 1): d.arc([cx + sg * mw - S(24), mt - S(30), cx + sg * mw + S(24), mt + S(14)], 0 if sg > 0 else 90, 90 if sg > 0 else 180, fill=INK, width=L(5))
+    for sg in (-1, 1): d.ellipse([cx + sg * S(112) - S(24), cy + S(48), cx + sg * S(112) + S(24), cy + S(80)], fill=(236, 150, 130))
+    # balıkçı şapkası (lacivert bucket): arka kenar, tepe, ön kenar
+    BR = [cx - S(250), cy - S(130), cx + S(250), cy - S(30)]
+    d.ellipse(BR, fill=HAT_D, outline=INK, width=L(7))
+    d.polygon([(cx - S(178), cy - S(90)), (cx - S(138), cy - S(270)), (cx + S(138), cy - S(270)), (cx + S(178), cy - S(90))], fill=HAT, outline=INK)
+    d.chord([cx - S(140), cy - S(330), cx + S(140), cy - S(210)], 180, 360, fill=HAT, outline=INK, width=L(8))
+    d.rectangle([cx - S(136), cy - S(272), cx + S(136), cy - S(262)], fill=HAT)
+    for sg in (-1, 1): d.line([(cx + sg * S(178), cy - S(90)), (cx + sg * S(138), cy - S(272))], fill=INK, width=L(8))
+    d.rectangle([cx - S(163), cy - S(140), cx + S(163), cy - S(100)], fill=HAT_D)
+    d.chord(BR, 0, 180, fill=HAT, outline=INK, width=L(7))
+    # şapkada küçük balık logosu
+    fx, fy = cx, cy - S(215)
+    d.ellipse([fx - S(46), fy - S(16), fx + S(30), fy + S(16)], fill=WHITE)
+    d.polygon([(fx + S(26), fy), (fx + S(56), fy - S(20)), (fx + S(56), fy + S(20))], fill=WHITE)
+    d.ellipse([fx - S(34), fy - S(6), fx - S(24), fy + S(4)], fill=HAT)
+
 # ---------- ikonlar ----------
 def makara(d, x, y, r, aci, sik=False):
     d.ellipse([x - r, y - r, x + r, y + r], fill=(70, 80, 95), outline=INK, width=8)
@@ -235,7 +311,7 @@ if __name__ == "__main__":
         if tt >= ses_son:  # bitiş kartı
             k = ease((tt - ses_son) / 0.4)
             ov = Image.new("RGBA", (W, H), (*SEA2, int(225 * k))); img.paste(ov, (0, 0), ov); d = ImageDraw.Draw(img)
-            kaptan(d, 540, 560, 0.85, tt, 0.15 + 0.15 * math.sin(tt * 8))
+            balikci(d, 540, 640, 0.8, tt, 0.15 + 0.15 * math.sin(tt * 8))
             kutu_yazi(d, 540, 1220, "Abone olup destekleyin!", F(64), WHITE, RED)
             kutu_yazi(d, 540, 1380, "Eddy Balık uygulamasını dene", F(52, "ExtraBold"), INK, YEL)
             d.text((540, 1490), "www.eddybalik.com", font=F(64), fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=INK)
@@ -269,7 +345,7 @@ if __name__ == "__main__":
         altyazi(d, words, i_cur, 230)
         # maskot sol alt
         goz = 0.1 if (tt % 3.3) < 0.12 else 1.0
-        kaptan(d, 290, 1390 + 6 * math.sin(tt * 2), 0.95, tt, ac, goz)
+        balikci(d, 290, 1400 + 6 * math.sin(tt * 2), 0.9, tt, ac, goz)
         return img
 
     if KARE:
