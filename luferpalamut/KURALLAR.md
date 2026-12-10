@@ -80,6 +80,7 @@ Av malzemeleri: LRF, kamış, makine, yem, misina, iğne
 
 ## 9. Zapier kotası ve hatalar
 - Ücretsiz plan: ayda 100 işlem. Lüfer Palamut'un yanında Eddy Balık seslendirmesi de kullanır (10 Aralık 2026'dan itibaren haftada ≈2, kuyruk boşalırsa +2; Eddy Balık yüklemesi Metricool'la). Kanal kontrolü için Zapier okuma çağrısı yapma.
+- **Kota takibi (Erdinç 11 Aralık 2026):** iki kanalın BÜTÜN görevleri, yaptıkları her Zapier çağrısını (başarılı ya da hatalı) `videolar` dalının kökündeki `zapier_kullanim.json` 'kayitlar' listesine `{tarih (İstanbul), kanal ("luferpalamut"/"eddybalik"), gorev, islem (ör. "gemini_tts", "drive_upload", "youtube_upload", "youtube_okuma"), adet}` olarak ekler ve kendi commit'iyle push eder. Ayın toplamı 85'i geçtiyse yeni üretim için Zapier çağrısı yapılmaz (hazır video yüklemeleri sürer) ve bildirimde uyarılır.
 - Tipik maliyet: hazır video yükleme 1; tek bölüm üretim + yükleme 3; şarkı 4; toplu üretim 2 (+1 yedek Gemini).
 - "throttled" ya da başka hata: TEKRAR DENEME. Üretilmiş video varsa commit et ve `kisalar/kuyruk.json`'a `{dosya, video_url, baslik, aciklama, tags, category_id, video_id: null}` olarak ekle (Pazar kesiti yükler); bildir ve bitir.
 

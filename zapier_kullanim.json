@@ -1,0 +1,40 @@
+{
+ "aciklama": "Zapier ücretsiz plan (ayda 100 işlem) kullanım kaydı; iki kanalın bütün görevleri her çağrıyı buraya yazar. 1-9 Aralık 2026 kullanımı kayıtlı değil; ay toplamı bu yüzden Aralık için eksik görünür.",
+ "kayitlar": [
+  {
+   "tarih": "2026-12-10",
+   "kanal": "luferpalamut",
+   "gorev": "günlük (Perşembe)",
+   "islem": "gemini_tts",
+   "adet": 1
+  },
+  {
+   "tarih": "2026-12-10",
+   "kanal": "luferpalamut",
+   "gorev": "günlük (Perşembe)",
+   "islem": "drive_upload",
+   "adet": 1
+  },
+  {
+   "tarih": "2026-12-10",
+   "kanal": "luferpalamut",
+   "gorev": "günlük (Perşembe)",
+   "islem": "youtube_upload",
+   "adet": 1
+  },
+  {
+   "tarih": "2026-12-10",
+   "kanal": "eddybalik",
+   "gorev": "yeni tarz örnek",
+   "islem": "gemini_tts",
+   "adet": 1
+  },
+  {
+   "tarih": "2026-12-10",
+   "kanal": "eddybalik",
+   "gorev": "yeni tarz örnek",
+   "islem": "drive_upload",
+   "adet": 1
+  }
+ ]
+}
