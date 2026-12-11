@@ -89,7 +89,7 @@ def fit(home_idx, away_idx, hg, ag, weights, teams: list[str]) -> FittedModel:
     x0 = np.concatenate([np.zeros(n), np.zeros(n), [0.25, -0.05]])
     bounds = [(-3, 3)] * (2 * n) + [(-1, 1), (-0.2, 0.2)]
     res = minimize(nll, x0, method="L-BFGS-B", bounds=bounds,
-                   options={"maxiter": 500})
+                   options={"maxiter": 3000, "ftol": 1e-12, "gtol": 1e-7})
     att, dfn, home, rho = unpack(res.x)
     print(f"  model: {res.message} ({res.nit} adım)")
     return FittedModel(
