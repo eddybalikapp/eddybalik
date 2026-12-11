@@ -148,7 +148,7 @@ private fun BigStat(value: Int?, label: String) {
 
 // ---------------- Hakkında ----------------
 
-const val PRIVACY_URL = "https://github.com/eddybalikapp/mac-tahmin/blob/main/PRIVACY.md"
+const val PRIVACY_URL = "https://github.com/eddybalikapp/eddybalik/blob/mac-tahmin/PRIVACY.md"
 
 @Composable
 fun AboutScreen(data: AppData?) {

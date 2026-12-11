@@ -13,7 +13,7 @@ fun env(name: String, default: String = ""): String =
 val admobAppId = env("ADMOB_APP_ID", "ca-app-pub-3940256099942544~3347511713")
 val admobBanner = env("ADMOB_BANNER_ID", "ca-app-pub-3940256099942544/9214589741")
 val admobInterstitial = env("ADMOB_INTERSTITIAL_ID", "ca-app-pub-3940256099942544/1033173712")
-val dataUrl = env("DATA_URL", "https://raw.githubusercontent.com/eddybalikapp/mac-tahmin/main/data/app.json")
+val dataUrl = env("DATA_URL", "https://raw.githubusercontent.com/eddybalikapp/eddybalik/mac-tahmin/data/app.json")
 val versionCodeEnv = env("VERSION_CODE", "1").toInt()
 
 android {

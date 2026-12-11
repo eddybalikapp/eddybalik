@@ -2,7 +2,7 @@ name: Uygulamayı derle
 
 on:
   push:
-    branches: [main]
+    branches: [mac-tahmin]
     paths:
       - "app/**"
       - "*.gradle.kts"
