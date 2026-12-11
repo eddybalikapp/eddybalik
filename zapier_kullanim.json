@@ -70,6 +70,27 @@
    "gorev": "Eddy'nin Balık Okulu (sohbet)",
    "islem": "drive_upload",
    "adet": 2
+  },
+  {
+   "tarih": "2026-12-11",
+   "kanal": "luferpalamut",
+   "gorev": "Günlük Shorts (Cuma fıkra)",
+   "islem": "gemini_tts",
+   "adet": 1
+  },
+  {
+   "tarih": "2026-12-11",
+   "kanal": "luferpalamut",
+   "gorev": "Günlük Shorts (Cuma fıkra)",
+   "islem": "drive_upload",
+   "adet": 1
+  },
+  {
+   "tarih": "2026-12-11",
+   "kanal": "luferpalamut",
+   "gorev": "Günlük Shorts (Cuma fıkra)",
+   "islem": "youtube_upload",
+   "adet": 1
   }
  ]
 }

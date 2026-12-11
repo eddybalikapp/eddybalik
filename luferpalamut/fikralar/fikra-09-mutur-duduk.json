@@ -1,0 +1,22 @@
+{
+ "slug": "fikra-09-mutur-duduk",
+ "baslik": "Mutur Mustafa'nın Düdüğü",
+ "alt_baslik": "Lüfer ile Palamut",
+ "not": "Günlük görev 2026-12-11 Cuma (aile hikâyesi). Ders: uyarıyı duyunca dur, dinle. Döngü: son hapşırık ilk 'düdük çaldı' paniğine bağlanır.",
+ "satirlar": [
+  {"kim": "palamut", "soz": "Uy anam, düdük çaldı! Kim batayr, ula?!", "olay": "saklan"},
+  {"kim": "mutur", "soz": "Sensun uşağum! Ağa doğru yüzeysun!", "olay": "mutur_gir"},
+  {"kim": "palamut", "soz": "Ağ mı? Ben parlak bir şey gördum da!", "olay": "rahat"},
+  {"kim": "mutur", "soz": "Önce bi takla, sonra kurtarma! Hoop, çektum!"},
+  {"kim": "lufer", "soz": "Düdüğü duyunca dur, dinle uşağum!", "olay": "lufer_gir"},
+  {"kim": "palamut", "soz": "Tamam! Bundan sonra hep dinlerum!"},
+  {"kim": "mutur", "soz": "Hapşuuu! Uy, o düdük değil, hapşırdum!"}
+ ],
+ "kart_kadro": [
+  ["palamut", 300, 950, 0.85, 1],
+  ["mutur", 780, 1150, 0.85, -1],
+  ["lufer", 540, 1620, 0.8, 1]
+ ],
+ "bitis": {"ust": "Uyarıyı duyunca", "alt": "dur ve dinle uşağum!", "kim": "mutur", "soru": "Palamut mu dalgın, Mutur mu?"},
+ "bicim": "dikey kısa (kisa_bolum.py)"
+}
