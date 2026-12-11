@@ -129,6 +129,20 @@ def fishpiece(d, x, y, s=1.0):
     d.rounded_rectangle([x - S(90), y - S(55), x + S(90), y - S(15)], S(18), fill=(170, 185, 205), outline=INK, width=5)
 
 
+# mırmır (Lithognathus mormyrus): gümüş gövde, koyu dikey çizgiler, sivri burun
+kadro.FK.PAL["mirmir"] = dict(body=(200, 205, 214), back=(150, 158, 172), belly=(240, 242, 246), fin=(170, 172, 180))
+kadro.FK.SHAPE["mirmir"] = (210, 0.95)
+
+
+def mirmir(d, x, y, s, t, face=1, acik=0.0):
+    kadro.FK.fish(d, "mirmir", x, y, s, t, face, False, "normal", acik=acik)
+    s2 = s * kadro.FK.BUYUK
+    for k in range(9):  # dikey çizgiler
+        px = x + face * (-150 + 34 * k) * s2
+        h = 62 * s2 * math.sin(math.pi * (k + 1) / 10) ** 0.6
+        d.line([(px, y - h), (px, y + h * 0.8)], fill=(55, 60, 75), width=max(2, int(7 * s2)))
+
+
 TAKIM = ["KAMIŞ", "MAKİNE", "MİSİNA", "İĞNE", "KURŞUN", "ŞAMANDIRA"]
 
 
@@ -142,9 +156,10 @@ def kart(g, tt, k, kim):
         return c
     c = Image.new("RGB", (CW, CH), PAPER); d = ImageDraw.Draw(c)
     if tip == "kapak":
-        lbl(d, CW / 2, 150, f"DERS {g.get('ders', 1)}", 110, bg=ORANGE)
+        lbl(d, CW / 2, 150, g.get("rozet") or f"DERS {g.get('ders', 1)}", 110, bg=ORANGE)
         for n, l in enumerate(g.get("baslik", "").split("\n")): lbl(d, CW / 2, 360 + n * 120, l.upper(), 92)
-        kadro.ciz(d, "palamut", CW / 2 + 40 * math.sin(tt * 1.5), 700, 0.9, tt, 1 if math.cos(tt * 1.5) > 0 else -1, acik=0.2)
+        if g.get("rozet") == "MIRMIR": mirmir(d, CW / 2 + 40 * math.sin(tt * 1.5), 690, 1.0, tt, 1)
+        else: kadro.ciz(d, "palamut", CW / 2 + 40 * math.sin(tt * 1.5), 700, 0.9, tt, 1 if math.cos(tt * 1.5) > 0 else -1, acik=0.2)
     elif tip == "takim":
         vur = g.get("vurgu", [])
         for i, ad in enumerate(TAKIM):
@@ -201,6 +216,19 @@ def kart(g, tt, k, kim):
             kadro.ciz(d, "istavrit", 260 + 40 * math.sin(tt * .8), 420, 0.5, tt, 1, acik=0.1)
             if vur and k > 0.3: lbl(d, 560, 70, "UÇ TİTRİYOR!", 70, fill=RED)
             elif not vur: lbl(d, 600, 70, "KURŞUN DİPTE", 62)
+    elif tip == "mirmir":
+        d.rectangle([0, 0, CW, CH], fill=(120, 200, 225))
+        d.rectangle([0, 640, CW, CH], fill=(214, 190, 140))
+        for x in range(10, CW, 60): d.ellipse([x, 680 + (x % 4) * 30, x + 14, 694 + (x % 4) * 30], fill=(180, 150, 100))
+        for n in range(4):  # deniz çayırı
+            bx = 80 + n * 260
+            for j in range(3): d.line([(bx + j * 14, 650), (bx + j * 14 + 20 * math.sin(tt * 1.5 + j), 470 + j * 30)], fill=(60, 150, 80), width=8)
+        worm(d, 560, 640, 0.7, tt)
+        dip_ = 25 * max(0, math.sin(tt * 2))
+        mirmir(d, 430, 470 + dip_, 1.25, tt, 1, 0.3 * (dip_ > 15))
+        if g.get("sürü") or g.get("suru"):
+            mirmir(d, 230, 260, 0.7, tt + 1, 1); mirmir(d, 700, 220, 0.6, tt + 2, -1)
+        lbl(d, CW / 2, 820, g.get("yazi", "MIRMIR"), 64, bg=BLUE)
     elif tip == "makara":
         a = g.get("adim", 1)
         reel_icon(d, 330, 560, 1.7, open_bail=(a == 1), fill=[0.15, 0.25, 0.55, 0.9][a - 1], rot=tt * 6 if a >= 3 else 0)
@@ -402,7 +430,7 @@ def main():
             d.text((540, 1255), "www.eddybalik.com", font=F(60), fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=INK)
             MK.sponsor_card(img, d, 1400)
             return img
-        MK.kutu_yazi(d, 540, 64, f"EDDY'NİN BALIK OKULU · DERS {spec.get('ders', 1)}", F(46), WHITE, INK, pad=22, r=24)
+        MK.kutu_yazi(d, 540, 64, spec.get("ust", f"EDDY'NİN BALIK OKULU · DERS {spec.get('ders', 1)}"), F(46), WHITE, INK, pad=22, r=24)
         MK.sponsor_pill(d, 118)
         # kart
         g = S[i]["_g"]; gs = i

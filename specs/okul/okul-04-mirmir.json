@@ -1,0 +1,99 @@
+{
+ "slug": "okul-04-mirmir",
+ "ders": 4,
+ "ust": "EDDY'NİN BALIK OKULU · MIRMIR",
+ "baslik": "Mırmır Nasıl Tutulur? Yemi ve Tekniği 🎣 #shorts",
+ "konu": "Mırmır: yaşadığı yer, yemi, avlanma tekniği",
+ "kaynak": "FishBase 'Lithognathus mormyrus' (kumlu ve çamurlu dipler, deniz çayırları; sürü halinde; kurt, yumuşakça ve küçük kabuklularla beslenir); SANBI Red List (dipte aktif yem arayan, kurt, yumuşakça ve küçük kabuklu yer).",
+ "satirlar": [
+  {
+   "kim": "palamut",
+   "soz": "Ula Eddy abi, dipte kumu eşeleyen şu çizgili balık kim?",
+   "gorsel": {
+    "tip": "kapak",
+    "rozet": "MIRMIR",
+    "baslik": "Nasıl\ntutulur?"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "O mırmır, Palamut! Gümüş gövdesinde koyu, dik çizgiler vardır.",
+   "gorsel": {
+    "tip": "mirmir",
+    "yazi": "GÜMÜŞ + KOYU ÇİZGİLER"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Mırmır kumlu ve çamurlu diplerde, deniz çayırlarının yakınında yaşar. Çoğu zaman sürüyle gezer.",
+   "gorsel": {
+    "tip": "mirmir",
+    "yazi": "KUMLU DİP · SÜRÜ",
+    "suru": true
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Dipte aktif olarak yem arar. Kurtları, midye gibi kabukluları ve küçük karidesleri yer.",
+   "gorsel": {
+    "tip": "mirmir",
+    "yazi": "KURT · MİDYE · KARİDES"
+   }
+  },
+  {
+   "kim": "palamut",
+   "soz": "Yani yemi dipte arayan bir balık. O zaman yemi dibe mi koyacağuz?"
+  },
+  {
+   "kim": "eddy",
+   "soz": "Aynen! En iyi yemler deniz kurtları, karides ve midye.",
+   "gorsel": {
+    "tip": "yemler"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Kumsal bir kıyı seç ve dip takımı kullan. Kurşun yemi kumun üstüne oturtsun.",
+   "gorsel": {
+    "tip": "dip",
+    "mod": "durgun"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Misinayı gergin tut, kamışın ucunu izle. Belirgin bir çekiş gelince tasmayı yap.",
+   "gorsel": {
+    "tip": "dip",
+    "mod": "vurus"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Mırmır sürüyle gezebildiği için, bir tane tuttuysan aynı yere tekrar at.",
+   "gorsel": {
+    "tip": "mirmir",
+    "yazi": "AYNI YERE TEKRAR AT",
+    "suru": true
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Unutma: yasal av boyunun altındaki balığı hemen denize geri bırak.",
+   "gorsel": {
+    "tip": "yazi",
+    "deger": "KÜÇÜĞÜ\nDENİZE GERİ!"
+   }
+  },
+  {
+   "kim": "palamut",
+   "soz": "Ula ben de küçüğum, beni de geri bırakacaksun!"
+  },
+  {
+   "kim": "eddy",
+   "soz": "Sen mırmırı hangi yemle denedin: kurtla mı, karidesle mi? Yorumlara yaz!",
+   "gorsel": {
+    "tip": "soru"
+   }
+  }
+ ]
+}
