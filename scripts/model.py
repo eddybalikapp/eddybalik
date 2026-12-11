@@ -82,7 +82,6 @@ def fit(home_idx, away_idx, hg, ag, weights, teams: list[str]) -> FittedModel:
         tau = np.where(low10, 1 + mu * rho, tau)
         tau = np.where(low11, 1 - rho, tau)
         ll = ll + np.log(np.clip(tau, 1e-10, None))
-        # Hafif düzenleme: az maçı olan takımların değerleri uçmasın
         # Takımları lig ortalamasına doğru çeker; az maçı olanlarda aşırı değerleri önler
         reg = 2.0 * (np.sum(att ** 2) + np.sum(dfn ** 2))
         return -np.sum(w * ll) + reg
