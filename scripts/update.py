@@ -42,7 +42,7 @@ TR_NAMES = {
     "Kasimpasa": "Kasımpaşa", "Karagumruk": "Karagümrük", "Eyupspor": "Eyüpspor",
     "Genclerbirligi": "Gençlerbirliği", "Rizespor": "Çaykur Rizespor",
     "Ad. Demirspor": "Adana Demirspor", "Gaziantep": "Gaziantep FK",
-    "Ankaragucu": "Ankaragücü", "Istanbulspor": "İstanbulspor",
+    "Ankaragucu": "Ankaragücü", "Corum": "Çorum FK", "Bandirmaspor": "Bandırmaspor", "Istanbulspor": "İstanbulspor",
     "Erzurumspor": "Erzurumspor FK", "Umraniyespor": "Ümraniyespor",
     "Bodrumspor": "Bodrumspor", "Pendikspor": "Pendikspor",
 }
@@ -279,6 +279,7 @@ def main() -> None:
         fixtures["dt"] = parse_dates(fixtures)
     allres: dict[str, pd.DataFrame] = {}
     out_leagues, out_matches = {}, []
+    debug: dict = {}
 
     for code, meta in LEAGUES.items():
         print(f"== {meta['name']}")
@@ -312,6 +313,8 @@ def main() -> None:
         w = np.power(0.5, age / HALF_LIFE_DAYS)
         model = fit(res.HomeTeam.map(idx), res.AwayTeam.map(idx), res.FTHG, res.FTAG, w, teams)
 
+        debug[code] = {"home": model.home_adv, "rho": model.rho,
+                       "teams": {t: [round(model.attack[t], 3), round(model.defence[t], 3)] for t in teams}}
         table = standings(cur)
         pos = {t["key"]: t["pos"] for t in table}
         out_leagues[code] = {**meta, "code": code, "standings": table,
@@ -368,6 +371,7 @@ def main() -> None:
         "accuracy": accuracy(history, now),
     }
     (DATA / "app.json").write_text(json.dumps(app, ensure_ascii=False, separators=(",", ":")))
+    (DATA / "model.json").write_text(json.dumps(debug, ensure_ascii=False, indent=1))
     hist_path.write_text(json.dumps(history, ensure_ascii=False, indent=0))
     print(f"Tamam: {len(out_matches)} maç, {app['accuracy']['total']} sonuçlanmış tahmin")
 

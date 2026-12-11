@@ -91,6 +91,7 @@ def fit(home_idx, away_idx, hg, ag, weights, teams: list[str]) -> FittedModel:
     res = minimize(nll, x0, method="L-BFGS-B", bounds=bounds,
                    options={"maxiter": 500})
     att, dfn, home, rho = unpack(res.x)
+    print(f"  model: {res.message} ({res.nit} adım)")
     return FittedModel(
         teams=teams,
         attack={t: float(att[i]) for i, t in enumerate(teams)},
