@@ -143,6 +143,7 @@ def mirmir(d, x, y, s, t, face=1, acik=0.0):
         d.line([(px, y - h), (px, y + h * 0.8)], fill=(55, 60, 75), width=max(2, int(7 * s2)))
 
 
+_FOTO = {}
 TAKIM = ["KAMIŞ", "MAKİNE", "MİSİNA", "İĞNE", "KURŞUN", "ŞAMANDIRA"]
 
 
@@ -216,6 +217,20 @@ def kart(g, tt, k, kim):
             kadro.ciz(d, "istavrit", 260 + 40 * math.sin(tt * .8), 420, 0.5, tt, 1, acik=0.1)
             if vur and k > 0.3: lbl(d, 560, 70, "UÇ TİTRİYOR!", 70, fill=RED)
             elif not vur: lbl(d, 600, 70, "KURŞUN DİPTE", 62)
+    elif tip == "foto":
+        # gerçek fotoğraf (tools/assets/foto/), yavaş yakınlaşma + kredi satırı
+        ph = _FOTO.get(g["dosya"])
+        if ph is None:
+            ph = _FOTO[g["dosya"]] = Image.open(os.path.join(HERE, "assets", "foto", g["dosya"])).convert("RGB")
+        z = 1.0 + 0.08 * min(1.0, k / 6.0)
+        sc = max(CW / ph.width, (CH - 150) / ph.height) * z
+        im = ph.resize((int(ph.width * sc), int(ph.height * sc)), Image.BILINEAR)
+        ox, oy = (im.width - CW) // 2, (im.height - (CH - 150)) // 2
+        c.paste(im.crop((ox, oy, ox + CW, oy + CH - 150)), (0, 0))
+        d.rectangle([0, CH - 150, CW, CH], fill=INK)
+        lbl(d, CW / 2, CH - 95, g.get("yazi", ""), 52, fill=WHITE)
+        d.text((CW / 2, CH - 35), "Fotoğraf: " + g.get("kredi", ""), font=F(26, "SemiBold"), fill=(190, 200, 215), anchor="mm")
+        lbl(d, 120, 50, "GERÇEK", 34, bg=RED)
     elif tip == "mirmir":
         d.rectangle([0, 0, CW, CH], fill=(120, 200, 225))
         d.rectangle([0, 640, CW, CH], fill=(214, 190, 140))

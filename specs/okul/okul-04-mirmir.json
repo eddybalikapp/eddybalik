@@ -1,5 +1,5 @@
 {
- "slug": "okul-04-mirmir",
+ "slug": "okul-04-mirmir-foto",
  "ders": 4,
  "ust": "EDDY'NİN BALIK OKULU · MIRMIR",
  "baslik": "Mırmır Nasıl Tutulur? Yemi ve Tekniği 🎣 #shorts",
@@ -10,34 +10,40 @@
    "kim": "palamut",
    "soz": "Ula Eddy abi, dipte kumu eşeleyen şu çizgili balık kim?",
    "gorsel": {
-    "tip": "kapak",
-    "rozet": "MIRMIR",
-    "baslik": "Nasıl\ntutulur?"
+    "tip": "foto",
+    "dosya": "mirmir-2.jpg",
+    "yazi": "MIRMIR NASIL TUTULUR?",
+    "kredi": "Julien Renoult · CC BY 4.0 · Wikimedia Commons"
    }
   },
   {
    "kim": "eddy",
    "soz": "O mırmır, Palamut! Gümüş gövdesinde koyu, dik çizgiler vardır.",
    "gorsel": {
-    "tip": "mirmir",
-    "yazi": "GÜMÜŞ + KOYU ÇİZGİLER"
+    "tip": "foto",
+    "dosya": "mirmir-1.jpg",
+    "yazi": "GÜMÜŞ GÖVDE + KOYU ÇİZGİLER",
+    "kredi": "Roberto Pillon · CC BY · Wikimedia Commons"
    }
   },
   {
    "kim": "eddy",
    "soz": "Mırmır kumlu ve çamurlu diplerde, deniz çayırlarının yakınında yaşar. Çoğu zaman sürüyle gezer.",
    "gorsel": {
-    "tip": "mirmir",
-    "yazi": "KUMLU DİP · SÜRÜ",
-    "suru": true
+    "tip": "foto",
+    "dosya": "mirmir-2.jpg",
+    "yazi": "KUMLU DİPTE YAŞAR",
+    "kredi": "Julien Renoult · CC BY 4.0 · Wikimedia Commons"
    }
   },
   {
    "kim": "eddy",
    "soz": "Dipte aktif olarak yem arar. Kurtları, midye gibi kabukluları ve küçük karidesleri yer.",
    "gorsel": {
-    "tip": "mirmir",
-    "yazi": "KURT · MİDYE · KARİDES"
+    "tip": "foto",
+    "dosya": "mirmir-2.jpg",
+    "yazi": "KURT · MİDYE · KARİDES",
+    "kredi": "Julien Renoult · CC BY 4.0 · Wikimedia Commons"
    }
   },
   {
@@ -71,9 +77,10 @@
    "kim": "eddy",
    "soz": "Mırmır sürüyle gezebildiği için, bir tane tuttuysan aynı yere tekrar at.",
    "gorsel": {
-    "tip": "mirmir",
+    "tip": "foto",
+    "dosya": "mirmir-1.jpg",
     "yazi": "AYNI YERE TEKRAR AT",
-    "suru": true
+    "kredi": "Roberto Pillon · CC BY · Wikimedia Commons"
    }
   },
   {
@@ -95,5 +102,9 @@
     "tip": "soru"
    }
   }
+ ],
+ "fotograflar": [
+  "mirmir-1.jpg: Roberto Pillon, CC BY, commons File:Lithognathus_mormyrus_2.jpg",
+  "mirmir-2.jpg: Julien Renoult, CC BY 4.0, commons File:Lithognathus_mormyrus_144320294.jpg (iNaturalist 144320294)"
  ]
 }
