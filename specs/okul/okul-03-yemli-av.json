@@ -1,0 +1,130 @@
+{
+ "slug": "okul-03-yemli-av",
+ "ders": 3,
+ "baslik": "Yemli Avda Balık Kaçırma: 3 Sır 🎣 #shorts",
+ "konu": "Yem takma, şamandıralı takım, dip takımı",
+ "kaynak": "Texas A&M AgriLife Extension 'How to Hook Bait' (karidesi kuyruktan tak, iğne etin içinde; balık parçasında deriyi bırak, parçalar iğneye kolay geçecek boyutta olsun); Ankara Üniv. açık ders 'Olta avcılığı' (şamandıra oltayı istenen derinlikte tutar, özellikle durgun ve az akıntılı sularda kullanılır).",
+ "satirlar": [
+  {
+   "kim": "palamut",
+   "soz": "Eddy abi, yem dedikleri şey bizim yemek değil mi? Ben karidese bayılırum!",
+   "gorsel": {
+    "tip": "kapak",
+    "baslik": "Yemli avın\n3 sırrı"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Aynen öyle Palamut! Bugün yemli avın üç sırrını öğreniyoruz: yemi takmak, şamandıra ve dip takımı.",
+   "gorsel": {
+    "tip": "yazi",
+    "deger": "1 YEM  2 ŞAMANDIRA\n3 DİP TAKIMI"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Kıyıda en çok kullanılan yemler: karides, balık parçası, midye ve deniz kurtları.",
+   "gorsel": {
+    "tip": "yemler"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Karidesi kuyruk tarafından tak ve iğneyi etin içinde ilerlet.",
+   "gorsel": {
+    "tip": "karides"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Balık parçası kullanıyorsan derisini bırak. Deri, yemin iğnede kalmasına yardım eder.",
+   "gorsel": {
+    "tip": "fileto"
+   }
+  },
+  {
+   "kim": "palamut",
+   "soz": "Ya yem atışta uçup giderse?"
+  },
+  {
+   "kim": "eddy",
+   "soz": "Parçaları iğneye kolayca geçecek boyutta kes. Ara ara çekip yemin yerinde durduğunu kontrol et.",
+   "gorsel": {
+    "tip": "fileto"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "İkinci sır: şamandıra. Şamandıra yemi istediğin derinlikte tutar.",
+   "gorsel": {
+    "tip": "samandira",
+    "mod": "durgun"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Su durgunsa ya da akıntı azsa, şamandıralı takım çok iyi iş görür."
+  },
+  {
+   "kim": "palamut",
+   "soz": "Peki şamandıra batarsa ne olur?",
+   "gorsel": {
+    "tip": "samandira",
+    "mod": "vurus"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Batarsa balık yemi almıştır! Kamışı kısa ve kararlı bir hareketle kaldır. Buna tasma diyoruz.",
+   "gorsel": {
+    "tip": "tasma"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Üçüncü sır: dip takımı. Kurşun yemi dibe indirir, dipte beslenen balıklara ulaşır.",
+   "gorsel": {
+    "tip": "dip",
+    "mod": "durgun"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Takımı attıktan sonra misinayı gergin tut ve kamışın ucunu izle."
+  },
+  {
+   "kim": "eddy",
+   "soz": "Uç titremeye başlarsa balık yemle ilgileniyordur. Belirgin bir çekiş gelince tasmayı yap.",
+   "gorsel": {
+    "tip": "dip",
+    "mod": "vurus"
+   }
+  },
+  {
+   "kim": "palamut",
+   "soz": "Ula abi, beni de şamandırayla mı tutacaksun?!",
+   "gorsel": {
+    "tip": "samandira",
+    "mod": "durgun"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Merak etme Palamut, bugün sadece ders var!"
+  },
+  {
+   "kim": "eddy",
+   "soz": "Son kural: atış yapmadan önce mutlaka arkana bak. İğne çok keskindir.",
+   "gorsel": {
+    "tip": "guvenlik"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Sen hangisini seviyorsun: şamandıralı mı, dip takımı mı? Yorumlara yaz!",
+   "gorsel": {
+    "tip": "soru"
+   }
+  }
+ ]
+}
