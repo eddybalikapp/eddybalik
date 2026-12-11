@@ -231,6 +231,30 @@ def kart(g, tt, k, kim):
         lbl(d, CW / 2, CH - 95, g.get("yazi", ""), 52, fill=WHITE)
         d.text((CW / 2, CH - 35), "Fotoğraf: " + g.get("kredi", ""), font=F(26, "SemiBold"), fill=(190, 200, 215), anchor="mm")
         lbl(d, 120, 50, "GERÇEK", 34, bg=RED)
+    elif tip == "suni":
+        # spin: maket balık (minnow) + silikon (paddletail), sarım hareketi
+        d.rectangle([0, 0, CW, CH], fill=(120, 200, 225))
+        sw = math.sin(tt * 6)
+        # maket balık
+        mx, my = 330 + 30 * math.sin(tt * 1.5), 300
+        d.ellipse([mx - 170, my - 60, mx + 150, my + 60], fill=(200, 210, 225), outline=INK, width=6)
+        d.polygon([(mx - 160, my), (mx - 240, my - 50 + 10 * sw), (mx - 240, my + 50 + 10 * sw)], fill=(200, 210, 225), outline=INK)
+        d.chord([mx - 170, my - 60, mx + 150, my + 60], 180, 360, fill=(40, 90, 150), outline=INK, width=6)
+        d.ellipse([mx + 70, my - 22, mx + 106, my + 14], fill=YEL, outline=INK, width=4); d.ellipse([mx + 82, my - 10, mx + 96, my + 4], fill=INK)
+        d.polygon([(mx + 145, my + 10), (mx + 230, my + 50), (mx + 140, my + 40)], fill=(230, 235, 240), outline=INK)
+        for hx in (mx - 60, mx + 40):
+            d.line([(hx, my + 60), (hx, my + 100)], fill=STEEL, width=5); d.arc([hx - 22, my + 90, hx + 22, my + 130], 0, 180, fill=STEEL, width=5)
+        d.line([(mx + 230, my + 45), (CW, my - 30)], fill=(70, 70, 70), width=3)
+        lbl(d, 330, 470, "MAKET BALIK", 48, bg=BLUE)
+        # silikon
+        sx, sy = 520 + 30 * math.sin(tt * 1.5 + 1), 640
+        pts = [(sx + k * 30, sy + 14 * math.sin(k * 0.6 + tt * 8) * (k / 8)) for k in range(9)]
+        d.line(pts, fill=(250, 250, 250), width=58, joint="curve"); d.line(pts, fill=(255, 140, 160), width=12, joint="curve")
+        d.ellipse([sx + 225, sy - 45 + 20 * sw, sx + 305, sy + 45 + 20 * sw], fill=(250, 250, 250), outline=INK, width=4)
+        d.ellipse([sx - 40, sy - 34, sx + 26, sy + 34], fill=(120, 125, 135), outline=INK, width=4)
+        d.line([(sx - 40, sy), (0, sy - 80)], fill=(70, 70, 70), width=3)
+        lbl(d, 520, 790, "SİLİKON", 48, bg=BLUE)
+        lbl(d, CW / 2, 70, g.get("yazi", "SPİN"), 60, fill=INK)
     elif tip == "mirmir":
         d.rectangle([0, 0, CW, CH], fill=(120, 200, 225))
         d.rectangle([0, 640, CW, CH], fill=(214, 190, 140))
