@@ -86,3 +86,6 @@ Av malzemeleri: LRF, kamış, makine, yem, misina, iğne
 
 ## 10. Bildirim
 Her görev sonunda PushNotification (`<routine_summary>`; ilk cümle en önemli bilgi): tür, bölüm adı, karakterler, süre, hazır videodan mı yeni üretimden mi, `https://www.youtube.com/shorts/VIDEO_ID` linki ya da kuyruğa eklendiyse bu, varsa hatalar ve harcanan Zapier işlemi.
+
+## 11. Eddy'nin Balık Okulu (Erdinç 11 Aralık 2026)
+Erdinç'in isteğiyle bu kanalda eğitici bir seri de var: balıkçı Eddy (öğretmen) + Palamut (Karadeniz ağzıyla öğrenci). En fazla 3 dk, dikey; 2. maddedeki 35 sn sınırı bu seri için geçerli değil. Motor `tools/make_okul.py`, senaryolar `specs/okul/okul-NN-<slug>.json`, sesler: Eddy = Gemini Charon, Palamut = Gemini Puck (karakter başına ayrı kayıt). yuklenenler.json'da tur "okul". Yayınlananlar: 1 takım ve misina, 2 düğümler, 3 yemli av.

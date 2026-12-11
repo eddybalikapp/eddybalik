@@ -59,3 +59,6 @@ Tags: Eddy Balık, balık avı, balıkçı, balıkçılık, shorts + konuya öze
 
 ## 6. Bildirim
 Görev sonunda PushNotification (`<routine_summary>`; ilk cümle en önemli bilgi): başlık, durum (yayınlandı / bekliyor / hata) ve varsa `https://www.youtube.com/shorts/VIDEO_ID`. Kilit yüzünden hiçbir şey yapılmadıysa bildirim gönderme.
+
+## 7. Eddy'nin Balık Okulu (Erdinç 11 Aralık 2026)
+Erdinç balıkçı karakterin adını "Eddy" koydu; eğitici seride (tools/make_okul.py, specs/okul/) Eddy adıyla anılır, yanında Lüfer Palamut'tan Palamut öğrenci olarak yer alır. Bu seri 2. maddedeki 20-30 sn sınırına bağlı değildir (en fazla 3 dk). Eddy Balık'ta ilk bölüm: okul-04-mirmir (mırmır avı). Ders 1-3 Lüfer Palamut kanalında.

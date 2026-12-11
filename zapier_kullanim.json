@@ -35,6 +35,41 @@
    "gorev": "yeni tarz örnek",
    "islem": "drive_upload",
    "adet": 1
+  },
+  {
+   "tarih": "2026-12-11",
+   "kanal": "luferpalamut",
+   "gorev": "Eddy'nin Balık Okulu (sohbet)",
+   "islem": "gemini_tts",
+   "adet": 4
+  },
+  {
+   "tarih": "2026-12-11",
+   "kanal": "luferpalamut",
+   "gorev": "Eddy'nin Balık Okulu (sohbet)",
+   "islem": "drive_upload",
+   "adet": 4
+  },
+  {
+   "tarih": "2026-12-11",
+   "kanal": "luferpalamut",
+   "gorev": "Eddy'nin Balık Okulu (sohbet)",
+   "islem": "youtube_upload",
+   "adet": 3
+  },
+  {
+   "tarih": "2026-12-11",
+   "kanal": "eddybalik",
+   "gorev": "Eddy'nin Balık Okulu (sohbet)",
+   "islem": "gemini_tts",
+   "adet": 2
+  },
+  {
+   "tarih": "2026-12-11",
+   "kanal": "eddybalik",
+   "gorev": "Eddy'nin Balık Okulu (sohbet)",
+   "islem": "drive_upload",
+   "adet": 2
   }
  ]
 }
