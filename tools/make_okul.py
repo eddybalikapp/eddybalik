@@ -134,6 +134,14 @@ kadro.FK.PAL["mirmir"] = dict(body=(200, 205, 214), back=(150, 158, 172), belly=
 kadro.FK.SHAPE["mirmir"] = (210, 0.95)
 
 
+kadro.FK.PAL["kefal"] = dict(body=(185, 192, 200), back=(110, 120, 135), belly=(235, 238, 242), fin=(150, 155, 165))
+kadro.FK.SHAPE["kefal"] = (230, 0.8)
+
+
+def bread(d, x, y, r):
+    d.ellipse([x - r, y - r * 0.8, x + r, y + r * 0.8], fill=(250, 240, 215), outline=(200, 170, 120), width=3)
+
+
 def mirmir(d, x, y, s, t, face=1, acik=0.0):
     kadro.FK.fish(d, "mirmir", x, y, s, t, face, False, "normal", acik=acik)
     s2 = s * kadro.FK.BUYUK
@@ -187,7 +195,8 @@ def kart(g, tt, k, kim):
             d.line([(fx, fy - 90), (330, -20)], fill=(70, 70, 70), width=3)
             d.line([(fx, fy + 110), (fx, 700)], fill=(70, 70, 70), width=3)
             sinker(d, fx, 640, 0.8); hook_icon(d, fx + 10, 700, 0.55, w=8)
-            shrimp(d, fx - 115, 852, 0.3)
+            if g.get("yem") == "ekmek": bread(d, fx - 50, 862, 22)
+            else: shrimp(d, fx - 115, 852, 0.3)
             if not vur:
                 d.line([(800, su + 20), (800, 690)], fill=ORANGE, width=8)
                 d.polygon([(800, 700), (780, 660), (820, 660)], fill=ORANGE); d.polygon([(800, su + 10), (780, su + 50), (820, su + 50)], fill=ORANGE)
@@ -229,14 +238,11 @@ def kart(g, tt, k, kim):
             im = ph.resize((int(ph.width * sc), int(ph.height * sc)), Image.BILINEAR)
             if im.width > CW: im = im.crop(((im.width - CW) // 2, 0, (im.width - CW) // 2 + CW, im.height))
             c.paste(im, ((CW - im.width) // 2, (CH - 150 - im.height) // 2))
-            sc = None
         else:
             sc = max(CW / ph.width, (CH - 150) / ph.height) * z
-    if tip == "foto" and sc:
-        im = ph.resize((int(ph.width * sc), int(ph.height * sc)), Image.BILINEAR)
-        ox, oy = (im.width - CW) // 2, (im.height - (CH - 150)) // 2
-        c.paste(im.crop((ox, oy, ox + CW, oy + CH - 150)), (0, 0))
-    if tip == "foto":
+            im = ph.resize((int(ph.width * sc), int(ph.height * sc)), Image.BILINEAR)
+            ox, oy = (im.width - CW) // 2, (im.height - (CH - 150)) // 2
+            c.paste(im.crop((ox, oy, ox + CW, oy + CH - 150)), (0, 0))
         d.rectangle([0, CH - 150, CW, CH], fill=INK)
         lbl(d, CW / 2, CH - 95, g.get("yazi", ""), 52, fill=WHITE)
         d.text((CW / 2, CH - 35), "Fotoğraf: " + g.get("kredi", ""), font=F(26, "SemiBold"), fill=(190, 200, 215), anchor="mm")
@@ -265,6 +271,26 @@ def kart(g, tt, k, kim):
         if not glow:
             kadro.ciz(d, "istavrit", 790 + 30 * math.sin(tt), 300, 0.5, tt, -1, acik=0.2)
         lbl(d, CW / 2, 840, g.get("yazi", "ÇAPARİ"), 58, bg=BLUE if not glow else ORANGE)
+    elif tip == "ekmek":
+        # ufalanmış ekmek suya atılır, kefaller toplanır
+        d.rectangle([0, 0, CW, 140], fill=(200, 230, 245)); d.rectangle([0, 140, CW, CH], fill=(120, 200, 225))
+        for x in range(0, CW, 60): d.arc([x, 126, x + 60, 154], 0, 180, fill=WHITE, width=4)
+        rng = np.random.default_rng(7)
+        for n in range(26):
+            st = n * 0.09; kk = max(0.0, k - st)
+            if kk <= 0: continue
+            x0 = 300 + rng.random() * 360; y0 = 145 + min(1.0, kk / 3.0) * (380 + rng.random() * 200)
+            bread(d, x0 + 12 * math.sin(tt * 2 + n), y0, 9 + rng.random() * 8)
+        n_f = 0 if g.get("cok") is None else 0
+        for j in range(4 if not g.get("az") else 2):
+            gx = [130, 820, 200, 760][j]; gy = [520, 470, 700, 680][j]
+            come = ease((k - 0.6 - 0.3 * j) / 1.5)
+            x = gx + (480 - gx) * 0.55 * come
+            kadro.FK.fish(d, "kefal", x, gy, 0.55, tt + j, 1 if gx < 480 else -1, False, "normal", acik=0.3)
+        if g.get("uyari"):
+            lbl(d, CW / 2, 830, g["uyari"], 56, bg=RED)
+        else:
+            lbl(d, CW / 2, 830, g.get("yazi", "ÖNCE EKMEK UFALA"), 56, bg=BLUE)
     elif tip == "suni":
         # spin: maket balık (minnow) + silikon (paddletail), sarım hareketi
         d.rectangle([0, 0, CW, CH], fill=(120, 200, 225))
@@ -454,6 +480,11 @@ def bol(src, sozler, out_prefix, sinirlar=None):
                         f"afade=t=out:st={b2 - a2 - 0.08:.3f}:d=0.08", "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", p], check=True)
         print(f"  {os.path.basename(p)} {a:6.2f}-{b:6.2f} ({b - a:.2f} sn, {len(sozler[i])} harf)  {sozler[i][:50]}")
         out.append(p)
+    hiz = [len(sozler[i]) / max(0.3, en[i] - st[i]) for i in range(len(out))]
+    med = float(np.median(hiz))
+    for i, h_ in enumerate(hiz):
+        if h_ > med * 1.6 or h_ < med / 1.6:
+            print(f"  UYARI: {os.path.basename(out[i])} hızı {h_:.1f} harf/sn (ortanca {med:.1f}) — bölme hatalı olabilir; spec'e sinirlar_ ekle")
     return out
 
 
