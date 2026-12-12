@@ -147,6 +147,27 @@
    "gorev": "Çipura dersi (sohbet)",
    "islem": "drive_upload",
    "adet": 2
+  },
+  {
+   "tarih": "2026-12-12",
+   "kanal": "luferpalamut",
+   "gorev": "cumartesi",
+   "islem": "gemini_tts",
+   "adet": 1
+  },
+  {
+   "tarih": "2026-12-12",
+   "kanal": "luferpalamut",
+   "gorev": "cumartesi",
+   "islem": "drive_upload",
+   "adet": 1
+  },
+  {
+   "tarih": "2026-12-12",
+   "kanal": "luferpalamut",
+   "gorev": "cumartesi",
+   "islem": "youtube_upload",
+   "adet": 1
   }
  ]
 }
