@@ -123,6 +123,20 @@ def mussel(d, x, y, s=1.0):
     d.ellipse([x - S(60), y - S(24), x + S(50), y + S(24)], fill=(240, 180, 90))
 
 
+def crab(d, x, y, s=1.0, t=0):
+    S = lambda v: v * s; R = (220, 90, 60); D = (150, 50, 35)
+    for sd in (-1, 1):
+        for j in range(3):  # bacaklar
+            bx = x + sd * S(60); by = y + S(-10 + j * 22)
+            d.line([(bx, by), (bx + sd * S(55), by + S(18) + S(6) * math.sin(t * 6 + j))], fill=D, width=int(S(10)))
+        d.line([(x + sd * S(50), y - S(30)), (x + sd * S(95), y - S(85))], fill=D, width=int(S(12)))
+        d.pieslice([x + sd * S(95) - S(30), y - S(115), x + sd * S(95) + S(30), y - S(55)], 30 if sd > 0 else 120, 330 if sd > 0 else 420, fill=R, outline=D, width=4)
+    d.ellipse([x - S(75), y - S(50), x + S(75), y + S(45)], fill=R, outline=D, width=5)
+    for sd in (-1, 1):
+        d.line([(x + sd * S(18), y - S(45)), (x + sd * S(22), y - S(70))], fill=D, width=5)
+        d.ellipse([x + sd * S(22) - S(9), y - S(80), x + sd * S(22) + S(9), y - S(62)], fill=INK)
+
+
 def fishpiece(d, x, y, s=1.0):
     S = lambda v: v * s
     d.rounded_rectangle([x - S(90), y - S(55), x + S(90), y + S(55)], S(18), fill=(240, 205, 200), outline=INK, width=5)
@@ -219,7 +233,7 @@ def kart(g, tt, k, kim):
             d.ellipse([tipx - 14, tipy - 14, tipx + 14, tipy + 14], fill=RED if vur else ORANGE, outline=INK, width=4)
             d.line([(tipx, tipy), (720, 740)], fill=(70, 70, 70), width=4)
             sinker(d, 730, 745, 1.1)
-            for n, (ax, ay) in enumerate(((470, 430), (590, 590))):
+            for n, (ax, ay) in enumerate(((590, 590),) if g.get("tek") else ((470, 430), (590, 590))):
                 bx_ = ax - 170
                 d.line([(ax, ay), (bx_, ay + 40)], fill=(70, 70, 70), width=3)
                 hook_icon(d, bx_, ay + 40, 0.6, w=8); fishpiece(d, bx_ - 35, ay + 175, 0.55)
@@ -381,7 +395,9 @@ def kart(g, tt, k, kim):
             lbl(d, 150, y, str(n + 1), 110, fill=ORANGE)
             lbl(d, 540, y - 30, ad, int(80 * sc)); lbl(d, 540, y + 50, ne, 40, fill=(90, 95, 110), w="Bold")
     elif tip == "yemler":
-        for i, (ad, fn) in enumerate((("KARİDES", 0), ("BALIK PARÇASI", 1), ("MİDYE", 2), ("DENİZ KURDU", 3))):
+        ADLAR = {"karides": ("KARİDES", 0), "balik": ("BALIK PARÇASI", 1), "midye": ("MİDYE", 2), "kurt": ("DENİZ KURDU", 3), "yengec": ("YENGEÇ", 4)}
+        sec = [ADLAR[x] for x in g.get("liste", ["karides", "balik", "midye", "kurt"])]
+        for i, (ad, fn) in enumerate(sec):
             col, row = i % 2, i // 2; x0, y0 = 30 + col * 460, 30 + row * 430
             on = k > i * 0.6
             d.rounded_rectangle([x0, y0, x0 + 440, y0 + 410], 30, fill=WHITE if on else (226, 228, 234), outline=ORANGE if on else (200, 200, 210), width=8)
@@ -389,6 +405,7 @@ def kart(g, tt, k, kim):
             if fn == 0: shrimp(d, mx - 150, my, 0.65)
             elif fn == 1: fishpiece(d, mx, my, 1.2)
             elif fn == 2: mussel(d, mx, my, 1.3)
+            elif fn == 4: crab(d, mx, my, 1.0, tt)
             else: worm(d, mx - 150, my, 1.0, tt)
             lbl(d, mx, y0 + 350, ad, 46, fill=INK if on else (150, 150, 160))
     elif tip == "karides":
@@ -483,7 +500,7 @@ def bol(src, sozler, out_prefix, sinirlar=None):
     hiz = [len(sozler[i]) / max(0.3, en[i] - st[i]) for i in range(len(out))]
     med = float(np.median(hiz))
     for i, h_ in enumerate(hiz):
-        if h_ > med * 1.6 or h_ < med / 1.6:
+        if h_ > med * 1.4 or h_ < med / 1.4:
             print(f"  UYARI: {os.path.basename(out[i])} hızı {h_:.1f} harf/sn (ortanca {med:.1f}) — bölme hatalı olabilir; spec'e sinirlar_ ekle")
     return out
 
