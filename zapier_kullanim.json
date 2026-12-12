@@ -119,6 +119,20 @@
    "gorev": "İstavrit dersi (sohbet)",
    "islem": "drive_upload",
    "adet": 2
+  },
+  {
+   "tarih": "2026-12-12",
+   "kanal": "eddybalik",
+   "gorev": "Kefal dersi (sohbet)",
+   "islem": "gemini_tts",
+   "adet": 2
+  },
+  {
+   "tarih": "2026-12-12",
+   "kanal": "eddybalik",
+   "gorev": "Kefal dersi (sohbet)",
+   "islem": "drive_upload",
+   "adet": 2
   }
  ]
 }
