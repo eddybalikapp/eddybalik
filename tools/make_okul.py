@@ -223,14 +223,48 @@ def kart(g, tt, k, kim):
         if ph is None:
             ph = _FOTO[g["dosya"]] = Image.open(os.path.join(HERE, "assets", "foto", g["dosya"])).convert("RGB")
         z = 1.0 + 0.08 * min(1.0, k / 6.0)
-        sc = max(CW / ph.width, (CH - 150) / ph.height) * z
+        if g.get("sigdir"):  # geniş fotoğraf: kırpmadan sığdır, kenarlar fotoğrafın zemin rengi
+            bgc = ph.getpixel((5, 5)); d.rectangle([0, 0, CW, CH - 150], fill=bgc)
+            sc = min(CW / ph.width, (CH - 150) / ph.height) * z
+            im = ph.resize((int(ph.width * sc), int(ph.height * sc)), Image.BILINEAR)
+            if im.width > CW: im = im.crop(((im.width - CW) // 2, 0, (im.width - CW) // 2 + CW, im.height))
+            c.paste(im, ((CW - im.width) // 2, (CH - 150 - im.height) // 2))
+            sc = None
+        else:
+            sc = max(CW / ph.width, (CH - 150) / ph.height) * z
+    if tip == "foto" and sc:
         im = ph.resize((int(ph.width * sc), int(ph.height * sc)), Image.BILINEAR)
         ox, oy = (im.width - CW) // 2, (im.height - (CH - 150)) // 2
         c.paste(im.crop((ox, oy, ox + CW, oy + CH - 150)), (0, 0))
+    if tip == "foto":
         d.rectangle([0, CH - 150, CW, CH], fill=INK)
         lbl(d, CW / 2, CH - 95, g.get("yazi", ""), 52, fill=WHITE)
         d.text((CW / 2, CH - 35), "Fotoğraf: " + g.get("kredi", ""), font=F(26, "SemiBold"), fill=(190, 200, 215), anchor="mm")
         lbl(d, 120, 50, "GERÇEK", 34, bg=RED)
+    elif tip == "capari":
+        glow = g.get("mod") == "gece"
+        d.rectangle([0, 0, CW, CH], fill=(20, 40, 80) if glow else (120, 200, 225))
+        sway = 30 * math.sin(tt * 1.6)
+        top, bot = 40, 700
+        d.line([(480 + sway * 0.3, top), (480 + sway, bot)], fill=(230, 230, 230) if glow else (70, 70, 70), width=4)
+        cols = [(255, 120, 170), (120, 255, 170), (255, 230, 90), (130, 200, 255), (255, 150, 90), (200, 140, 255)]
+        for n in range(6):
+            f = (n + 1) / 7; x0 = 480 + sway * (0.3 + 0.7 * f); y0 = top + (bot - top) * f
+            sd = 1 if n % 2 == 0 else -1
+            x1 = x0 + sd * 110; y1 = y0 + 30
+            d.line([(x0, y0), (x1, y1)], fill=(230, 230, 230) if glow else (70, 70, 70), width=3)
+            col = cols[n]
+            if glow:
+                for r in (40, 28):
+                    d.ellipse([x1 - r, y1 - r, x1 + r, y1 + r], fill=tuple(int(c_ * (0.35 if r == 40 else 0.6)) for c_ in col))
+            d.ellipse([x1 - 13, y1 - 13, x1 + 13, y1 + 13], fill=col, outline=INK, width=3)
+            for j in range(4):  # tüy
+                d.line([(x1, y1 + 10), (x1 + sd * (8 + j * 6), y1 + 60 + 6 * math.sin(tt * 5 + j))], fill=col, width=5)
+            hook_icon(d, x1, y1 + 10, 0.3, col=(200, 200, 210), w=6)
+        sinker(d, 480 + sway, bot + 50, 1.3)
+        if not glow:
+            kadro.ciz(d, "istavrit", 790 + 30 * math.sin(tt), 300, 0.5, tt, -1, acik=0.2)
+        lbl(d, CW / 2, 840, g.get("yazi", "ÇAPARİ"), 58, bg=BLUE if not glow else ORANGE)
     elif tip == "suni":
         # spin: maket balık (minnow) + silikon (paddletail), sarım hareketi
         d.rectangle([0, 0, CW, CH], fill=(120, 200, 225))
