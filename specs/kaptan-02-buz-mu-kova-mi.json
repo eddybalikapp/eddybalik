@@ -34,5 +34,28 @@
   }
  ],
  "ses": "Gemini TTS, voiceName Charon",
- "yayin_tarihi": "2026-12-13"
+ "yayin_tarihi": "2026-12-13",
+ "sinirlar": [
+  [
+   0.0,
+   4.16
+  ],
+  [
+   4.95,
+   8.9
+  ],
+  [
+   9.92,
+   14.73
+  ],
+  [
+   15.3,
+   18.64
+  ],
+  [
+   19.54,
+   23.17
+  ]
+ ],
+ "ses_dosyasi": "Drive eddy-toplu-2026-12-13.wav (0.00-23.37 sn)"
 }
