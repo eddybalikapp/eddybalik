@@ -182,6 +182,20 @@
    "gorev": "Pazar toplu üretim",
    "islem": "drive_upload",
    "adet": 1
+  },
+  {
+   "tarih": "2026-12-13",
+   "kanal": "luferpalamut",
+   "gorev": "Pazar toplu üretim",
+   "islem": "gemini_tts",
+   "adet": 1
+  },
+  {
+   "tarih": "2026-12-13",
+   "kanal": "luferpalamut",
+   "gorev": "Pazar toplu üretim",
+   "islem": "drive_upload",
+   "adet": 1
   }
  ]
 }

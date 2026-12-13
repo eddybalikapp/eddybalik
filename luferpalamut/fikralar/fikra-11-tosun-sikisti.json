@@ -1,0 +1,77 @@
+{
+ "slug": "fikra-11-tosun-sikisti",
+ "baslik": "Tosun Dayı Sıkıştı!",
+ "not": "Toplu üretim 2026-12-13 (yayın 14 Aralık Pazartesi). Ders: paylaşmak. Döngü: Dayı yine mağaraya girer, Hamsi yeniden panikler.",
+ "satirlar": [
+  {
+   "kim": "hamsi",
+   "soz": "Uy anam! Tosun Dayı mağaraya sıkıştı!",
+   "olay": "saklan"
+  },
+  {
+   "kim": "ton",
+   "soz": "Uşaklar, çekun beni! Kıpırdayamayrum!"
+  },
+  {
+   "kim": "palamut",
+   "soz": "Dayı, o dar mağarada ne yapayrdun?",
+   "olay": "palamut_gir"
+  },
+  {
+   "kim": "ton",
+   "soz": "Bütün midyeleri tek başuma yedum da..."
+  },
+  {
+   "kim": "lufer",
+   "soz": "Hepsini mi? Paylaşsaydun, şimdi sığardun!",
+   "olay": "lufer_gir"
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Hayde, hep beraber çekeruk! Hooop!",
+   "olay": "rahat"
+  },
+  {
+   "kim": "ton",
+   "soz": "Kurtuldum! Hah, şu mağarada da midye var!"
+  }
+ ],
+ "kart_kadro": [
+  [
+   "ton",
+   560,
+   920,
+   1.0,
+   -1
+  ],
+  [
+   "palamut",
+   280,
+   1290,
+   0.75,
+   1
+  ],
+  [
+   "hamsi",
+   800,
+   1320,
+   0.7,
+   -1
+  ],
+  [
+   "lufer",
+   540,
+   1640,
+   0.8,
+   1
+  ]
+ ],
+ "bitis": {
+  "ust": "Paylaşırsan",
+  "alt": "hepimize yeter uşağum!",
+  "kim": "lufer",
+  "soru": "Paylaşur musun, hepsini yer misun?"
+ },
+ "alt_baslik": "Lüfer ile Palamut",
+ "bicim": "dikey kısa (kisa_bolum.py)"
+}
