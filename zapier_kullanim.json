@@ -210,6 +210,22 @@
    "gorev": "haftalık rapor",
    "islem": "youtube_okuma",
    "adet": 1
+  },
+  {
+   "tarih": "2026-12-14",
+   "kanal": "eddybalik",
+   "gorev": "sohbet: istavrit temizleme (Erdinç onayıyla eb_toplu bütçesinden)",
+   "islem": "gemini_tts",
+   "adet": 1,
+   "grup": "eb_toplu"
+  },
+  {
+   "tarih": "2026-12-14",
+   "kanal": "eddybalik",
+   "gorev": "sohbet: istavrit temizleme (Erdinç onayıyla eb_toplu bütçesinden)",
+   "islem": "drive_upload",
+   "adet": 1,
+   "grup": "eb_toplu"
   }
  ]
 }
