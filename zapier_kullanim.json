@@ -226,6 +226,14 @@
    "islem": "drive_upload",
    "adet": 1,
    "grup": "eb_toplu"
+  },
+  {
+   "tarih": "2026-12-14",
+   "kanal": "luferpalamut",
+   "gorev": "günlük (Pazartesi) hazır video yükleme",
+   "islem": "youtube_upload",
+   "adet": 1,
+   "grup": "lp_yukleme"
   }
  ]
 }
