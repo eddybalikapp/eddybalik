@@ -1,0 +1,23 @@
+{
+ "not": "Abone stratejisi (KURALLAR 2c) öncesi baz değerler. Kaynak: Erdinç'in 14 Aralık 2026 08:42 YouTube Studio ekran görüntüleri. Kanal geneli abone sayısı ekranda yoktu; Windsor'daki Eddy Balık YouTube bağlantısı 'sign_in_again' durumunda, vidIQ'ya kanal bağlı değil.",
+ "videolar": [
+  {
+   "video_id": "FxddOF856FQ",
+   "baslik": "İstavrit Çaparisi Nasıl Kullanılır? 🎣 #shorts",
+   "sure_sn": 66,
+   "olcum_saati": "yayından ~44-48 saat sonra",
+   "goruntuleme": 957,
+   "normalden_fazla": 847,
+   "benzersiz_izleyici": 391,
+   "abone": 1,
+   "izlemeye_devam_yuzde": 43.9,
+   "kaydirip_gecti_yuzde": 56.1,
+   "ort_izleme_sn": 25,
+   "ort_izleme_yuzde": 37.5,
+   "30sn_kalan_yuzde": 32,
+   "trafik": {"shorts_akisi": 889, "youtube_arama": 59, "goz_atma": 5, "diger": 3, "kanal_sayfasi": 1},
+   "arama_terimleri": ["clipper işi nasıl yapılır 4.7%", "istavrit nasıl temizlenir 4.7%", "boreal renault 2026 2.3%"]
+  }
+ ],
+ "hedef_21_aralik": {"izlemeye_devam_yuzde": ">60", "abone_donusumu_benzersiz_izleyici": "~%1 (bazda %0,26)"}
+}

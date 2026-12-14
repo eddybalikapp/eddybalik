@@ -522,6 +522,7 @@ def main():
         for kim in ("eddy", "palamut"):
             idx = [i for i, s in enumerate(S) if s["kim"] == kim]
             print(kim, len(idx), "replik")
+            if not idx: continue  # bu karakterin repliği yok (ses dosyası gerekmez)
             parts = bol(a[a.index("--" + kim) + 1], [S[i]["soz"] for i in idx], f"{OUT}/ses/{kim}_", spec.get("sinirlar_" + kim))
             for i, p in zip(idx, parts): files[i] = p
     durs = [MK.dur(p) for p in files]; Z = [MK.zarf(p) for p in files]
@@ -546,7 +547,11 @@ def main():
             ov = Image.new("RGBA", (W, H), (*MK.SEA2, int(225 * k))); img.paste(ov, (0, 0), ov); d = ImageDraw.Draw(img)
             MK.balikci(d, 330, 560, 0.62, tt, 0.15 + 0.15 * math.sin(tt * 8))
             kadro.ciz(d, "palamut", 800, 700, 0.9, tt, -1, acik=0.2 + 0.2 * math.sin(tt * 7))
-            MK.kutu_yazi(d, 540, 1040, "Abone olup destekleyin!", F(62), WHITE, RED)
+            if spec.get("sonraki"):  # seri: sıradaki bölüm + abone çağrısı (KURALLAR 2c)
+                MK.kutu_yazi(d, 540, 930, spec["sonraki"], F(50, "ExtraBold"), INK, WHITE)
+                MK.kutu_yazi(d, 540, 1040, "Kaçırmamak için ABONE OL!", F(62), WHITE, RED)
+            else:
+                MK.kutu_yazi(d, 540, 1040, "Abone olup destekleyin!", F(62), WHITE, RED)
             MK.kutu_yazi(d, 540, 1160, "Eddy Balık uygulamasını dene", F(50, "ExtraBold"), INK, YEL)
             d.text((540, 1255), "www.eddybalik.com", font=F(60), fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=INK)
             MK.sponsor_card(img, d, 1400)
