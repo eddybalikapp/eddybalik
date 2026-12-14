@@ -103,7 +103,7 @@
 "home": "Gaziantep FK",
 "away": "Beşiktaş",
 "pick": "2",
-"over25": 0.5422,
+"over25": 0.5421,
 "btts": 0.5246,
 "confidence": 57
 },
@@ -223,8 +223,8 @@
 "home": "Hull",
 "away": "Tottenham",
 "pick": "1",
-"over25": 0.3155,
-"btts": 0.3664,
+"over25": 0.3156,
+"btts": 0.3665,
 "confidence": 38
 },
 "SP1-2026-12-11-Elche-Sevilla": {
@@ -344,7 +344,7 @@
 "away": "Celta",
 "pick": "1",
 "over25": 0.2689,
-"btts": 0.3547,
+"btts": 0.3548,
 "confidence": 16
 },
 "I1-2026-12-11-Udinese-Frosinone": {
@@ -463,8 +463,8 @@
 "home": "Juventus",
 "away": "Monza",
 "pick": "1",
-"over25": 0.6176,
-"btts": 0.5317,
+"over25": 0.6174,
+"btts": 0.5316,
 "confidence": 76
 },
 "D1-2026-12-11-Hamburg-Schalke_04": {
