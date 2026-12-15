@@ -234,6 +234,14 @@
    "islem": "youtube_upload",
    "adet": 1,
    "grup": "lp_yukleme"
+  },
+  {
+   "tarih": "2026-12-15",
+   "kanal": "luferpalamut",
+   "gorev": "günlük (Salı) hazır video yükleme",
+   "islem": "youtube_upload",
+   "adet": 1,
+   "grup": "lp_yukleme"
   }
  ]
 }
