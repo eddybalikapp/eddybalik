@@ -44,6 +44,12 @@ Veri (İstavrit Çaparisi, 66 sn): 957 izlenme ama %56 kaydırıp geçti, ortala
 - **Telifsiz gerçek fotoğraf ağırlıklı:** her videoda en az 3 farklı gerçek fotoğraf karesi, mümkünse her adımda bir; çizim yalnızca fotoğrafı bulunamayan adımda. Kaynak: Wikimedia Commons, yalnızca CC0 / Public Domain / CC BY (BY-SA, NC, stok siteleri yok). İndirme: `https://upload.wikimedia.org/wikipedia/commons/thumb/<md5[0]>/<md5[:2]>/<Dosya>/1280px-<Dosya>` (md5 = dosya adının md5'i, boşluk yerine _; User-Agent "EddyBalikVideoBot/1.0 (https://www.eddybalik.com; eddybalikapp@gmail.com)"). 960px ve orijinal dosya 429 "robot policy" verir; 1280px çalışır. Fotoğraflar tools/assets/foto/'ya, spec 'fotograflar' listesine "dosya: yazar, lisans, commons File:..." olarak; videoda kredi satırı, açıklamada fotoğraf kredileri.
 - **Karşılaştırma:** 21 Aralık 2026'da bu kurallarla yayınlanan Shorts, önceki haftanınkilerle (izlenme, izlemeye devam oranı, ort. izleme, abone) karşılaştırılır; baz değerler `rapor/baz-2026-12-14.json`.
 
+## 2d. Günün konusu (Erdinç 16 Aralık 2026)
+Erdinç "ilk saniyede merak + o günün konusu" yaklaşımının bütün kanallarında uygulanmasını istedi. Kanca, süre ve iki seçenekli soru 2, 2b ve 2c'de zaten var; buna eklenen kural:
+- 22 Aralık 2026 ve sonrasında YAYINLANACAK videolardan haftada en az 1 Shorts o haftanın gerçek gündemine bağlanır: o ay avlanan tür, hava/deniz durumu, av yasağı ya da boy sınırı, özel gün (yılbaşı vb.). Konu seçilirken WebSearch ile güncel olduğu ve bilgisi doğrulanır (yasaklarda Tarım ve Orman Bakanlığı); uygun konu yoksa normal plana devam edilir, zorlama konu üretilmez.
+- Gündem konusu yayın gününde hâlâ geçerli olmalı (video günler önce hazırlanıyor); hava tahmini gibi birkaç günde eskiyen bilgi verilmez.
+- 21 Aralık karşılaştırması bozulmasın diye 14-21 Aralık videolarına uygulanmaz. Yayın saatleri ve Zapier bütçesi değişmez.
+
 ## 3. Açıklama ve etiketler
 Açıklama her zaman şu üç satırla başlar (üçüncü satır = test kullanıcısı daveti; Erdinç 9 Aralık 2026'da her videoya eklenmesini istedi, Play'de yayına çıkana kadar ASLA çıkarılmaz):
 ```

@@ -19,6 +19,7 @@ Kanal verisi: soru/çatışma başlıkları ~1.200-1.400 izlenme; saf bilgi vide
 - **Başlık:** en fazla 40 karakter + " #shorts"; merak uyandıran olay ya da soru. "| Lüfer ile Palamut" ve "Karadeniz Fıkrası Tadında Çizgi Film" ekleri YOK. yuklenenler.json'daki hiçbir başlıkla aynı olmaz.
 - Bilgi hiçbir zaman ders gibi tek başına anlatılmaz; hep bir çatışma/yarışma/şaka içinde verilir.
 - Konu/espri tekrarı yok: yuklenenler.json'u ve luferpalamut/ altındaki eski senaryoları oku.
+- **Günün konusu (Erdinç 16 Aralık 2026, bütün kanalları için istedi):** haftada en az 1 bölüm o haftanın ailelerin konuştuğu gerçek gündemine bağlanır (yılbaşı, kar, karne/sömestr, bayram, hamsi mevsimi gibi). Tür ve gün planı (bkz. 3) değişmez, yalnızca hikâyenin konusu seçilir. Konu yayın gününde hâlâ geçerli olmalı; siyaset, felaket, kavga ve üzücü haber konu olmaz. Uygun konu yoksa normal plana devam edilir. Yayın saatleri ve Zapier bütçesi değişmez.
 
 ## 3. Türler ve günler (İstanbul saatine göre)
 | Gün | Tür | Not |
