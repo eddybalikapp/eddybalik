@@ -9,7 +9,11 @@
 "pick": "2",
 "over25": 0.6899,
 "btts": 0.6948,
-"confidence": 20
+"confidence": 20,
+"result": "0-4",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": false
 },
 "T1-2026-12-12-Erzurumspor-Kasimpasa": {
 "league": "T1",
@@ -21,7 +25,11 @@
 "pick": "2",
 "over25": 0.3207,
 "btts": 0.4038,
-"confidence": 9
+"confidence": 9,
+"result": "0-1",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": true
 },
 "T1-2026-12-12-Alanyaspor-Samsunspor": {
 "league": "T1",
@@ -33,7 +41,11 @@
 "pick": "1",
 "over25": 0.5146,
 "btts": 0.5468,
-"confidence": 32
+"confidence": 32,
+"result": "1-2",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": true
 },
 "T1-2026-12-12-Eyupspor-Galatasaray": {
 "league": "T1",
@@ -45,7 +57,11 @@
 "pick": "2",
 "over25": 0.5873,
 "btts": 0.4641,
-"confidence": 86
+"confidence": 86,
+"result": "0-4",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": true
 },
 "T1-2026-12-13-Kocaelispor-Genclerbirligi": {
 "league": "T1",
@@ -57,7 +73,11 @@
 "pick": "1",
 "over25": 0.2734,
 "btts": 0.3187,
-"confidence": 40
+"confidence": 40,
+"result": "2-1",
+"hit1x2": true,
+"hitOU": false,
+"hitBTTS": false
 },
 "T1-2026-12-13-Goztep-Konyaspor": {
 "league": "T1",
@@ -69,7 +89,11 @@
 "pick": "1",
 "over25": 0.4128,
 "btts": 0.4266,
-"confidence": 50
+"confidence": 50,
+"result": "3-1",
+"hit1x2": true,
+"hitOU": false,
+"hitBTTS": false
 },
 "T1-2026-12-13-Rizespor-Buyuksehyr": {
 "league": "T1",
@@ -81,7 +105,11 @@
 "pick": "2",
 "over25": 0.612,
 "btts": 0.6369,
-"confidence": 14
+"confidence": 14,
+"result": "2-0",
+"hit1x2": false,
+"hitOU": false,
+"hitBTTS": false
 },
 "T1-2026-12-13-Fenerbahce-Trabzonspor": {
 "league": "T1",
@@ -93,7 +121,11 @@
 "pick": "1",
 "over25": 0.541,
 "btts": 0.5652,
-"confidence": 35
+"confidence": 35,
+"result": "3-1",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": true
 },
 "T1-2026-12-14-Gaziantep-Besiktas": {
 "league": "T1",
@@ -105,7 +137,11 @@
 "pick": "2",
 "over25": 0.5421,
 "btts": 0.5246,
-"confidence": 57
+"confidence": 57,
+"result": "1-3",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": true
 },
 "E0-2026-12-12-Fulham-Brentford": {
 "league": "E0",
@@ -117,7 +153,11 @@
 "pick": "2",
 "over25": 0.3908,
 "btts": 0.4701,
-"confidence": 9
+"confidence": 9,
+"result": "0-2",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": true
 },
 "E0-2026-12-12-Ipswich-Newcastle": {
 "league": "E0",
@@ -129,7 +169,11 @@
 "pick": "1",
 "over25": 0.5357,
 "btts": 0.5838,
-"confidence": 13
+"confidence": 13,
+"result": "0-3",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": false
 },
 "E0-2026-12-12-Liverpool-Leeds": {
 "league": "E0",
@@ -141,7 +185,11 @@
 "pick": "1",
 "over25": 0.4255,
 "btts": 0.4757,
-"confidence": 33
+"confidence": 33,
+"result": "0-0",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": true
 },
 "E0-2026-12-12-Man_City-Chelsea": {
 "league": "E0",
@@ -153,7 +201,11 @@
 "pick": "1",
 "over25": 0.6859,
 "btts": 0.596,
-"confidence": 77
+"confidence": 77,
+"result": "3-3",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": true
 },
 "E0-2026-12-13-Arsenal-Bournemouth": {
 "league": "E0",
@@ -165,7 +217,11 @@
 "pick": "1",
 "over25": 0.4363,
 "btts": 0.4168,
-"confidence": 62
+"confidence": 62,
+"result": "4-1",
+"hit1x2": true,
+"hitOU": false,
+"hitBTTS": false
 },
 "E0-2026-12-13-Brighton-Everton": {
 "league": "E0",
@@ -177,7 +233,11 @@
 "pick": "1",
 "over25": 0.4202,
 "btts": 0.398,
-"confidence": 63
+"confidence": 63,
+"result": "2-1",
+"hit1x2": true,
+"hitOU": false,
+"hitBTTS": false
 },
 "E0-2026-12-13-Sunderland-Nott'm_Forest": {
 "league": "E0",
@@ -189,7 +249,11 @@
 "pick": "1",
 "over25": 0.2987,
 "btts": 0.3918,
-"confidence": 7
+"confidence": 7,
+"result": "2-2",
+"hit1x2": false,
+"hitOU": false,
+"hitBTTS": false
 },
 "E0-2026-12-13-Coventry-Aston_Villa": {
 "league": "E0",
@@ -201,7 +265,11 @@
 "pick": "2",
 "over25": 0.5867,
 "btts": 0.623,
-"confidence": 13
+"confidence": 13,
+"result": "0-6",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": false
 },
 "E0-2026-12-13-Crystal_Palace-Man_United": {
 "league": "E0",
@@ -213,7 +281,11 @@
 "pick": "1",
 "over25": 0.6688,
 "btts": 0.685,
-"confidence": 14
+"confidence": 14,
+"result": "2-1",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": true
 },
 "E0-2026-12-14-Hull-Tottenham": {
 "league": "E0",
@@ -225,7 +297,11 @@
 "pick": "1",
 "over25": 0.3156,
 "btts": 0.3665,
-"confidence": 38
+"confidence": 38,
+"result": "2-0",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": true
 },
 "SP1-2026-12-11-Elche-Sevilla": {
 "league": "SP1",
@@ -237,7 +313,11 @@
 "pick": "1",
 "over25": 0.5297,
 "btts": 0.5747,
-"confidence": 17
+"confidence": 17,
+"result": "0-0",
+"hit1x2": false,
+"hitOU": false,
+"hitBTTS": false
 },
 "SP1-2026-12-12-Levante-Alaves": {
 "league": "SP1",
@@ -249,7 +329,11 @@
 "pick": "1",
 "over25": 0.4944,
 "btts": 0.5471,
-"confidence": 17
+"confidence": 17,
+"result": "3-3",
+"hit1x2": false,
+"hitOU": false,
+"hitBTTS": true
 },
 "SP1-2026-12-12-Villarreal-Vallecano": {
 "league": "SP1",
@@ -261,7 +345,11 @@
 "pick": "1",
 "over25": 0.5077,
 "btts": 0.4695,
-"confidence": 66
+"confidence": 66,
+"result": "2-0",
+"hit1x2": true,
+"hitOU": false,
+"hitBTTS": true
 },
 "SP1-2026-12-12-Malaga-Barcelona": {
 "league": "SP1",
@@ -273,7 +361,11 @@
 "pick": "2",
 "over25": 0.8186,
 "btts": 0.5322,
-"confidence": 100
+"confidence": 100,
+"result": "0-6",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": false
 },
 "SP1-2026-12-12-Betis-Santander": {
 "league": "SP1",
@@ -285,7 +377,11 @@
 "pick": "1",
 "over25": 0.7635,
 "btts": 0.6276,
-"confidence": 89
+"confidence": 89,
+"result": "1-1",
+"hit1x2": false,
+"hitOU": false,
+"hitBTTS": true
 },
 "SP1-2026-12-13-Ath_Madrid-Valencia": {
 "league": "SP1",
@@ -297,7 +393,11 @@
 "pick": "1",
 "over25": 0.5332,
 "btts": 0.4637,
-"confidence": 74
+"confidence": 74,
+"result": "2-2",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": false
 },
 "SP1-2026-12-13-La_Coruna-Ath_Bilbao": {
 "league": "SP1",
@@ -309,7 +409,11 @@
 "pick": "1",
 "over25": 0.413,
 "btts": 0.4847,
-"confidence": 10
+"confidence": 10,
+"result": "1-1",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": false
 },
 "SP1-2026-12-13-Sociedad-Getafe": {
 "league": "SP1",
@@ -321,7 +425,11 @@
 "pick": "1",
 "over25": 0.421,
 "btts": 0.4301,
-"confidence": 52
+"confidence": 52,
+"result": "2-0",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": true
 },
 "SP1-2026-12-13-Real_Madrid-Osasuna": {
 "league": "SP1",
@@ -333,7 +441,11 @@
 "pick": "1",
 "over25": 0.5966,
 "btts": 0.3849,
-"confidence": 100
+"confidence": 100,
+"result": "5-0",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": true
 },
 "SP1-2026-12-14-Espanol-Celta": {
 "league": "SP1",
@@ -345,7 +457,11 @@
 "pick": "1",
 "over25": 0.2689,
 "btts": 0.3548,
-"confidence": 16
+"confidence": 16,
+"result": "1-1",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": false
 },
 "I1-2026-12-11-Udinese-Frosinone": {
 "league": "I1",
@@ -357,7 +473,11 @@
 "pick": "2",
 "over25": 0.6856,
 "btts": 0.6719,
-"confidence": 34
+"confidence": 34,
+"result": "2-3",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": true
 },
 "I1-2026-12-12-Cagliari-Venezia": {
 "league": "I1",
@@ -369,7 +489,11 @@
 "pick": "1",
 "over25": 0.279,
 "btts": 0.3165,
-"confidence": 39
+"confidence": 39,
+"result": "0-0",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": true
 },
 "I1-2026-12-12-Lecce-Sassuolo": {
 "league": "I1",
@@ -381,7 +505,11 @@
 "pick": "1",
 "over25": 0.4362,
 "btts": 0.4783,
-"confidence": 21
+"confidence": 21,
+"result": "0-1",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": true
 },
 "I1-2026-12-12-Como-Bologna": {
 "league": "I1",
@@ -393,7 +521,11 @@
 "pick": "1",
 "over25": 0.364,
 "btts": 0.3531,
-"confidence": 58
+"confidence": 58,
+"result": "2-1",
+"hit1x2": true,
+"hitOU": false,
+"hitBTTS": false
 },
 "I1-2026-12-13-Lazio-Roma": {
 "league": "I1",
@@ -405,7 +537,11 @@
 "pick": "2",
 "over25": 0.4963,
 "btts": 0.5294,
-"confidence": 17
+"confidence": 17,
+"result": "2-1",
+"hit1x2": false,
+"hitOU": false,
+"hitBTTS": true
 },
 "I1-2026-12-13-Inter-Torino": {
 "league": "I1",
@@ -417,7 +553,11 @@
 "pick": "1",
 "over25": 0.8002,
 "btts": 0.5828,
-"confidence": 100
+"confidence": 100,
+"result": "3-3",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": true
 },
 "I1-2026-12-13-Parma-Fiorentina": {
 "league": "I1",
@@ -429,7 +569,11 @@
 "pick": "2",
 "over25": 0.3376,
 "btts": 0.4005,
-"confidence": 7
+"confidence": 7,
+"result": "1-0",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": true
 },
 "I1-2026-12-13-Napoli-Milan": {
 "league": "I1",
@@ -441,7 +585,11 @@
 "pick": "1",
 "over25": 0.3678,
 "btts": 0.4228,
-"confidence": 18
+"confidence": 18,
+"result": "1-1",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": false
 },
 "I1-2026-12-14-Atalanta-Genoa": {
 "league": "I1",
@@ -453,7 +601,11 @@
 "pick": "1",
 "over25": 0.4884,
 "btts": 0.4804,
-"confidence": 52
+"confidence": 52,
+"result": "3-0",
+"hit1x2": true,
+"hitOU": false,
+"hitBTTS": true
 },
 "I1-2026-12-14-Juventus-Monza": {
 "league": "I1",
@@ -465,7 +617,11 @@
 "pick": "1",
 "over25": 0.6174,
 "btts": 0.5316,
-"confidence": 76
+"confidence": 76,
+"result": "1-2",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": true
 },
 "D1-2026-12-11-Hamburg-Schalke_04": {
 "league": "D1",
@@ -477,7 +633,11 @@
 "pick": "1",
 "over25": 0.2769,
 "btts": 0.2801,
-"confidence": 55
+"confidence": 55,
+"result": "1-3",
+"hit1x2": false,
+"hitOU": false,
+"hitBTTS": false
 },
 "D1-2026-12-12-Dortmund-Augsburg": {
 "league": "D1",
@@ -489,7 +649,11 @@
 "pick": "1",
 "over25": 0.549,
 "btts": 0.4533,
-"confidence": 80
+"confidence": 80,
+"result": "4-2",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": false
 },
 "D1-2026-12-12-FC_Koln-RB_Leipzig": {
 "league": "D1",
@@ -501,7 +665,11 @@
 "pick": "2",
 "over25": 0.5871,
 "btts": 0.6133,
-"confidence": 12
+"confidence": 12,
+"result": "4-1",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": true
 },
 "D1-2026-12-12-Paderborn-Elversberg": {
 "league": "D1",
@@ -513,7 +681,11 @@
 "pick": "1",
 "over25": 0.5477,
 "btts": 0.5174,
-"confidence": 60
+"confidence": 60,
+"result": "1-4",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": true
 },
 "D1-2026-12-12-Stuttgart-Union_Berlin": {
 "league": "D1",
@@ -525,7 +697,11 @@
 "pick": "1",
 "over25": 0.6713,
 "btts": 0.4895,
-"confidence": 97
+"confidence": 97,
+"result": "2-1",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": false
 },
 "D1-2026-12-12-M'gladbach-Ein_Frankfurt": {
 "league": "D1",
@@ -537,7 +713,11 @@
 "pick": "1",
 "over25": 0.6089,
 "btts": 0.6183,
-"confidence": 33
+"confidence": 33,
+"result": "2-2",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": true
 },
 "D1-2026-12-13-Mainz-Freiburg": {
 "league": "D1",
@@ -549,7 +729,11 @@
 "pick": "1",
 "over25": 0.5443,
 "btts": 0.5664,
-"confidence": 33
+"confidence": 33,
+"result": "1-4",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": true
 },
 "D1-2026-12-13-Hoffenheim-Bayern_Munich": {
 "league": "D1",
@@ -561,7 +745,11 @@
 "pick": "2",
 "over25": 0.6731,
 "btts": 0.6408,
-"confidence": 54
+"confidence": 54,
+"result": "3-1",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": true
 },
 "D1-2026-12-13-Werder_Bremen-Leverkusen": {
 "league": "D1",
@@ -573,7 +761,11 @@
 "pick": "1",
 "over25": 0.616,
 "btts": 0.6344,
-"confidence": 18
+"confidence": 18,
+"result": "0-3",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": false
 },
 "F1-2026-12-11-Auxerre-Toulouse": {
 "league": "F1",
@@ -585,7 +777,11 @@
 "pick": "1",
 "over25": 0.4273,
 "btts": 0.49,
-"confidence": 6
+"confidence": 6,
+"result": "1-1",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": false
 },
 "F1-2026-12-12-Paris_SG-Paris_FC": {
 "league": "F1",
@@ -597,7 +793,11 @@
 "pick": "1",
 "over25": 0.4811,
 "btts": 0.4283,
-"confidence": 70
+"confidence": 70,
+"result": "2-0",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": true
 },
 "F1-2026-12-12-Angers-Strasbourg": {
 "league": "F1",
@@ -609,7 +809,11 @@
 "pick": "2",
 "over25": 0.5519,
 "btts": 0.573,
-"confidence": 33
+"confidence": 33,
+"result": "1-0",
+"hit1x2": false,
+"hitOU": false,
+"hitBTTS": false
 },
 "F1-2026-12-12-Brest-Troyes": {
 "league": "F1",
@@ -621,7 +825,11 @@
 "pick": "1",
 "over25": 0.505,
 "btts": 0.4439,
-"confidence": 72
+"confidence": 72,
+"result": "0-1",
+"hit1x2": false,
+"hitOU": false,
+"hitBTTS": true
 },
 "F1-2026-12-12-Le_Havre-Le_Mans": {
 "league": "F1",
@@ -633,7 +841,11 @@
 "pick": "2",
 "over25": 0.3983,
 "btts": 0.4661,
-"confidence": 9
+"confidence": 9,
+"result": "2-0",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": true
 },
 "F1-2026-12-12-Nice-Lens": {
 "league": "F1",
@@ -645,7 +857,11 @@
 "pick": "2",
 "over25": 0.5443,
 "btts": 0.582,
-"confidence": 9
+"confidence": 9,
+"result": "1-2",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": true
 },
 "F1-2026-12-13-Lorient-Lille": {
 "league": "F1",
@@ -657,7 +873,11 @@
 "pick": "1",
 "over25": 0.2149,
 "btts": 0.3032,
-"confidence": 7
+"confidence": 7,
+"result": "2-0",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": true
 },
 "F1-2026-12-13-Rennes-Monaco": {
 "league": "F1",
@@ -669,7 +889,11 @@
 "pick": "1",
 "over25": 0.7161,
 "btts": 0.7046,
-"confidence": 34
+"confidence": 34,
+"result": "4-2",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": true
 },
 "F1-2026-12-13-Lyon-Marseille": {
 "league": "F1",
@@ -681,6 +905,10 @@
 "pick": "1",
 "over25": 0.4913,
 "btts": 0.5284,
-"confidence": 29
+"confidence": 29,
+"result": "1-2",
+"hit1x2": false,
+"hitOU": false,
+"hitBTTS": true
 }
 }
