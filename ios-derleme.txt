@@ -1,0 +1,57 @@
+Xcode 26.6
+Build version 17F113
+CreateUniversalBinary /tmp/dd/Build/Products/Release-iphonesimulator/App.app/App normal arm64\ x86_64 (in target 'App' from project 'App')
+    cd /Users/runner/work/eddybalik/eddybalik/ios/App
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /tmp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/arm64/Binary/App /tmp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/x86_64/Binary/App -output /tmp/dd/Build/Products/Release-iphonesimulator/App.app/App
+
+CopySwiftLibs /tmp/dd/Build/Products/Release-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/eddybalik/eddybalik/ios/App
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/dd/Build/Products/Release-iphonesimulator/App.app/App --scan-folder /tmp/dd/Build/Products/Release-iphonesimulator/App.app/Frameworks --scan-folder /tmp/dd/Build/Products/Release-iphonesimulator/App.app/PlugIns --scan-folder /tmp/dd/Build/Products/Release-iphonesimulator/App.app/SystemExtensions --scan-folder /tmp/dd/Build/Products/Release-iphonesimulator/App.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.rF4XwZ/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/dd/Build/Products/Release-iphonesimulator/App.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'App' from project 'App')
+    cd /Users/runner/work/eddybalik/eddybalik/ios/App
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.rF4XwZ/Metal.xctoolchain --module-name App --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 15.0 --bundle-identifier com.eddybalik.songun --output /tmp/dd/Build/Products/Release-iphonesimulator/App.app --target-triple arm64-apple-ios15.0-simulator --target-triple x86_64-apple-ios15.0-simulator --binary-file /tmp/dd/Build/Products/Release-iphonesimulator/App.app/App --dependency-file /tmp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/arm64/App_dependency_info.dat --dependency-file /tmp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/x86_64/App_dependency_info.dat --stringsdata-file /tmp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /tmp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftFileList --source-file-list /tmp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/x86_64/App.SwiftFileList --metadata-file-list /tmp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/App.DependencyMetadataFileList --static-metadata-file-list /tmp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/App.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftConstValuesFileList --swift-const-vals-list /tmp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/x86_64/App.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-16 20:40:54.557 appintentsmetadataprocessor[3536:14310] Starting appintentsmetadataprocessor export
+2026-12-16 20:40:54.561 appintentsmetadataprocessor[3536:14310] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+GenerateDSYMFile /tmp/dd/Build/Products/Release-iphonesimulator/App.app.dSYM /tmp/dd/Build/Products/Release-iphonesimulator/App.app/App (in target 'App' from project 'App')
+    cd /Users/runner/work/eddybalik/eddybalik/ios/App
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /tmp/dd/Build/Products/Release-iphonesimulator/App.app/App -o /tmp/dd/Build/Products/Release-iphonesimulator/App.app.dSYM
+
+AppIntentsSSUTraining (in target 'App' from project 'App')
+    cd /Users/runner/work/eddybalik/eddybalik/ios/App
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/dd/Build/Products/Release-iphonesimulator/App.app/Info.plist --temp-dir-path /tmp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/ssu --bundle-id com.eddybalik.songun --product-path /tmp/dd/Build/Products/Release-iphonesimulator/App.app --extracted-metadata-path /tmp/dd/Build/Products/Release-iphonesimulator/App.app/Metadata.appintents --metadata-file-list /tmp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/App.DependencyMetadataFileList --source-file /tmp/dd/Build/Products/Release-iphonesimulator/App.app/Info.plist --archive-ssu-assets
+2026-12-16 20:40:54.639 appintentsnltrainingprocessor[3538:14313] Parsing options for appintentsnltrainingprocessor
+2026-12-16 20:40:54.640 appintentsnltrainingprocessor[3538:14313] Starting AppIntents SSU YAML Generation
+2026-12-16 20:40:54.646 appintentsnltrainingprocessor[3538:14313] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /tmp/dd/Build/Products/Release-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/eddybalik/eddybalik/ios/App
+    builtin-RegisterExecutionPolicyException /tmp/dd/Build/Products/Release-iphonesimulator/App.app
+
+Validate /tmp/dd/Build/Products/Release-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/eddybalik/eddybalik/ios/App
+    builtin-validationUtility /tmp/dd/Build/Products/Release-iphonesimulator/App.app -validate-for-store -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /tmp/dd/Build/Products/Release-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/eddybalik/eddybalik/ios/App
+    /usr/bin/touch -c /tmp/dd/Build/Products/Release-iphonesimulator/App.app
+
+** BUILD SUCCEEDED **
+
+
+RegisterExecutionPolicyException /tmp/dd2/Build/Products/Release-iphoneos/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/eddybalik/eddybalik/ios/App
+    builtin-RegisterExecutionPolicyException /tmp/dd2/Build/Products/Release-iphoneos/App.app
+
+Validate /tmp/dd2/Build/Products/Release-iphoneos/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/eddybalik/eddybalik/ios/App
+    builtin-validationUtility /tmp/dd2/Build/Products/Release-iphoneos/App.app -validate-for-store -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /tmp/dd2/Build/Products/Release-iphoneos/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/eddybalik/eddybalik/ios/App
+    /usr/bin/touch -c /tmp/dd2/Build/Products/Release-iphoneos/App.app
+
+** BUILD SUCCEEDED **
+

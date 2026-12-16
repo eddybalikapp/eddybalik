@@ -1,0 +1,143 @@
++ mkdir -p cikti
++ PKG=com.eddybalik.songun
+++ xcrun simctl list devices available -j
+++ python3 -c '
+import json,sys
+d=[x for v in json.load(sys.stdin)['\''devices'\''].values() for x in v if '\''iPhone'\'' in x['\''name'\''] and '\''Pro Max'\'' in x['\''name'\'']]
+print(d[-1]['\''udid'\''])'
++ UD=261B5627-D05B-49B7-B58C-4721D84B9573
++ xcrun simctl boot 261B5627-D05B-49B7-B58C-4721D84B9573
++ xcrun simctl bootstatus 261B5627-D05B-49B7-B58C-4721D84B9573 -b
+Monitoring boot status for iPhone 17 Pro Max (261B5627-D05B-49B7-B58C-4721D84B9573).
+[2026-12-16 20:42:46 +0000] Status=2, isTerminal=NO, Elapsed=01:06.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:49 seconds
+
+[2026-12-16 20:42:47 +0000] Status=2, isTerminal=NO, Elapsed=01:07.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:50 seconds
+
+[2026-12-16 20:42:48 +0000] Status=2, isTerminal=NO, Elapsed=01:08.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:51 seconds
+
+[2026-12-16 20:42:49 +0000] Status=2, isTerminal=NO, Elapsed=01:09.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:52 seconds
+
+[2026-12-16 20:42:50 +0000] Status=2, isTerminal=NO, Elapsed=01:10.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:53 seconds
+
+[2026-12-16 20:42:51 +0000] Status=2, isTerminal=NO, Elapsed=01:11.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:54 seconds
+
+[2026-12-16 20:42:52 +0000] Status=2, isTerminal=NO, Elapsed=01:12.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:55 seconds
+
+[2026-12-16 20:42:53 +0000] Status=2, isTerminal=NO, Elapsed=01:13.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:56 seconds
+
+[2026-12-16 20:42:54 +0000] Status=2, isTerminal=NO, Elapsed=01:14.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:57 seconds
+
+[2026-12-16 20:42:55 +0000] Status=2, isTerminal=NO, Elapsed=01:15.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:58 seconds
+
+[2026-12-16 20:42:56 +0000] Status=2, isTerminal=NO, Elapsed=01:16.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:59 seconds
+
+[2026-12-16 20:43:02 +0000] Status=2, isTerminal=NO, Elapsed=01:22.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.securityd.KeychainMigrator (KeychainMigrator.migrator, user-agnostic)
+		Migration Elapsed:01:00 seconds
+
+[2026-12-16 20:43:04 +0000] Status=2, isTerminal=NO, Elapsed=01:24.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.WebBookmarks.migrator (WebBookmarks.migrator)
+		Migration Elapsed:01:05 seconds
+
+[2026-12-16 20:43:07 +0000] Status=2, isTerminal=NO, Elapsed=01:26.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:07 seconds
+
+[2026-12-16 20:43:08 +0000] Status=4, isTerminal=NO, Elapsed=01:28.
+	Waiting on System App
+
+[2026-12-16 20:43:11 +0000] Status=4, isTerminal=NO, Elapsed=01:30.
+	Waiting on System App
+
+[2026-12-16 20:43:12 +0000] Status=4, isTerminal=NO, Elapsed=01:32.
+	Waiting on System App
+
+[2026-12-16 20:43:14 +0000] Status=4, isTerminal=NO, Elapsed=01:34.
+	Waiting on System App
+
+[2026-12-16 20:43:15 +0000] Status=4, isTerminal=NO, Elapsed=01:34.
+	Waiting on System App
+
+[2026-12-16 20:43:17 +0000] Status=4, isTerminal=NO, Elapsed=01:36.
+	Waiting on System App
+
+[2026-12-16 20:43:18 +0000] Status=4, isTerminal=NO, Elapsed=01:37.
+	Waiting on System App
+
+[2026-12-16 20:43:18 +0000] Status=4, isTerminal=NO, Elapsed=01:38.
+	Waiting on System App
+
+[2026-12-16 20:43:19 +0000] Status=4, isTerminal=NO, Elapsed=01:39.
+	Waiting on System App
+
+[2026-12-16 20:43:20 +0000] Status=4, isTerminal=NO, Elapsed=01:39.
+	Waiting on System App
+
+[2026-12-16 20:43:24 +0000] Status=4, isTerminal=NO, Elapsed=01:43.
+	Waiting on System App
+
+[2026-12-16 20:43:30 +0000] Status=4294967295, isTerminal=YES, Elapsed=01:49.
+	Finished
+
++ xcrun simctl status_bar 261B5627-D05B-49B7-B58C-4721D84B9573 override --time 9:41 --batteryState charged --batteryLevel 100
++ xcrun simctl install 261B5627-D05B-49B7-B58C-4721D84B9573 /tmp/dd/Build/Products/Release-iphonesimulator/App.app
++ xcrun simctl launch 261B5627-D05B-49B7-B58C-4721D84B9573 com.eddybalik.songun
+com.eddybalik.songun: 6742
++ sleep 15
++ xcrun simctl io 261B5627-D05B-49B7-B58C-4721D84B9573 screenshot cikti/ios-bos.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0FF6E628-7AE4-426A-B77F-27AACD004F53 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/eddybalik/eddybalik/cikti/ios-bos.png
++ xcrun simctl terminate 261B5627-D05B-49B7-B58C-4721D84B9573 com.eddybalik.songun
++ python3 -
+++ cat /tmp/k.json
++ xcrun simctl spawn 261B5627-D05B-49B7-B58C-4721D84B9573 defaults write com.eddybalik.songun CapacitorStorage.kayitlar -string '[{"id": "t0", "ad": "Trafik sigortası", "tarih": "2026-12-19", "tekrar": 12, "once": 15, "tutar": 9800, "not": "", "capa": 19, "bitti": false}, {"id": "t1", "ad": "Elektrik faturası", "tarih": "2026-12-22", "tekrar": 1, "once": 3, "tutar": 640, "not": "", "capa": 22, "bitti": false}, {"id": "t2", "ad": "Dizi aboneliği", "tarih": "2026-12-28", "tekrar": 1, "once": 3, "tutar": 229.99, "not": "", "capa": 28, "bitti": false}, {"id": "t3", "ad": "Araç muayenesi", "tarih": "2027-02-28", "tekrar": 24, "once": 30, "tutar": 3288, "not": "", "capa": 28, "bitti": false}, {"id": "t4", "ad": "Çamaşır makinesi garantisi", "tarih": "2027-05-05", "tekrar": 0, "once": 30, "tutar": 0, "not": "", "capa": 5, "bitti": false}]'
++ xcrun simctl launch 261B5627-D05B-49B7-B58C-4721D84B9573 com.eddybalik.songun
+com.eddybalik.songun: 7379
++ sleep 10
++ xcrun simctl io 261B5627-D05B-49B7-B58C-4721D84B9573 screenshot cikti/ios-liste.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0FF6E628-7AE4-426A-B77F-27AACD004F53 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/eddybalik/eddybalik/cikti/ios-liste.png
++ xcrun simctl ui 261B5627-D05B-49B7-B58C-4721D84B9573 appearance dark
++ sleep 3
++ xcrun simctl io 261B5627-D05B-49B7-B58C-4721D84B9573 screenshot cikti/ios-koyu.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0FF6E628-7AE4-426A-B77F-27AACD004F53 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/eddybalik/eddybalik/cikti/ios-koyu.png

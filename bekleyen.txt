@@ -1,0 +1,67 @@
+2027-07-24T09:00:00.000Z | MTV taksidi | 7 gün kaldı. Son gün 31 Temmuz Cumartesi. Tutar: 2.450 TL.
+2027-07-25T09:00:00.000Z | Dizi aboneliği | 3 gün kaldı. Son gün 28 Temmuz Çarşamba. Tutar: 230 TL.
+2027-07-28T09:00:00.000Z | Dizi aboneliği | Bugün son gün. Tutar: 230 TL.
+2027-07-31T09:00:00.000Z | MTV taksidi | Bugün son gün. Tutar: 2.450 TL.
+2027-08-19T09:00:00.000Z | Elektrik faturası | 3 gün kaldı. Son gün 22 Ağustos Pazar. Tutar: 640 TL.
+2027-08-22T09:00:00.000Z | Elektrik faturası | Bugün son gün. Tutar: 640 TL.
+2027-08-25T09:00:00.000Z | Dizi aboneliği | 3 gün kaldı. Son gün 28 Ağustos Cumartesi. Tutar: 230 TL.
+2027-08-28T09:00:00.000Z | Dizi aboneliği | Bugün son gün. Tutar: 230 TL.
+2027-09-19T09:00:00.000Z | Elektrik faturası | 3 gün kaldı. Son gün 22 Eylül Çarşamba. Tutar: 640 TL.
+2027-09-22T09:00:00.000Z | Elektrik faturası | Bugün son gün. Tutar: 640 TL.
+2027-01-22T09:00:00.000Z | Elektrik faturası | Bugün son gün. Tutar: 640 TL.
+2027-09-25T09:00:00.000Z | Dizi aboneliği | 3 gün kaldı. Son gün 28 Eylül Salı. Tutar: 230 TL.
+2027-01-24T09:00:00.000Z | MTV taksidi | 7 gün kaldı. Son gün 31 Ocak Pazar. Tutar: 2.450 TL.
+2027-09-28T09:00:00.000Z | Dizi aboneliği | Bugün son gün. Tutar: 230 TL.
+2027-01-25T09:00:00.000Z | Dizi aboneliği | 3 gün kaldı. Son gün 28 Ocak Perşembe. Tutar: 230 TL.
+2027-10-19T09:00:00.000Z | Elektrik faturası | 3 gün kaldı. Son gün 22 Ekim Cuma. Tutar: 640 TL.
+2027-01-28T09:00:00.000Z | Dizi aboneliği | Bugün son gün. Tutar: 230 TL.
+2027-10-22T09:00:00.000Z | Elektrik faturası | Bugün son gün. Tutar: 640 TL.
+2027-01-29T09:00:00.000Z | Araç muayenesi | 30 gün kaldı. Son gün 28 Şubat Pazar. Tutar: 3.288 TL.
+2027-10-25T09:00:00.000Z | Dizi aboneliği | 3 gün kaldı. Son gün 28 Ekim Perşembe. Tutar: 230 TL.
+2027-01-31T09:00:00.000Z | MTV taksidi | Bugün son gün. Tutar: 2.450 TL.
+2027-10-28T09:00:00.000Z | Dizi aboneliği | Bugün son gün. Tutar: 230 TL.
+2027-02-01T09:00:00.000Z | MTV taksidi | Son gün dündü. Hallettiysen "Yapıldı" de.
+2027-02-19T09:00:00.000Z | Elektrik faturası | 3 gün kaldı. Son gün 22 Şubat Pazartesi. Tutar: 640 TL.
+2027-02-22T09:00:00.000Z | Elektrik faturası | Bugün son gün. Tutar: 640 TL.
+2027-02-25T09:00:00.000Z | Dizi aboneliği | 3 gün kaldı. Son gün 28 Şubat Pazar. Tutar: 230 TL.
+2026-12-19T09:00:00.000Z | Trafik sigortası | Bugün son gün. Tutar: 9.800 TL.
+2026-12-19T09:00:00.000Z | Elektrik faturası | 3 gün kaldı. Son gün 22 Aralık Salı. Tutar: 640 TL.
+2026-12-20T09:00:00.000Z | Trafik sigortası | Son gün dündü. Hallettiysen "Yapıldı" de.
+2026-12-22T09:00:00.000Z | Elektrik faturası | Bugün son gün. Tutar: 640 TL.
+2026-12-23T09:00:00.000Z | Elektrik faturası | Son gün dündü. Hallettiysen "Yapıldı" de.
+2026-12-25T09:00:00.000Z | Dizi aboneliği | 3 gün kaldı. Son gün 28 Aralık Pazartesi. Tutar: 230 TL.
+2026-12-28T09:00:00.000Z | Dizi aboneliği | Bugün son gün. Tutar: 230 TL.
+2026-12-29T09:00:00.000Z | Dizi aboneliği | Son gün dündü. Hallettiysen "Yapıldı" de.
+2027-01-19T09:00:00.000Z | Elektrik faturası | 3 gün kaldı. Son gün 22 Ocak Cuma. Tutar: 640 TL.
+2027-11-19T09:00:00.000Z | Elektrik faturası | 3 gün kaldı. Son gün 22 Kasım Pazartesi. Tutar: 640 TL.
+2027-11-22T09:00:00.000Z | Elektrik faturası | Bugün son gün. Tutar: 640 TL.
+2027-11-25T09:00:00.000Z | Dizi aboneliği | 3 gün kaldı. Son gün 28 Kasım Pazar. Tutar: 230 TL.
+2027-11-28T09:00:00.000Z | Dizi aboneliği | Bugün son gün. Tutar: 230 TL.
+2027-02-28T09:00:00.000Z | Dizi aboneliği | Bugün son gün. Tutar: 230 TL.
+2027-12-04T09:00:00.000Z | Trafik sigortası | 15 gün kaldı. Son gün 19 Aralık Pazar. Tutar: 9.800 TL.
+2027-02-28T09:00:00.000Z | Araç muayenesi | Bugün son gün. Tutar: 3.288 TL.
+2027-12-19T09:00:00.000Z | Trafik sigortası | Bugün son gün. Tutar: 9.800 TL.
+2027-03-01T09:00:00.000Z | Araç muayenesi | Son gün dündü. Hallettiysen "Yapıldı" de.
+2029-01-29T09:00:00.000Z | Araç muayenesi | 30 gün kaldı. Son gün 28 Şubat Çarşamba. Tutar: 3.288 TL.
+2027-03-19T09:00:00.000Z | Elektrik faturası | 3 gün kaldı. Son gün 22 Mart Pazartesi. Tutar: 640 TL.
+2029-02-28T09:00:00.000Z | Araç muayenesi | Bugün son gün. Tutar: 3.288 TL.
+2027-03-22T09:00:00.000Z | Elektrik faturası | Bugün son gün. Tutar: 640 TL.
+2027-03-25T09:00:00.000Z | Dizi aboneliği | 3 gün kaldı. Son gün 28 Mart Pazar. Tutar: 230 TL.
+2027-03-28T09:00:00.000Z | Dizi aboneliği | Bugün son gün. Tutar: 230 TL.
+2027-04-05T09:00:00.000Z | Çamaşır makinesi garantisi | 30 gün kaldı. Son gün 5 Mayıs Çarşamba.
+2027-04-19T09:00:00.000Z | Elektrik faturası | 3 gün kaldı. Son gün 22 Nisan Perşembe. Tutar: 640 TL.
+2027-04-22T09:00:00.000Z | Elektrik faturası | Bugün son gün. Tutar: 640 TL.
+2027-04-25T09:00:00.000Z | Dizi aboneliği | 3 gün kaldı. Son gün 28 Nisan Çarşamba. Tutar: 230 TL.
+2027-04-28T09:00:00.000Z | Dizi aboneliği | Bugün son gün. Tutar: 230 TL.
+2027-05-05T09:00:00.000Z | Çamaşır makinesi garantisi | Bugün son gün.
+2027-05-06T09:00:00.000Z | Çamaşır makinesi garantisi | Son gün dündü. Hallettiysen "Yapıldı" de.
+2027-05-19T09:00:00.000Z | Elektrik faturası | 3 gün kaldı. Son gün 22 Mayıs Cumartesi. Tutar: 640 TL.
+2027-05-22T09:00:00.000Z | Elektrik faturası | Bugün son gün. Tutar: 640 TL.
+2027-05-25T09:00:00.000Z | Dizi aboneliği | 3 gün kaldı. Son gün 28 Mayıs Cuma. Tutar: 230 TL.
+2027-05-28T09:00:00.000Z | Dizi aboneliği | Bugün son gün. Tutar: 230 TL.
+2027-06-19T09:00:00.000Z | Elektrik faturası | 3 gün kaldı. Son gün 22 Haziran Salı. Tutar: 640 TL.
+2027-06-22T09:00:00.000Z | Elektrik faturası | Bugün son gün. Tutar: 640 TL.
+2027-06-25T09:00:00.000Z | Dizi aboneliği | 3 gün kaldı. Son gün 28 Haziran Pazartesi. Tutar: 230 TL.
+2027-06-28T09:00:00.000Z | Dizi aboneliği | Bugün son gün. Tutar: 230 TL.
+2027-07-19T09:00:00.000Z | Elektrik faturası | 3 gün kaldı. Son gün 22 Temmuz Perşembe. Tutar: 640 TL.
+2027-07-22T09:00:00.000Z | Elektrik faturası | Bugün son gün. Tutar: 640 TL.

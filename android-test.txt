@@ -1,0 +1,8 @@
+TAMAM bildirim izni soruldu
+TAMAM izin düğmesi bulundu
+TAMAM alarm kayıtları: 211
+TAMAM deneme bildirimi geldi
+TAMAM geri tuşu pencereyi kapattı
+TAMAM yeniden açılınca 6 kayıt duruyor
+TAMAM sigorta günü 09:00 bildirimi uygulama kapalıyken geldi
+TAMAM koyu temaya geçti
