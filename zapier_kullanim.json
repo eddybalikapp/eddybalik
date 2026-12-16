@@ -242,6 +242,22 @@
    "islem": "youtube_upload",
    "adet": 1,
    "grup": "lp_yukleme"
+  },
+  {
+   "tarih": "2026-12-16",
+   "kanal": "luferpalamut",
+   "gorev": "günlük (Çarşamba) tekli üretim; yedek aşımı Erdinç sohbette onayladı",
+   "islem": "gemini_tts",
+   "adet": 1,
+   "grup": "yedek"
+  },
+  {
+   "tarih": "2026-12-16",
+   "kanal": "luferpalamut",
+   "gorev": "günlük (Çarşamba) tekli üretim; yedek aşımı Erdinç sohbette onayladı",
+   "islem": "drive_upload",
+   "adet": 1,
+   "grup": "yedek"
   }
  ]
 }
