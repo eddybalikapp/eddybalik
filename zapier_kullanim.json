@@ -266,6 +266,22 @@
    "islem": "youtube_upload",
    "adet": 1,
    "grup": "yedek"
+  },
+  {
+   "tarih": "2026-12-16",
+   "kanal": "luferpalamut",
+   "gorev": "sohbet: 19 Aralık Cumartesi bölümü üretimi (yedek aşımı Erdinç onayıyla)",
+   "islem": "gemini_tts",
+   "adet": 1,
+   "grup": "yedek"
+  },
+  {
+   "tarih": "2026-12-16",
+   "kanal": "luferpalamut",
+   "gorev": "sohbet: 19 Aralık Cumartesi bölümü üretimi (yedek aşımı Erdinç onayıyla)",
+   "islem": "drive_upload",
+   "adet": 1,
+   "grup": "yedek"
   }
  ]
 }
