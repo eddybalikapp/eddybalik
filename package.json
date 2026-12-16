@@ -1,0 +1,26 @@
+{
+  "name": "son-gun",
+  "version": "1.0.0",
+  "description": "Son Gün",
+  "main": "src/app.js",
+  "scripts": {
+    "hazirla": "esbuild src/app.js --bundle --minify --target=chrome87,safari15 --outfile=www/app.js && cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/preferences": "^9.0.2",
+    "@capacitor/share": "^9.0.2",
+    "@fontsource-variable/archivo": "^5.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}

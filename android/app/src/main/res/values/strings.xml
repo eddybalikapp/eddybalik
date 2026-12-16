@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Son Gün</string>
+    <string name="title_activity_main">Son Gün</string>
+    <string name="package_name">com.eddybalik.songun</string>
+    <string name="custom_url_scheme">com.eddybalik.songun</string>
+</resources>

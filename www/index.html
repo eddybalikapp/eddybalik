@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Son Gün</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="w">
+<header><h1>Son Gün</h1></header>
+<main id="app"><p>Tarihlerin yükleniyor…</p></main>
+<section id="set"><h2>Ayarlar</h2><div class="tools">
+<label>Bildirim saati<select id="saat"></select></label>
+<button class="g" id="dene">Deneme bildirimi gönder</button>
+<button class="g" id="yedek">Yedek al</button>
+<button class="g" id="yukle">Yedekten geri yükle</button><input type="file" id="dosya" accept=".json,application/json,text/plain" hidden>
+</div>
+<details><summary>Bilgiler nereden, kayıtlarım nerede?</summary>
+<p>Kayıtların yalnızca bu telefonda durur. Hesap açılmaz, hiçbir bilgi bize gönderilmez. Telefonunun kendi yedeklemesi açıksa kayıtların o yedeğe girer. Telefon değiştirmeden önce yine de yedek al.</p>
+<p>Son Gün bağımsız bir uygulamadır. Hiçbir devlet kurumunu temsil etmez ve resmi işlem yapmaz. Kesin tarih ve tutar için kendi belgene bak.</p>
+<p>Muayene geciktiğinde her ay için ücretin %5'i eklenir, bir gün bile tam ay sayılır. Kaynak: <a href="https://uhdgm.uab.gov.tr/sikca-sorulan-sorular-ve-cevaplar" target="_blank">uhdgm.uab.gov.tr</a></p>
+<p>MTV tarihleri için: <a href="https://www.gib.gov.tr" target="_blank">gib.gov.tr</a></p>
+<p>İnternetten alışverişte cayma süresi 14 gündür, bazı ürünlerde geçmez. Kaynak: Mesafeli Sözleşmeler Yönetmeliği, <a href="https://resmigazete.gov.tr/eskiler/2014/11/20141127-6.htm" target="_blank">resmigazete.gov.tr</a></p>
+<p>Ehliyet süreleri: <a href="https://www.nvi.gov.tr/ssss-surucu-belgesi" target="_blank">nvi.gov.tr</a></p>
+<p><a href="https://github.com/eddybalikapp/eddybalik/blob/son-gun/PRIVACY.md" target="_blank">Gizlilik politikası</a></p>
+</details></section>
+</div>
+<div class="add"><button id="new" hidden>Tarih ekle</button></div>
+<dialog id="dlg"><form id="f" novalidate>
+<div class="h"><h2 id="ft">Yeni tarih</h2><button type="button" class="q" id="close">Kapat</button></div>
+<label>Ne için?<input id="ad" maxlength="60" autocomplete="off" placeholder="Örneğin trafik sigortası"></label>
+<p class="tip" id="tip" hidden></p>
+<label>Son gün<input id="tarih" type="date"></label>
+<div class="mini" id="mini"></div>
+<div class="two"><label>Tekrar<select id="tekrar"></select></label><label>Hatırlat<select id="once"></select></label></div>
+<label>Tutar (TL, istersen)<input id="tutar" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+<label>Not (istersen)<textarea id="not" maxlength="300" placeholder="Poliçe no, müşteri no, belgenin yeri"></textarea></label>
+<p class="err" id="err" role="alert" hidden></p>
+<div class="act"><button type="submit">Kaydet</button><button type="button" class="q" id="del">Sil</button></div>
+</form></dialog>
+<div id="toast" role="status" hidden><span></span><button>Geri al</button></div>
+<script src="app.js"></script></body></html>

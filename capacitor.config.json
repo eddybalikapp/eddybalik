@@ -1,0 +1,10 @@
+{
+  "appId": "com.eddybalik.songun",
+  "appName": "Son Gün",
+  "webDir": "www",
+  "backgroundColor": "#ffd02e",
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_songun", "iconColor": "#C8102E" },
+    "SystemBars": { "insetsHandling": "css", "initialViewportFitValueHint": "cover" }
+  }
+}
