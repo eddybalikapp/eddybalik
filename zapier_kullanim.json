@@ -258,6 +258,14 @@
    "islem": "drive_upload",
    "adet": 1,
    "grup": "yedek"
+  },
+  {
+   "tarih": "2026-12-16",
+   "kanal": "luferpalamut",
+   "gorev": "günlük (Çarşamba) tekli üretim yükleme; Erdinç sohbette onayladı",
+   "islem": "youtube_upload",
+   "adet": 1,
+   "grup": "yedek"
   }
  ]
 }
