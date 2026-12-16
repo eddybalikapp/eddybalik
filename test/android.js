@@ -13,9 +13,7 @@ const add=async(chip,ad,t,tek,tut)=>{await p.evaluate(([chip,ad,t,tek,tut])=>{co
 const kaydet=async()=>{await p.evaluate(()=>document.querySelector('button[type=submit]').click());await bekle(1500)};
 await add('Trafik sigortası',null,iso(3),null,'9.800');await bekle(1000);cek('form');await kaydet();
 ok(/permissioncontroller|GrantPermissions/.test(sh('dumpsys activity activities')),'bildirim izni soruldu');cek('izin');
-sh(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS`);sh('input keyevent 4');await bekle(1500);
-try{await p.title()}catch{({d,p}=await ac())}
-if(!/songun/.test(sh('dumpsys activity activities | grep -i topResumed')))({d,p}=await ac());
+{sh('uiautomator dump /sdcard/u.xml');const m=sh('cat /sdcard/u.xml').match(/permission_allow_button"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);ok(!!m,'izin düğmesi bulundu');if(m)sh(`input tap ${(+m[1]+ +m[3])>>1} ${(+m[2]+ +m[4])>>1}`);await bekle(2000)}
 await add('Fatura','Elektrik faturası',iso(6),1,'640');await kaydet();
 await add('Abonelik','Dizi aboneliği',iso(12),1,'229,99');await kaydet();
 await add('MTV taksidi',null,null,null,'2.450');await kaydet();
