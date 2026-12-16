@@ -62,3 +62,4 @@ details{margin-top:26px;font-size:14px}summary{font-weight:700;min-height:44px;d
 
 .warn{background:var(--card);border-radius:14px;padding:14px;margin-top:18px;display:grid;gap:10px}.warn p{margin:0}
 #set{margin-top:30px;border-top:2px solid var(--ink);padding-top:4px}#set .tools label{grid-template-columns:1fr auto;align-items:center}#set select{width:auto}
+#ft{outline:0}

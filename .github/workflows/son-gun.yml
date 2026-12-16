@@ -40,6 +40,7 @@ jobs:
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
+            adb shell settings put global hide_error_dialogs 1
             adb install -r cikti/son-gun-deneme.apk
             node test/android.js > cikti/android-test.txt 2>&1 || (cat cikti/android-test.txt; adb logcat -d -t 800 > cikti/logcat.txt; exit 1)
             cat cikti/android-test.txt

@@ -6,6 +6,8 @@ const iso=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear
 const ok=(k,m)=>{console.log(k?'TAMAM':'BASARISIZ',m);if(!k)process.exitCode=1};
 (async()=>{fs.mkdirSync('cikti',{recursive:true});
 const ac=async()=>{sh(`am start -W -n ${PKG}/.MainActivity`);await bekle(6000);const[d]=await _android.devices();d.setDefaultTimeout(60000);const w=await d.webView({pkg:PKG});return{d,p:await w.page()}};
+sh('settings put global hide_error_dialogs 1');sh('am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS');sh(`cmd locale set-app-locales ${PKG} --locales tr-TR`);
+const demo=s=>{sh('settings put global sysui_demo_allowed 1');const k='am broadcast -a com.android.systemui.demo -e command ';if(!s)return sh(k+'exit');sh(k+'enter');sh(k+'clock -e hhmm 0900');sh(k+'notifications -e visible false');sh(k+'battery -e level 100 -e plugged false')};demo(1);
 let{d,p}=await ac();await p.waitForSelector('.chips');cek('bos');
 const add=async(chip,ad,t,tek,tut)=>{await p.evaluate(([chip,ad,t,tek,tut])=>{const g=i=>document.getElementById(i);const b=[...document.querySelectorAll('.chips button')].find(x=>x.textContent==chip);(b||g('new')).click();if(ad)g('ad').value=ad;if(t)g('tarih').value=t;if(tek!=null)g('tekrar').value=tek;if(tut)g('tutar').value=tut},[chip,ad,t,tek,tut]);};
 const kaydet=async()=>{await p.evaluate(()=>document.querySelector('button[type=submit]').click());await bekle(1500)};
@@ -24,7 +26,7 @@ await p.evaluate(()=>document.querySelector('.list').scrollIntoView());await p.e
 const al=sh('dumpsys alarm');const n=(al.match(/songun/g)||[]).length;ok(n>5,`alarm kayıtları: ${n}`);
 fs.writeFileSync('cikti/bekleyen.txt',await p.evaluate(async()=>(await Capacitor.Plugins.LocalNotifications.getPending()).notifications.map(n=>new Date(n.schedule.at).toISOString()+' | '+n.title+' | '+n.body).join('\n')));
 await p.evaluate(()=>document.getElementById('dene').click());await bekle(4000);
-ok(/Bildirimler çalışıyor/.test(sh('dumpsys notification --noredact')),'deneme bildirimi geldi');sh('cmd statusbar expand-notifications');await bekle(1500);cek('bildirim');sh('cmd statusbar collapse');await bekle(800);
+demo(0);ok(/Bildirimler çalışıyor/.test(sh('dumpsys notification --noredact')),'deneme bildirimi geldi');sh('cmd statusbar expand-notifications');await bekle(1500);cek('bildirim');sh('cmd statusbar collapse');await bekle(800);
 await p.evaluate(()=>document.getElementById('set').scrollIntoView());await bekle(800);cek('ayarlar');
 await p.evaluate(()=>document.querySelector('[data-ed]').click());await bekle(700);sh('input keyevent 4');await bekle(1000);
 ok(await p.evaluate(()=>!document.getElementById('dlg').open),'geri tuşu pencereyi kapattı');
@@ -36,5 +38,5 @@ const h=new Date();h.setDate(h.getDate()+3);h.setHours(8,59,50);const z=n=>Strin
 execSync('adb root');await bekle(3000);sh('settings put global auto_time 0');sh(`date ${z(h.getMonth()+1)}${z(h.getDate())}${z(h.getHours())}${z(h.getMinutes())}${h.getFullYear()}.${z(h.getSeconds())}`);
 let geldi=false;for(let i=0;i<24&&!geldi;i++){await bekle(15000);geldi=/Bugün son gün/.test(sh('dumpsys notification --noredact'))}
 ok(geldi,'sigorta günü 09:00 bildirimi uygulama kapalıyken geldi');sh('cmd statusbar expand-notifications');await bekle(1500);cek('zamanli');
-sh('cmd uimode night yes');sh('cmd statusbar collapse');({d,p}=await ac());cek('koyu');
+sh('cmd uimode night yes');sh('cmd statusbar collapse');({d,p}=await ac());await bekle(2500);if(await p.evaluate(()=>document.getElementById('dlg').open))sh('input keyevent 4');demo(1);await bekle(1500);await p.evaluate(()=>scrollTo(0,0));await bekle(800);cek('koyu');
 process.exit()})().catch(e=>{console.error(e);try{cek('hata')}catch{}process.exit(1)});
