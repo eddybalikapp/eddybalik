@@ -11,7 +11,7 @@ const demo=s=>{sh('settings put global sysui_demo_allowed 1');const k='am broadc
 let{d,p}=await ac();await p.waitForSelector('.chips');cek('bos');
 const add=async(chip,ad,t,tek,tut)=>{await p.evaluate(([chip,ad,t,tek,tut])=>{const g=i=>document.getElementById(i);const b=[...document.querySelectorAll('.chips button')].find(x=>x.textContent==chip);(b||g('new')).click();if(ad)g('ad').value=ad;if(t)g('tarih').value=t;if(tek!=null)g('tekrar').value=tek;if(tut)g('tutar').value=tut},[chip,ad,t,tek,tut]);};
 const kaydet=async()=>{await p.evaluate(()=>document.querySelector('button[type=submit]').click());await bekle(1500)};
-await add('Trafik sigortası',null,iso(3),null,'9.800');await bekle(1000);cek('form');await kaydet();
+await add('Trafik sigortası',null,iso(3),null,'9.800');await bekle(4000);cek('form');await kaydet();
 ok(/permissioncontroller|GrantPermissions/.test(sh('dumpsys activity activities')),'bildirim izni soruldu');cek('izin');
 {sh('uiautomator dump /sdcard/u.xml');const m=sh('cat /sdcard/u.xml').match(/permission_allow_button"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);ok(!!m,'izin düğmesi bulundu');if(m)sh(`input tap ${(+m[1]+ +m[3])>>1} ${(+m[2]+ +m[4])>>1}`);await bekle(2000)}
 await add('Fatura','Elektrik faturası',iso(6),1,'640');await kaydet();
@@ -37,4 +37,5 @@ execSync('adb root');await bekle(3000);sh('settings put global auto_time 0');sh(
 let geldi=false;for(let i=0;i<24&&!geldi;i++){await bekle(15000);geldi=/Bugün son gün/.test(sh('dumpsys notification --noredact'))}
 ok(geldi,'sigorta günü 09:00 bildirimi uygulama kapalıyken geldi');sh('cmd statusbar expand-notifications');await bekle(1500);cek('zamanli');
 sh('cmd uimode night yes');sh('cmd statusbar collapse');({d,p}=await ac());await bekle(2500);if(await p.evaluate(()=>document.getElementById('dlg').open))sh('input keyevent 4');demo(1);await bekle(1500);await p.evaluate(()=>scrollTo(0,0));await bekle(800);cek('koyu');
+ok(await p.evaluate(()=>matchMedia('(prefers-color-scheme: dark)').matches),'koyu temaya geçti');
 process.exit()})().catch(e=>{console.error(e);try{cek('hata')}catch{}process.exit(1)});
