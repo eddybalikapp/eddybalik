@@ -31,11 +31,11 @@ ok(await p.evaluate(()=>!document.getElementById('dlg').open),'geri tuşu pencer
 // zamanlı bildirim: saati ileri al
 sh(`am force-stop com.android.settings`);await d.close().catch(()=>{});
 ({d,p}=await ac());ok((await p.evaluate(()=>document.querySelectorAll('.it').length))==6,'yeniden açılınca 6 kayıt duruyor');await d.close().catch(()=>{});
-sh('input keyevent 3');await bekle(1500);
+sh('input keyevent 3');await bekle(1500);sh('service call notification 1');
 const h=new Date();h.setDate(h.getDate()+3);h.setHours(8,59,50);const z=n=>String(n).padStart(2,'0');
 execSync('adb root');await bekle(3000);sh('settings put global auto_time 0');sh(`date ${z(h.getMonth()+1)}${z(h.getDate())}${z(h.getHours())}${z(h.getMinutes())}${h.getFullYear()}.${z(h.getSeconds())}`);
 let geldi=false;for(let i=0;i<24&&!geldi;i++){await bekle(15000);geldi=/Bugün son gün/.test(sh('dumpsys notification --noredact'))}
 ok(geldi,'sigorta günü 09:00 bildirimi uygulama kapalıyken geldi');sh('cmd statusbar expand-notifications');await bekle(1500);cek('zamanli');
 sh('cmd uimode night yes');sh('cmd statusbar collapse');({d,p}=await ac());await bekle(2500);if(await p.evaluate(()=>document.getElementById('dlg').open))sh('input keyevent 4');demo(1);await bekle(1500);await p.evaluate(()=>scrollTo(0,0));await bekle(800);cek('koyu');
-ok(await p.evaluate(()=>matchMedia('(prefers-color-scheme: dark)').matches),'koyu temaya geçti');
+ok(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor=='rgb(27, 22, 8)'),'koyu temaya geçti');
 process.exit()})().catch(e=>{console.error(e);try{cek('hata')}catch{}process.exit(1)});
