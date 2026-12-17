@@ -282,6 +282,22 @@
    "islem": "drive_upload",
    "adet": 1,
    "grup": "yedek"
+  },
+  {
+   "tarih": "2026-12-17",
+   "kanal": "luferpalamut",
+   "gorev": "sohbet: iki şarkıyı çocuklara özel yapma (yedek aşımı Erdinç onayıyla)",
+   "islem": "youtube_okuma",
+   "adet": 1,
+   "grup": "yedek"
+  },
+  {
+   "tarih": "2026-12-17",
+   "kanal": "luferpalamut",
+   "gorev": "sohbet: iki şarkıyı çocuklara özel yapma (yedek aşımı Erdinç onayıyla)",
+   "islem": "youtube_guncelleme",
+   "adet": 2,
+   "grup": "yedek"
   }
  ]
 }
