@@ -1,0 +1,19 @@
+# ad|enlem|boylam|bölge|not (konumlar yaklaşıktır)
+Galata Köprüsü|41.0200|28.9733|İstanbul Boğazı ve Haliç|Haliç girişi, korunaklı
+Üsküdar / Salacak|41.0165|29.0120|İstanbul Boğazı ve Haliç|Boğaz güney girişi
+Bebek Sahili|41.0770|29.0430|İstanbul Boğazı ve Haliç|Boğaz, Avrupa yakası
+Sarıyer|41.1660|29.0570|İstanbul Boğazı ve Haliç|Boğaz kuzeyi
+Anadolu Kavağı|41.1780|29.0830|İstanbul Boğazı ve Haliç|Boğaz kuzeyi, Anadolu yakası
+Moda Sahili|40.9805|29.0255|Marmara, Anadolu yakası|Marmara, güneybatıya açık
+Caddebostan Sahili|40.9650|29.0600|Marmara, Anadolu yakası|Marmara, güneye açık
+Bostancı Sahili|40.9540|29.0950|Marmara, Anadolu yakası|Marmara, güneye açık
+Yenikapı / Kumkapı|41.0030|28.9500|Marmara, Avrupa yakası|Marmara, güneye açık
+Bakırköy Sahili|40.9700|28.8700|Marmara, Avrupa yakası|Marmara, güneye açık
+Ataköy Sahili|40.9740|28.8480|Marmara, Avrupa yakası|Marmara, güneye açık
+Yeşilköy Sahili|40.9620|28.8260|Marmara, Avrupa yakası|Marmara, güneye açık
+Florya Sahili|40.9780|28.7870|Marmara, Avrupa yakası|Marmara, güneye açık
+Küçükçekmece Sahili|40.9890|28.7810|Marmara, Avrupa yakası|Marmara, göl ağzı yakını
+Avcılar Sahili|40.9760|28.7140|Marmara, Avrupa yakası|Marmara, güneye açık
+Rumeli Feneri|41.2370|29.1120|Karadeniz kıyısı|Karadeniz girişi, açık
+Kilyos Sahili|41.2490|29.0370|Karadeniz kıyısı|Karadeniz, kuzeye açık
+Şile Sahili|41.1750|29.6130|Karadeniz kıyısı|Karadeniz, kuzeye açık

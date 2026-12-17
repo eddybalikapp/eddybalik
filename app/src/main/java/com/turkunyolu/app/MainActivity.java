@@ -16,15 +16,16 @@ import android.widget.TextView;
 
 public class MainActivity extends Activity {
     static final String EVE = "com.turkunyolu.app.EVE_GIT";
-    private static final String[] AD = {"Yol", "Çevir", "Işıklar", "Söyle"};
-    private static final int[] SIMGE = {R.drawable.t_yol, R.drawable.t_cevir, R.drawable.t_isik, R.drawable.t_soyle};
+    private static final String[] AD = {"Yol", "Meralar", "Çevir", "Işıklar", "Söyle"};
+    private static final int[] SIMGE = {R.drawable.t_yol, R.drawable.t_mera, R.drawable.t_cevir, R.drawable.t_isik, R.drawable.t_soyle};
 
     private Arayuz u;
     private YolEkrani yol;
+    private MeraEkrani mera;
     private CevirEkrani cevir;
     private SoyleEkrani soyle;
-    private final ScrollView[] sayfa = new ScrollView[4];
-    private final TextView[] sekme = new TextView[4];
+    private final ScrollView[] sayfa = new ScrollView[5];
+    private final TextView[] sekme = new TextView[5];
     private int acik;
 
     @Override
@@ -32,16 +33,17 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         u = new Arayuz(this);
         yol = new YolEkrani(this);
+        mera = new MeraEkrani(this, yol);
         cevir = new CevirEkrani(this);
         soyle = new SoyleEkrani(this);
-        View[] ic = {yol.kur(), cevir.kur(), new IsikEkrani(this).kur(), soyle.kur()};
+        View[] ic = {yol.kur(), mera.kur(), cevir.kur(), new IsikEkrani(this).kur(), soyle.kur()};
 
         LinearLayout kok = u.dikey();
         kok.setBackgroundColor(Arayuz.KOYU);
         FrameLayout orta = new FrameLayout(this);
         orta.setBackgroundColor(Arayuz.MAVI);
         LinearLayout alt = u.yatay();
-        for (int n = 0; n < 4; n++) {
+        for (int n = 0; n < 5; n++) {
             final int i = n;
             sayfa[i] = new ScrollView(this);
             sayfa[i].setFillViewport(true);
@@ -75,7 +77,7 @@ public class MainActivity extends Activity {
 
     private void sec(int i) {
         acik = i;
-        for (int n = 0; n < 4; n++) {
+        for (int n = 0; n < 5; n++) {
             sayfa[n].setVisibility(n == i ? View.VISIBLE : View.GONE);
             int renk = n == i ? Arayuz.SARI : Color.WHITE;
             sekme[n].setTextColor(renk);
@@ -102,11 +104,12 @@ public class MainActivity extends Activity {
         super.onActivityResult(kod, sonuc, veri);
         if (sonuc != RESULT_OK) return;
         if (kod == YolEkrani.SES) { if (veri != null) yol.sesGeldi(veri); }
-        else { sec(1); cevir.geldi(kod, veri); }
+        else { sec(2); cevir.geldi(kod, veri); }
     }
 
     @Override
     protected void onDestroy() {
+        mera.kapat();
         cevir.kapat();
         soyle.kapat();
         super.onDestroy();

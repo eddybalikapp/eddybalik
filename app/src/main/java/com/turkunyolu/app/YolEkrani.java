@@ -114,7 +114,8 @@ final class YolEkrani extends Arayuz {
     private boolean yandex() { return kayit.getBoolean("yandex", false); }
 
     void yol(String a) {
-        if (yandex() && ac(Baglanti.yandexAra(a), YANDEX)) return;
+        double[] k = MeraEkrani.konum(a);
+        if (yandex() && ac(k == null ? Baglanti.yandexAra(a) : Baglanti.yandexYol(k), YANDEX)) return;
         if (ac(Baglanti.googleYol(a), GOOGLE) || ac(Baglanti.webYol(a), null)) return;
         bilgi("Telefonda harita uygulaması bulunamadı.");
     }

@@ -51,6 +51,15 @@ public class CeviriTest {
         assertNull(Veri.bul(s, "Hello world"));
     }
 
+    @Test public void meraKonumlari() {
+        assertEquals(18, Veri.oku(c, "meralar.txt").size());
+        for (String[] p : Veri.oku(c, "meralar.txt")) {
+            double[] k = MeraEkrani.konum(p[1] + "," + p[2]);
+            assertTrue(p[0], k != null && k[0] > 40.8 && k[0] < 41.4 && k[1] > 28 && k[1] < 30);
+        }
+        assertNull(MeraEkrani.konum("Rumeli Feneri, Sarıyer"));
+    }
+
     @Test public void simgelerVar() {
         for (String[] p : Veri.oku(c, "isiklar.txt"))
             assertNotEquals(p[0], 0, c.getResources().getIdentifier("l_" + p[0], "drawable", c.getPackageName()));
