@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Türk\'ün Yolu</string>
+    <color name="mavi">#0A4DA3</color>
+    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/mavi</item>
+        <item name="android:colorAccent">@color/mavi</item>
+        <item name="android:colorPrimary">@color/mavi</item>
+        <item name="android:statusBarColor">@color/mavi</item>
+        <item name="android:navigationBarColor">@color/mavi</item>
+    </style>
+</resources>
