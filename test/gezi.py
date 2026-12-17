@@ -24,7 +24,7 @@ bas("Adres: sokak, numara, ilçe, il"); adb("shell", "input", "text", "Ankara%sK
 bas("Kaydet") if "Kaydet" in dok() else bas("KAYDET"); time.sleep(3); var("Ankara Kalesi"); resim("ekran-1-yol")
 bas("Meralar"); time.sleep(12); var("Balık meraları"); resim("ekran-7-mera")
 adb("shell", "input", "tap", "300", "1000"); time.sleep(3); resim("ekran-8-ekle")
-d = dok(); print("harita penceresi:", "meralarıma ekle" in d or "Yol tarifi" in d)
+d = dok(); print("harita gorunen meralar:", len(set(re.findall(r'(?:text|content-desc)="(Galata Köprüsü|Kilyos Sahili|Şile Sahili|Avcılar Sahili)"', d)))); print("harita penceresi:", "meralarıma ekle" in d or "Yol tarifi" in d)
 adb("shell", "input", "swipe", "540", "2000", "540", "900", "400"); time.sleep(2); resim("ekran-9-liste")
 bas("Yol tarifi", True); time.sleep(6); o = adb("shell", "dumpsys", "activity", "activities").decode()
 print([l.strip() for l in o.splitlines() if "ResumedActivity" in l][:1]); resim("mera-harita")

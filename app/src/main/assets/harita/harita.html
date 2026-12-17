@@ -6,10 +6,14 @@
 const h=L.map('h',{zoomControl:true}).setView([41.06,29.0],9);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap katkıcıları'}).addTo(h);
 h.attributionControl.setPrefix('Leaflet');
+let son=[],sigdi=false;
 const k=L.layerGroup().addTo(h);
 const pencere=(ad,yazi,adres)=>{const d=document.createElement('div'),a=document.createElement('a');d.textContent=ad;a.textContent=yazi;a.href=adres;d.append(a);return d};
 function ciz(l){k.clearLayers();const p=[];l.forEach((m,i)=>{p.push([m.a,m.b]);
  L.marker([m.a,m.b],{title:m.ad,zIndexOffset:m.benim?1000:0,icon:L.divIcon({className:'',html:'<div class="n'+(m.benim?' b':'')+'">'+(m.benim?'★':m.no)+'</div>',iconSize:[32,32]})}).bindPopup(pencere(m.ad,'Yol tarifi','mera:yol/'+i)).addTo(k)});
- if(p.length)h.fitBounds(p,{padding:[26,26],maxZoom:13})}
+ son=p;sigdi=false;sigdir()}
+// Bölüm kapalıyken haritanın boyu sıfırdır; görünür olunca bir kez sığdır.
+function sigdir(){h.invalidateSize();const b=h.getSize();if(sigdi||!son.length||b.x<60||b.y<60)return;sigdi=true;h.fitBounds(son,{padding:[26,26],maxZoom:13,animate:false})}
+new ResizeObserver(sigdir).observe(document.getElementById('h'));
 h.on('click',e=>L.popup().setLatLng(e.latlng).setContent(pencere('Burayı meralarıma ekle','Ekle','mera:ekle/'+e.latlng.lat.toFixed(5)+','+e.latlng.lng.toFixed(5))).openOn(h));
 </script></body></html>
