@@ -14,6 +14,7 @@ def bas(yazi, son=False):
         m = re.findall(r'text="%s"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"' % re.escape(yazi), dok())
         if m:
             x1, y1, x2, y2 = map(int, m[-1 if son else 0]); adb("shell", "input", "tap", str((x1+x2)//2), str((y1+y2)//2)); time.sleep(2); return
+        if "isn't responding" in dok(): print("sanal telefon takildi:", re.findall(r'text="([^"]*responding)"', dok())); adb("shell", "input", "keyevent", "KEYCODE_UNKNOWN"); w = re.findall(r'text="Wait"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', dok()); w and adb("shell", "input", "tap", w[0][0], str((int(w[0][1]) + int(w[0][3])) // 2)); time.sleep(3)
         time.sleep(1)
     resim("hata"); sys.exit(f"bulunamadi: {yazi}")
 def var(y): assert y in dok(), y; print("tamam:", y)
