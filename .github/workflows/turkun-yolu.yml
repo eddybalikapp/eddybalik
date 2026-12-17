@@ -41,7 +41,7 @@ jobs:
             adb install -r -t cikti/turkun-yolu-deneme.apk
             adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
             adb logcat -c
-            adb shell am instrument -w com.turkunyolu.app.test/androidx.test.runner.AndroidJUnitRunner > cikti/test.txt || true
+            adb shell am instrument -w com.turkunyolu.app.deneme.test/androidx.test.runner.AndroidJUnitRunner > cikti/test.txt || true
             adb logcat -d -s CEVIRI:I AndroidRuntime:E > cikti/ceviri.txt
             python3 test/gezi.py > cikti/gezi.txt 2>&1 || true
             adb logcat -d AndroidRuntime:E '*:S' > cikti/hatalar.txt

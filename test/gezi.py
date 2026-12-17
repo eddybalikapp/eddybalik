@@ -1,6 +1,6 @@
 """Sanal telefonda düğmelere basar, ekran görüntüsü alır."""
 import re, subprocess as sp, sys, time
-P = "com.turkunyolu.app"
+P = "com.turkunyolu.app.deneme"
 def adb(*a): return sp.run(["adb", *a], capture_output=True).stdout
 def resim(ad): open(f"cikti/{ad}.png", "wb").write(adb("exec-out", "screencap", "-p"))
 def dok():
@@ -18,7 +18,7 @@ def bas(yazi, son=False):
         time.sleep(1)
     resim("hata"); sys.exit(f"bulunamadi: {yazi}")
 def var(y): assert y in dok(), y; print("tamam:", y)
-adb("shell", "am", "start", "-W", "-n", P + "/.MainActivity"); time.sleep(4)
+adb("shell", "am", "start", "-W", "-n", P + "/com.turkunyolu.app.MainActivity"); time.sleep(4)
 bas("Eve git"); var("Evinin adresi")
 bas("Adres: sokak, numara, ilçe, il"); adb("shell", "input", "text", "Ankara%sKalesi"); time.sleep(1)
 bas("Kaydet") if "Kaydet" in dok() else bas("KAYDET"); time.sleep(3); var("Ankara Kalesi"); resim("ekran-1-yol")
@@ -28,7 +28,7 @@ d = dok(); print("harita gorunen meralar:", len(set(re.findall(r'(?:text|content
 adb("shell", "input", "swipe", "540", "2000", "540", "900", "400"); time.sleep(2); resim("ekran-9-liste")
 bas("Yol tarifi", True); time.sleep(6); o = adb("shell", "dumpsys", "activity", "activities").decode()
 print([l.strip() for l in o.splitlines() if "ResumedActivity" in l][:1]); resim("mera-harita")
-adb("shell", "am", "start", "-W", "-n", P + "/.MainActivity"); time.sleep(3)
+adb("shell", "am", "start", "-W", "-n", P + "/com.turkunyolu.app.MainActivity"); time.sleep(3)
 bas("Çevir"); var("Arabam ne diyor?"); resim("ekran-2-cevir")
 bas("Işıklar"); resim("ekran-3-isiklar"); bas("Yağ basıncı"); var("HEMEN DUR"); resim("ekran-4-isik")
 d = dok(); bas("Anladım" if "Anladım" in d else "ANLADIM")

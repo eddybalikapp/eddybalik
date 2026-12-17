@@ -14,10 +14,22 @@ android {
         versionName = "2.1.$surum"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    signingConfigs {
+        // Yalnızca deneme sürümü için, gizli değildir. Play sürümü başka ve gizli bir anahtarla imzalanır.
+        getByName("debug") {
+            storeFile = rootProject.file("test/deneme.keystore")
+            storePassword = "android"
+            keyAlias = "deneme"
+            keyPassword = "android"
+        }
+    }
     buildTypes {
         // Küçültme kapalı: denenen kod ile yayımlanan kod aynı olsun.
         release { isMinifyEnabled = false }
-        debug { ndk { abiFilters += listOf("arm64-v8a", "x86_64") } }
+        debug {
+            applicationIdSuffix = ".deneme"
+            ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
