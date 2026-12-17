@@ -26,6 +26,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 
 /** Fotoğraftaki yazıyı telefonun içinde okur ve Türkçeye çevirir. Arka planda çağrılır. */
@@ -57,9 +58,16 @@ final class Cevirici {
     }
 
     static void indir(boolean almanca) throws Exception {
-        try (Translator t = ac(almanca)) {
-            Task<Void> is = t.downloadModelIfNeeded(new DownloadConditions.Builder().build());
-            Tasks.await(is, 5, TimeUnit.MINUTES);
+        // İniş bazen yarıda kalır; kullanıcıya hata göstermeden önce üç kez dene.
+        for (int deneme = 1; ; deneme++) {
+            try (Translator t = ac(almanca)) {
+                Task<Void> is = t.downloadModelIfNeeded(new DownloadConditions.Builder().build());
+                Tasks.await(is, 5, TimeUnit.MINUTES);
+                return;
+            } catch (ExecutionException e) {
+                if (deneme == 3) throw e;
+                Thread.sleep(3000L * deneme);
+            }
         }
     }
 
