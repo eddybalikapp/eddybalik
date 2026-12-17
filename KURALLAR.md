@@ -4,6 +4,15 @@ Bütün Eddy Balık zamanlanmış görevleri (Shorts, haftalık uygulama tanıt�
 
 Kanal: @eddybalik, kanal ID `UCQSX7B8IdK6KU6SXo5TGIzQ`. Türkçe balıkçılık ipuçları, düğüm animasyonları ve Eddy Balık uygulaması (www.eddybalik.com). Lüfer Palamut ayrı kanaldır, ona dokunma.
 
+## 0. GÜVENLİ DÜZEN (Erdinç 17 Aralık 2026'da onayladı) — bu dosyadaki ve görevlerdeki eski kurallarla çelişirse BU BÖLÜM geçerlidir
+Amaç: YouTube'un "birbirine çok benzeyen, seri üretilmiş içerik" (spam) kuralına takılmamak. Az ama farklı video.
+- **Yayın günleri:** yalnızca Pazartesi, Cuma, Pazar; günde 1, haftada en fazla 3 video. Çarşamba uygulama tanıtımı DURDURULDU: Pazar toplu üretimi tanıtım hazırlamaz (2b ve 4. bölümdeki Çarşamba tanıtımı geçersiz).
+- **Aynı şablonu tekrarlama:** üretmeden önce son 3 videoya bak; açılış, hikâye/format yapısı, sahne düzeni ve (varsa) müzik bunlardan en az ikisinde son videodan belirgin farklı olsun. Yalnızca konu ya da isim değiştirilmiş aynı video üretilmez ve yüklenmez.
+- **Açıklama:** özet ve soru her videoda o videoya özel yeniden yazılır; kalıp cümle kopyalanmaz. Yalnızca reklam beyanı/sponsor bloğu ve test daveti sabit kalır.
+- Gününde yüklenemeyen video için aynı gün ikinci video yüklenmez, sayı telafi edilmez.
+- **Erdinç'in kendi emeği:** Erdinç kendi sesini ya da balıkta çektiği görüntüyü verdiyse o hafta en az 1 video bununla yapılır. Vermediyse beklenmez ve varmış gibi gösterilmez.
+- **Çocuk işareti:** bu kanal yetişkin balıkçılara yöneliktir, madeForKids false kalır; bir video açıkça çocuklara yapıldıysa true yapılır.
+
 ## 1. Genel
 - Erdinç'e soru sorma; görevler o izlemezken çalışır.
 - Şirket (SOCRadar) hesabı ve oguz.turker@socradar.io ile ilgili hiçbir connector kullanılmaz. Kullanılanlar: Metricool (yükleme), GitHub deposu eddybalikapp/eddybalik, Claude'un Google Drive connector'ı (ses indirme; erdincoguzturker@gmail.com, ses klasörü bu hesapla paylaşıldı) ve Zapier YALNIZCA seslendirme için (bkz. 2b): Pazar toplu üretimi 2 çağrı; tanıtım ve günlük Shorts görevi yalnızca hazır video yoksa 2 çağrı. Her Zapier çağrısı `zapier_kullanim.json`'a yazılır (Lüfer Palamut KURALLAR 9). AYLIK PLAN (Erdinç 13 Aralık 2026): her Zapier çağrısından önce depo kökünde `python3 zapier_ay.py <grup> <adet>` çalıştırılır (Eddy Balık grupları: eb_toplu, eb_rapor; kuyruk boşken tekli üretim ve tanıtım üretimi 'yedek'); IZIN_YOK ise çağrı yapılmaz ve bildirilir (ayrıntı Lüfer Palamut KURALLAR 9). Zapier ücretsiz planı (ayda 100) Lüfer Palamut'la paylaşılır; bunun dışında Zapier çağrısı yok (haftalık rapor okuma hariç). "throttled"/hata: TEKRAR DENEME, bildir.
@@ -53,7 +62,7 @@ Erdinç "ilk saniyede merak + o günün konusu" yaklaşımının bütün kanalla
 ## 3. Açıklama ve etiketler
 Açıklama her zaman şu üç satırla başlar (üçüncü satır = test kullanıcısı daveti; Erdinç 9 Aralık 2026'da her videoya eklenmesini istedi, Play'de yayına çıkana kadar ASLA çıkarılmaz):
 ```
-🔔 Abone olup destekleyin! Her gün yeni balıkçılık ipucu ve düğüm videosu: @eddybalik
+🔔 Abone olup destekleyin! Yeni balıkçılık ipuçları ve düğüm videoları: @eddybalik
 📱 Eddy Balık uygulamasını dene (tahmin ve av günlüğü): https://www.eddybalik.com
 🧪 Eddy Balık Android uygulamasının test kullanıcısı ol, Google Play'e çıkmasına destek ol: https://play.google.com/apps/testing/com.eddybalik.gunluk
 ```

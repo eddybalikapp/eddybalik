@@ -4,6 +4,14 @@ Bütün Lüfer Palamut zamanlanmış görevleri bu dosyayı okuyup uygular. Bir 
 
 Kanal: @luferpalamut, kanal ID `UCsm4IKpqwT506A5nnq-dHuw`. Ailelere yönelik, Karadeniz ağzıyla konuşan balıkların çizgi film serisi. Eddy Balık ayrı kanaldır, ona dokunma.
 
+## 0. GÜVENLİ DÜZEN (Erdinç 17 Aralık 2026'da onayladı) — bu dosyadaki ve görevlerdeki eski kurallarla çelişirse BU BÖLÜM geçerlidir
+Amaç: YouTube'un "birbirine çok benzeyen, seri üretilmiş içerik" (spam) kuralına takılmamak. Az ama farklı video.
+- **Yayın günleri:** yalnızca Pazartesi, Çarşamba, Cumartesi; günde 1, haftada en fazla 3 video. Pazar kesiti DURDURULDU. 3. bölümdeki tür tablosu yerine: Pazartesi = aile hikâyesi (fıkra); Çarşamba = sırayla tarif ya da "X mi, Y mi?" (son Çarşamba hangisi yapıldıysa diğeri); Cumartesi = aile hikâyesi (fıkra).
+- **Aynı şablonu tekrarlama:** üretmeden önce son 3 videoya bak; açılış, hikâye/format yapısı, sahne düzeni ve (varsa) müzik bunlardan en az ikisinde son videodan belirgin farklı olsun. Yalnızca konu ya da isim değiştirilmiş aynı video üretilmez ve yüklenmez.
+- **Açıklama:** özet ve soru her videoda o videoya özel yeniden yazılır; kalıp cümle kopyalanmaz. Yalnızca reklam beyanı/sponsor bloğu ve test daveti sabit kalır.
+- Gününde yüklenemeyen video için aynı gün ikinci video yüklenmez, sayı telafi edilmez.
+- **Çocuk videosunu doğru işaretle:** yüklemeden önce videonun asıl hedefi çocuk mu diye bak. Çocuk şarkısı, sayı/renk öğretme, başlık ya da açıklamada "çocuklar için", doğrudan çocuklara seslenen anlatım → made_for_kids "true" (7. bölümdeki "false" geçersiz). Genel aile/yetişkin mizahı, tarif → "false". Kararsız kalırsan "true". Seçilen değer ve nedeni bildirimde yazılır. "true" olan videoda yorumlar kapalıdır: yorum sorusu konmaz; sponsor bloğundaki reklam beyanı kalır, test daveti ve "Abone ol" satırı konmaz.
+
 ## 1. Genel
 - Erdinç'e soru sorma; görevler o izlemezken çalışır.
 - Şirket (SOCRadar) hesabı ve oguz.turker@socradar.io ile ilgili hiçbir connector kullanılmaz. Kullanılanlar: Zapier (YouTube bağlantısı `020a0baa-b39e-8d72-b12f-51b3871a1dbc` = Lüfer Palamut; Google AI Studio; Google Drive eddybalikapp@gmail.com), Claude'un Google Drive connector'ı (10 Aralık 2026'dan beri erdincoguzturker@gmail.com; "Lüfer Palamut sesler" klasörü bu hesapla paylaşıldı), vidIQ (yalnızca şarkı müziği), GitHub deposu eddybalikapp/eddybalik.
