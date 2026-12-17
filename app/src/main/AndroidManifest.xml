@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- İnternet, çeviri dosyasını ve mera haritasını indirmek için gerekir. Konum ve kamera izni istenmez. -->
+    <!-- İnternet, çeviri dosyasını mera haritasını ve hava durumunu almak için gerekir. Konum ve kamera izni istenmez. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <queries>
         <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
@@ -20,6 +20,11 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
         <receiver android:name=".EveGitWidget" android:exported="false" android:label="@string/eve_git">

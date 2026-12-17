@@ -6,6 +6,8 @@ import android.app.AlertDialog;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -21,6 +23,8 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -40,7 +44,9 @@ final class MeraEkrani extends Arayuz {
     private final List<Mera> hazir = new ArrayList<>(), benim = new ArrayList<>(), haritada = new ArrayList<>();
     private LinearLayout liste;
     private WebView harita;
-    private boolean yuklendi;
+    private boolean yuklendi, kapandi;
+    private final ExecutorService is = Executors.newSingleThreadExecutor();
+    private final Handler ana = new Handler(Looper.getMainLooper());
 
     MeraEkrani(Activity a, YolEkrani yol) {
         super(a);
@@ -67,7 +73,7 @@ final class MeraEkrani extends Arayuz {
 
     View kur() {
         LinearLayout k = sayfa("Balık meraları");
-        k.addView(yazi("Numaraya veya listeye dokun, yolunu göstereyim. Kendi meranı eklemek için haritada yerine dokun.", 17, Color.WHITE, false), genis(0, 14));
+        k.addView(yazi("Havasını görmek için meranın adına dokun. Kendi meranı eklemek için haritada yerine dokun.", 17, Color.WHITE, false), genis(0, 14));
         haritaKur();
         LinearLayout.LayoutParams p = genis(0, 12);
         p.height = dp(340);
@@ -83,7 +89,38 @@ final class MeraEkrani extends Arayuz {
         return k;
     }
 
-    void kapat() { harita.destroy(); }
+    void kapat() { kapandi = true; is.shutdownNow(); harita.destroy(); }
+
+    private static final String[] DURUM = {"Hava uygun görünüyor", "Dikkatli ol", "Gitme, tehlikeli olabilir"};
+
+    private void havaGoster(Mera m) {
+        LinearLayout k = dikey();
+        k.setPadding(dp(22), dp(8), dp(22), 0);
+        double[] p = konum(m.yer);
+        TextView t = yazi(p == null ? "Hava durumu yalnızca haritadan eklenen meralarda görünür." : "Hava durumu alınıyor…", 18, YAZI, false);
+        k.addView(t);
+        new AlertDialog.Builder(a).setTitle(m.ad).setView(k).setPositiveButton("Yol tarifi", (d, w) -> yol.yol(m.yer)).setNegativeButton("Kapat", null).show();
+        if (p == null) return;
+        is.execute(() -> {
+            Hava h = null;
+            try { h = Hava.getir(p[0], p[1]); } catch (IOException | JSONException | RuntimeException e) { /* aşağıda yazılır */ }
+            final Hava s = h;
+            ana.post(() -> {
+                if (kapandi) return;
+                if (s == null) { t.setText("Hava durumu alınamadı. İnternetini kontrol et."); return; }
+                int d = s.durum();
+                TextView b = yazi(DURUM[d], 19, d == Hava.DIKKAT ? YAZI : Color.WHITE, true);
+                b.setPadding(dp(12), dp(8), dp(12), dp(8));
+                b.setBackground(kutu(d == Hava.GITME ? KIRMIZI : d == Hava.DIKKAT ? SARI : 0xFF14733F, 10, 0));
+                k.addView(b, 0, genis(0, 12));
+                t.setText("Şu an " + s.sicaklik + " derece, rüzgâr " + s.yon + " saatte " + s.ruzgar + " km.\n\nÖnümüzdeki 6 saatte:\n• En sert rüzgâr saatte " + s.sert + " km"
+                    + (s.yagmur < 0 ? "" : "\n• Yağış ihtimali yüzde " + s.yagmur)
+                    + (Double.isNaN(s.dalga) ? "\n• Dalga bilgisi yok" : "\n• Dalga en çok " + String.format(new java.util.Locale("tr"), "%.1f", s.dalga) + " metre")
+                    + (s.firtina() ? "\n• Gök gürültülü fırtına bekleniyor" : ""));
+                k.addView(yazi("Tahmindir, denize çıkmak için yeterli değildir. Meteoroloji uyarılarına da bak. Veri: Open-Meteo.com", 14, 0xFF4A576D, false), genis(12, 0));
+            });
+        });
+    }
 
     @SuppressLint({"SetJavaScriptEnabled", "ClickableViewAccessibility"})
     private void haritaKur() {
@@ -112,7 +149,7 @@ final class MeraEkrani extends Arayuz {
                 // Harita sunucusu, hangi uygulamanın istediğini bilmek ister.
                 try {
                     HttpURLConnection c = (HttpURLConnection) new URL(r.getUrl().toString()).openConnection();
-                    c.setRequestProperty("User-Agent", "TurkunYolu/2.1 (Android; com.turkunyolu.app)");
+                    c.setRequestProperty("User-Agent", "TurkunYolu/3.0 (Android; com.turkunyolu.app)");
                     c.setConnectTimeout(10000);
                     c.setReadTimeout(15000);
                     if (c.getResponseCode() == 200) return new WebResourceResponse("image/png", null, c.getInputStream());
@@ -175,6 +212,7 @@ final class MeraEkrani extends Arayuz {
             d.setOnClickListener(v -> degistir.run());
             y.addView(d);
         }
+        y.setOnClickListener(v -> havaGoster(m));
         s.addView(y, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         TextView g = dugme("Yol tarifi", MAVI, Color.WHITE, 16);
         g.setContentDescription(m.ad + " için yol tarifi");

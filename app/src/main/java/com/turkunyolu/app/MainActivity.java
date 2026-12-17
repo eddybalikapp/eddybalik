@@ -2,8 +2,11 @@ package com.turkunyolu.app;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.ShortcutInfo;
+import android.content.pm.ShortcutManager;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.Icon;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -13,9 +16,12 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MainActivity extends Activity {
     static final String EVE = "com.turkunyolu.app.EVE_GIT";
+    private static final String SEKME = "com.turkunyolu.app.SEKME_";
     private static final String[] AD = {"Yol", "Meralar", "Çevir", "Işıklar", "Söyle"};
     private static final int[] SIMGE = {R.drawable.t_yol, R.drawable.t_mera, R.drawable.t_cevir, R.drawable.t_isik, R.drawable.t_soyle};
 
@@ -33,10 +39,6 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         u = new Arayuz(this);
         yol = new YolEkrani(this);
-        mera = new MeraEkrani(this, yol);
-        cevir = new CevirEkrani(this);
-        soyle = new SoyleEkrani(this);
-        View[] ic = {yol.kur(), mera.kur(), cevir.kur(), new IsikEkrani(this).kur(), soyle.kur()};
 
         LinearLayout kok = u.dikey();
         kok.setBackgroundColor(Arayuz.KOYU);
@@ -47,7 +49,6 @@ public class MainActivity extends Activity {
             final int i = n;
             sayfa[i] = new ScrollView(this);
             sayfa[i].setFillViewport(true);
-            sayfa[i].addView(ic[i]);
             orta.addView(sayfa[i]);
             TextView t = sekme[i] = u.yazi(AD[i], 14, Color.WHITE, true);
             t.setGravity(Gravity.CENTER);
@@ -72,11 +73,37 @@ public class MainActivity extends Activity {
         });
         setContentView(kok);
         sec(b == null ? 0 : b.getInt("sekme"));
-        if (b == null) eve(getIntent());
+        if (b == null) gelen(getIntent());
+        kisayollar();
+    }
+
+    /** Uygulama hızlı açılsın diye her bölüm ilk kez açıldığında kurulur. */
+    private View kur(int i) {
+        switch (i) {
+            case 0: return yol.kur();
+            case 1: return (mera = new MeraEkrani(this, yol)).kur();
+            case 2: return (cevir = new CevirEkrani(this)).kur();
+            case 3: return new IsikEkrani(this).kur();
+            default: return (soyle = new SoyleEkrani(this)).kur();
+        }
+    }
+
+    /** Uygulama simgesine uzun basınca çıkan kısayollar. */
+    private void kisayollar() {
+        ShortcutManager m = getSystemService(ShortcutManager.class);
+        if (m == null) return;
+        String[] ad = {"Eve git", "Balık meraları", "Ekranı çevir"}, is = {EVE, SEKME + 1, SEKME + 2};
+        int[] simge = {R.drawable.k_ev, R.drawable.k_mera, R.drawable.k_cevir};
+        List<ShortcutInfo> l = new ArrayList<>();
+        for (int i = 0; i < 3; i++)
+            l.add(new ShortcutInfo.Builder(this, "k" + i).setShortLabel(ad[i]).setIcon(Icon.createWithResource(this, simge[i]))
+                .setIntent(new Intent(this, MainActivity.class).setAction(is[i])).build());
+        try { m.setDynamicShortcuts(l); } catch (IllegalStateException | IllegalArgumentException e) { /* kısayol desteklenmiyor */ }
     }
 
     private void sec(int i) {
         acik = i;
+        if (sayfa[i].getChildCount() == 0) sayfa[i].addView(kur(i));
         for (int n = 0; n < 5; n++) {
             sayfa[n].setVisibility(n == i ? View.VISIBLE : View.GONE);
             int renk = n == i ? Arayuz.SARI : Color.WHITE;
@@ -89,12 +116,16 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void eve(Intent i) {
-        if (i != null && EVE.equals(i.getAction())) { sec(0); yol.eveGit(); }
+    private void gelen(Intent i) {
+        String is = i == null || i.getAction() == null ? "" : i.getAction();
+        if (is.equals(EVE)) { sec(0); yol.eveGit(); }
+        else if (is.equals(SEKME + 1)) sec(1);
+        else if (is.equals(SEKME + 2)) sec(2);
+        else if (is.equals(Intent.ACTION_SEND)) { sec(0); yol.paylasildi(i.getStringExtra(Intent.EXTRA_TEXT)); }
     }
 
     @Override
-    protected void onNewIntent(Intent i) { super.onNewIntent(i); eve(i); }
+    protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); gelen(i); }
 
     @Override
     protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putInt("sekme", acik); }
@@ -103,15 +134,16 @@ public class MainActivity extends Activity {
     protected void onActivityResult(int kod, int sonuc, Intent veri) {
         super.onActivityResult(kod, sonuc, veri);
         if (sonuc != RESULT_OK) return;
-        if (kod == YolEkrani.SES) { if (veri != null) yol.sesGeldi(veri); }
+        if (kod == YolEkrani.SES) { sec(0); if (veri != null) yol.sesGeldi(veri); }
+        else if (kod == YolEkrani.YEDEK || kod == YolEkrani.YUKLE) { if (veri != null && veri.getData() != null) yol.yedek(kod, veri.getData()); }
         else { sec(2); cevir.geldi(kod, veri); }
     }
 
     @Override
     protected void onDestroy() {
-        mera.kapat();
-        cevir.kapat();
-        soyle.kapat();
+        if (mera != null) mera.kapat();
+        if (cevir != null) cevir.kapat();
+        if (soyle != null) soyle.kapat();
         super.onDestroy();
     }
 }

@@ -51,6 +51,31 @@ public class CeviriTest {
         assertNull(Veri.bul(s, "Hello world"));
     }
 
+    @Test public void havaDurumu() throws Exception {
+        Hava h = Hava.getir(41.249, 29.037);
+        Log.i("CEVIRI", "hava " + h.sicaklik + " C, " + h.yon + " " + h.ruzgar + ", sert " + h.sert + ", yagmur " + h.yagmur + ", dalga " + h.dalga + ", durum " + h.durum());
+        assertTrue(h.sicaklik > -30 && h.sicaklik < 50);
+        h.kod = 0; h.dalga = Double.NaN; h.sert = 20; assertEquals(Hava.UYGUN, h.durum());
+        h.sert = 35; assertEquals(Hava.DIKKAT, h.durum());
+        h.sert = 10; h.dalga = 1.6; assertEquals(Hava.GITME, h.durum());
+    }
+
+    @Test public void yedekGidipGelir() throws Exception {
+        android.content.SharedPreferences k = c.getSharedPreferences("test", 0);
+        k.edit().clear().putString("meralar", "[{\"ad\":\"Gizli\",\"yer\":\"41.1, 29.1\"}]").commit();
+        String m = Yedek.metin(k);
+        k.edit().clear().commit();
+        Yedek.yukle(k, m);
+        assertTrue(k.getString("meralar", "").contains("Gizli"));
+        try { Yedek.yukle(k, "{\"baska\":1}"); fail(); } catch (org.json.JSONException e) { /* beklenen */ }
+        assertTrue(k.getString("meralar", "").contains("Gizli"));
+    }
+
+    @Test public void paylasilanAdres() {
+        assertEquals("Galata Kulesi, Bereketzade, Beyoğlu", YolEkrani.adresi("Galata Kulesi\nBereketzade, Beyoğlu\nhttps://maps.app.goo.gl/abc"));
+        assertEquals("", YolEkrani.adresi("https://maps.app.goo.gl/abc"));
+    }
+
     @Test public void meraKonumlari() {
         assertEquals(18, Veri.oku(c, "meralar.txt").size());
         for (String[] p : Veri.oku(c, "meralar.txt")) {

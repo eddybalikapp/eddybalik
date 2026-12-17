@@ -17,11 +17,13 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.io.IOException;
 import java.util.ArrayList;
+import org.json.JSONException;
 
 /** Kolay yol: adres yaz, kayıtlı yere git, yakındakini ara. */
 final class YolEkrani extends Arayuz {
-    static final int SES = 1;
+    static final int SES = 1, YEDEK = 4, YUKLE = 5;
     private static final String YANDEX = "ru.yandex.yandexnavi", GOOGLE = "com.google.android.apps.maps";
 
     private final SharedPreferences kayit;
@@ -87,6 +89,17 @@ final class YolEkrani extends Arayuz {
         haritaYaz();
         kok.addView(yazi("Adresi araba dururken seç. Adreslerin yalnızca bu telefonda kayıtlı kalır.", 15, Color.WHITE, false), genis(0, 0));
 
+        kok.addView(baslik("Kayıtlarını yedekle", 22), genis(26, 6));
+        kok.addView(yazi("Telefon değiştirirsen veya uygulamayı silersen adreslerin ve meraların kaybolmasın.", 15, Color.WHITE, false), genis(0, 10));
+        LinearLayout yd = yatay();
+        TextView al = dugme("Yedekle", KOYU, Color.WHITE, 17), ver = dugme("Geri yükle", KOYU, Color.WHITE, 17);
+        al.setOnClickListener(v -> dosya(new Intent(Intent.ACTION_CREATE_DOCUMENT).putExtra(Intent.EXTRA_TITLE, "turkun-yolu-yedek.json"), YEDEK));
+        ver.setOnClickListener(v -> new AlertDialog.Builder(a).setTitle("Geri yükle")
+            .setMessage("Yedekteki adresler ve meralar, şu anki kayıtlarının yerine geçer.")
+            .setPositiveButton("Dosyayı seç", (d, w) -> dosya(new Intent(Intent.ACTION_OPEN_DOCUMENT), YUKLE)).setNegativeButton("Vazgeç", null).show());
+        yd.addView(al, yarim(0));
+        yd.addView(ver, yarim(8));
+        kok.addView(yd, genis(0, 0));
         ciz();
         return kok;
     }
@@ -95,6 +108,39 @@ final class YolEkrani extends Arayuz {
     void eveGit() {
         String ev = yerler.liste.get(0).adres;
         if (ev.isEmpty()) duzenle(0); else yol(ev);
+    }
+
+    private void dosya(Intent i, int kod) {
+        try {
+            a.startActivityForResult(i.addCategory(Intent.CATEGORY_OPENABLE).setType(kod == YEDEK ? "application/json" : "*/*"), kod);
+        } catch (ActivityNotFoundException e) {
+            bilgi("Telefonda dosya seçici bulunamadı.");
+        }
+    }
+
+    void yedek(int kod, Uri u) {
+        try {
+            if (kod == YEDEK) { Yedek.yaz(a, u); bilgi("Yedek kaydedildi."); }
+            else { Yedek.oku(a, u); bilgi("Kayıtların geri yüklendi."); a.recreate(); }
+        } catch (IOException | JSONException | RuntimeException e) {
+            bilgi(kod == YEDEK ? "Yedek kaydedilemedi." : "Bu dosya Türk'ün Yolu yedeği değil. Kayıtların değişmedi.");
+        }
+    }
+
+    /** WhatsApp veya haritadan "Paylaş" ile gelen yazıdan adresi çıkarır. */
+    static String adresi(String s) {
+        return s == null ? "" : s.replaceAll("https?://\\S+", " ").replaceAll("\\s*\\n\\s*", ", ").replaceAll("\\s+", " ").replaceAll("^[\\s,]+|[\\s,]+$", "");
+    }
+
+    void paylasildi(String s) {
+        String y = adresi(s);
+        if (!y.isEmpty()) {
+            adres.setText(y.length() > 200 ? y.substring(0, 200) : y);
+            bilgi("Adres geldi. Doğruysa Git düğmesine bas.");
+            return;
+        }
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("https://(maps\\.app\\.goo\\.gl|goo\\.gl/maps|(www\\.)?google\\.com(\\.tr)?/maps|maps\\.google\\.com|yandex\\.com(\\.tr)?/(maps|harita))\\S*").matcher(s == null ? "" : s);
+        if (!m.find() || !ac(Uri.parse(m.group()), null)) bilgi("Paylaşılan yazıda adres bulamadım.");
     }
 
     // ---- yol ve arama ----
