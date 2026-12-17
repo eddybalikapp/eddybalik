@@ -103,11 +103,11 @@ final class MeraEkrani extends Arayuz {
         if (p == null) return;
         is.execute(() -> {
             Hava h = null;
-            try { h = Hava.getir(p[0], p[1]); } catch (IOException | JSONException | RuntimeException e) { /* aşağıda yazılır */ }
+            try { h = Hava.getir(p[0], p[1]); } catch (IOException | JSONException | RuntimeException e) { android.util.Log.w("HAVA", "alınamadı: " + e.getClass().getSimpleName()); }
             final Hava s = h;
             ana.post(() -> {
                 if (kapandi) return;
-                if (s == null) { t.setText("Hava durumu alınamadı. İnternetini kontrol et."); return; }
+                if (s == null) { t.setText("Hava durumu alınamadı. İnternetini kontrol et veya biraz sonra tekrar dene."); return; }
                 int d = s.durum();
                 TextView b = yazi(DURUM[d], 19, d == Hava.DIKKAT ? YAZI : Color.WHITE, true);
                 b.setPadding(dp(12), dp(8), dp(12), dp(8));

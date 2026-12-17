@@ -1,5 +1,7 @@
 package com.turkunyolu.app;
 
+import android.os.SystemClock;
+import android.util.Log;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -62,10 +64,26 @@ final class Hava {
         return UYGUN;
     }
 
+    /** Sunucu bazen geç veya hatalı cevap verir; vazgeçmeden önce üç kez dene. */
     private static String indir(String u) throws IOException {
+        for (int deneme = 1; ; deneme++) {
+            try {
+                return birKez(u);
+            } catch (IOException e) {
+                Log.w("HAVA", "deneme " + deneme + ": " + e.getClass().getSimpleName() + (e.getMessage() == null ? "" : " " + e.getMessage().replaceAll("[?].*", "")));
+                if (deneme == 3) throw e;
+                SystemClock.sleep(700L * deneme);
+            }
+        }
+    }
+
+    private static String birKez(String u) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
-        c.setConnectTimeout(10000);
-        c.setReadTimeout(15000);
+        c.setConnectTimeout(6000);
+        c.setReadTimeout(8000);
+        c.setRequestProperty("User-Agent", "TurkunYolu/3.0 (Android; com.turkunyolu.app)");
+        int kod = c.getResponseCode();
+        if (kod != 200) { c.disconnect(); throw new IOException("sunucu " + kod); }
         try (BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream(), StandardCharsets.UTF_8))) {
             StringBuilder b = new StringBuilder();
             for (String s; (s = r.readLine()) != null; ) b.append(s);
