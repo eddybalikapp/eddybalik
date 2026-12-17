@@ -1,0 +1,137 @@
+# ingilizce|almanca|türkçe|açıklama|seviye (0 menü, 1 bilgi, 2 servis, 3 dur)
+settings|einstellungen|Ayarlar|Arabanın bütün ayarları buradadır.|0
+system settings|systemeinstellungen|Sistem ayarları|Dil, saat ve ekran ayarları genelde buradadır.|0
+general settings|allgemeine einstellungen|Genel ayarlar||0
+language|sprache|Dil|Ekranın dilini buradan seçersin.|0
+units|einheiten|Birimler|Kilometre, litre, derece gibi ölçüler.|0
+date and time|datum und uhrzeit|Tarih ve saat||0
+brightness|helligkeit|Ekran parlaklığı||0
+volume|lautstärke|Ses seviyesi||0
+sound|klang|Ses ayarı|Bas, tiz ve hoparlör dengesi.|0
+navigation|navigation|Navigasyon|Harita ve yol tarifi.|0
+destination|ziel|Varış yeri|Gideceğin adres.|0
+destination input|zieleingabe|Adres girişi|Gideceğin adresi buraya yazarsın.|0
+start guidance|zielführung starten|Yol tarifini başlat||0
+start route guidance|routenführung starten|Yol tarifini başlat||0
+stop guidance|zielführung beenden|Yol tarifini bitir||0
+home address|heimatadresse|Ev adresi||0
+recent destinations|letzte ziele|Son gidilen yerler||0
+avoid tolls|maut vermeiden|Ücretli yollardan kaçın||0
+avoid motorways|autobahn vermeiden|Otoyoldan kaçın||0
+route settings|routenkriterien|Yol seçenekleri|Ücretli yol, otoyol gibi tercihler.|0
+traffic information|verkehrsinformationen|Trafik bilgisi||0
+petrol stations|tankstellen|Benzin istasyonları||0
+parking|parken|Park||0
+media|medien|Müzik ve medya||0
+radio|radio|Radyo||0
+telephone|telefon|Telefon||0
+phone|telefon|Telefon||0
+messages|nachrichten|Mesajlar||0
+contacts|kontakte|Rehber||0
+mobile devices|mobile geräte|Bağlı telefonlar|Telefonunu buradan arabaya eklersin.|0
+connect new device|neues gerät verbinden|Yeni cihaz bağla||0
+new device|neues gerät|Yeni cihaz||0
+connect|verbinden|Bağlan||0
+disconnect|trennen|Bağlantıyı kes||0
+confirm|bestätigen|Onayla||0
+cancel|abbrechen|Vazgeç||0
+back|zurück|Geri||0
+next|weiter|İleri||0
+continue|fortfahren|Devam et||0
+save|speichern|Kaydet||0
+delete|löschen|Sil||0
+search|suchen|Ara||0
+on|ein|Açık||0
+off|aus|Kapalı||0
+yes|ja|Evet||0
+no|nein|Hayır||0
+allow|zulassen|İzin ver||0
+deny|ablehnen|Reddet||0
+climate control|klimaanlage|Klima||0
+climate|klima|Klima||0
+temperature|temperatur|Sıcaklık||0
+fan speed|gebläsestärke|Üfleme hızı||0
+seat heating|sitzheizung|Koltuk ısıtma||0
+steering wheel heating|lenkradheizung|Direksiyon ısıtma||0
+defrost|enteisen|Cam buzunu çöz||0
+air recirculation|umluft|İç hava dolaşımı|Dışarıdan hava almaz.|0
+my modes|my modes|Sürüş modları||0
+driving mode|fahrmodus|Sürüş modu||0
+sport|sport|Spor modu|Daha sert tepki, daha çok yakıt.|0
+comfort|komfort|Konfor modu||0
+efficient|efficient|Tasarruf modu||0
+driver assistance|fahrerassistenz|Sürücü yardımcıları||0
+lane departure warning|spurverlassenswarnung|Şeritten çıkma uyarısı|Şeritten çıkınca direksiyon titrer veya araba düzeltir.|0
+collision warning|auffahrwarnung|Çarpışma uyarısı|Öndeki araca çok yaklaşınca uyarır.|0
+front collision warning|auffahrwarnung|Önden çarpışma uyarısı||0
+blind spot warning|spurwechselwarnung|Kör nokta uyarısı||0
+speed limit|geschwindigkeitsbegrenzung|Hız sınırı||0
+cruise control|tempomat|Hız sabitleyici||0
+parking assistant|parkassistent|Park yardımcısı||0
+reversing camera|rückfahrkamera|Geri görüş kamerası||0
+parking brake|parkbremse|El freni||0
+exterior lighting|außenbeleuchtung|Dış ışıklar||0
+interior lighting|innenbeleuchtung|İç ışıklar||0
+doors and windows|türen und fenster|Kapılar ve camlar||0
+child lock|kindersicherung|Çocuk kilidi||0
+tailgate|heckklappe|Bagaj kapağı||0
+lock|verriegeln|Kilitle||0
+unlock|entriegeln|Kilidi aç||0
+vehicle status|fahrzeugstatus|Aracın durumu|Yağ, lastik, bakım bilgileri buradadır.|0
+trip computer|bordcomputer|Yol bilgisayarı|Ortalama yakıt, hız ve mesafe.|0
+range|reichweite|Kalan menzil|Depodaki yakıtla gidebileceğin yol.|0
+consumption|verbrauch|Yakıt tüketimi||0
+average consumption|durchschnittsverbrauch|Ortalama tüketim||0
+software update|softwareaktualisierung|Yazılım güncelleme||0
+remote software upgrade|remote software upgrade|Uzaktan yazılım güncelleme|Araba park hâlindeyken kurulur.|0
+factory reset|werkseinstellungen|Fabrika ayarlarına dön|Dikkat: kayıtlı bilgilerin silinir.|1
+reset|zurücksetzen|Sıfırla|Neyi sıfırladığını anlamadan basma.|1
+tyre pressure monitor|reifendruckkontrolle|Lastik basıncı takibi||0
+perform reset|reset durchführen|Sıfırlamayı başlat|Lastik basıncı için: önce lastiklere doğru hava bas, sonra sıfırla.|1
+service required|service erforderlich|Bakım gerekiyor|Servisten randevu al.|2
+service due|service fällig|Bakım zamanı geldi|Servisten randevu al.|2
+service overdue|service überfällig|Bakım zamanı geçti|En kısa zamanda servise git.|2
+oil change|ölwechsel|Yağ değişimi|Servisten randevu al.|2
+engine oil|motoröl|Motor yağı||0
+engine oil level|motorölstand|Motor yağı seviyesi||0
+engine oil level low|motorölstand niedrig|Motor yağı az|Güvenli yerde dur, kullanım kitabında yazan yağdan ekle.|2
+oil level low|ölstand niedrig|Yağ seviyesi az|Güvenli yerde dur, kullanım kitabında yazan yağdan ekle.|2
+oil pressure too low|öldruck zu niedrig|Yağ basıncı çok düşük|Hemen güvenli yerde dur, motoru kapat, çalıştırma. Çekici çağır.|3
+engine too hot|motor zu heiß|Motor çok sıcak|Hemen güvenli yerde dur, motoru kapat. Soğumadan kapağı açma, kaynar su fışkırabilir.|3
+engine overheated|motor überhitzt|Motor hararet yaptı|Hemen güvenli yerde dur, motoru kapat. Soğumadan kapağı açma, kaynar su fışkırabilir.|3
+coolant level low|kühlmittelstand niedrig|Soğutma suyu az|Güvenli yerde dur. Motor soğumadan kapağı açma. Sonra seviyeye bak veya servisi ara.|3
+stop the vehicle|fahrzeug anhalten|Arabayı durdur|Hemen güvenli bir yerde dur.|3
+stop vehicle carefully|vorsichtig anhalten|Arabayı dikkatlice durdur|Hemen güvenli bir yerde dur.|3
+switch off engine|motor abstellen|Motoru kapat|Güvenli bir yerde durunca motoru kapat.|3
+do not continue driving|nicht weiterfahren|Yola devam etme|Güvenli yerde kal, yol yardımı çağır.|3
+brake fluid level low|bremsflüssigkeitsstand niedrig|Fren hidroliği az|Hemen güvenli yerde dur, sürme. Çekici çağır.|3
+brake failure|bremse ausgefallen|Fren arızası|Hemen güvenli yerde dur, sürme. Çekici çağır.|3
+brake pads worn|bremsbeläge verschlissen|Fren balataları bitmiş|Hemen servise git, uzun yola çıkma.|2
+drivetrain malfunction|antriebsstörung|Motor veya aktarma arızası|Güç düşebilir. Yavaş git, en yakın servise göster.|2
+engine malfunction|motorstörung|Motor arızası|Yavaş git, en yakın servise göster. Titreme veya duman varsa dur.|2
+transmission malfunction|getriebestörung|Şanzıman arızası|Yavaş git, en yakın servise göster. Vites geçmiyorsa dur.|2
+battery not charging|batterie wird nicht geladen|Akü şarj olmuyor|Klima ve radyoyu kapat, durmadan en yakın servise git.|2
+battery discharged|batterie entladen|Akü boşalmış|Takviye gerekebilir. Aküyü kontrol ettir.|2
+battery low|batterie schwach|Akü zayıf|Motor kapalıyken ışık ve radyoyu kapat.|1
+tyre pressure too low|reifendruck zu niedrig|Lastik havası çok az|Güvenli yerde dur, lastiklere bak. Patlaksa sürme, değilse yavaşça en yakın yerde hava bas.|2
+tyre pressure low|reifendruck niedrig|Lastik havası az|Güvenli yerde dur, lastiklere bak. Patlaksa sürme, değilse en yakın yerde hava bas.|2
+tire pressure low|reifendruck niedrig|Lastik havası az|Güvenli yerde dur, lastiklere bak. Patlaksa sürme, değilse en yakın yerde hava bas.|2
+flat tyre|reifenpanne|Lastik patlak|Güvenli yerde dur, bu lastikle sürme.|3
+check tyre pressure|reifendruck prüfen|Lastik havasını kontrol et|İlk benzinlikte havaya bak.|1
+airbag malfunction|airbag gestört|Hava yastığı arızası|Kazada açılmayabilir. En kısa zamanda servise git.|2
+steering malfunction|lenkung gestört|Direksiyon arızası|Direksiyon ağırlaşabilir. Güvenli yerde dur, servisi ara.|3
+particulate filter|partikelfilter|Partikül filtresi|Dizel araçlarda egzoz filtresi.|1
+refill adblue|adblue nachfüllen|AdBlue doldur|Doldurmazsan bir süre sonra motor yeniden çalışmayabilir.|1
+washer fluid low|waschwasser niedrig|Cam suyu az|Cam suyu ekle.|1
+low fuel|kraftstoff niedrig|Yakıt az|En yakın benzinliğe git.|1
+please refuel|bitte tanken|Yakıt al|En yakın benzinliğe git.|1
+door open|tür offen|Kapı açık|Dur, bütün kapıları kontrol et.|1
+tailgate open|heckklappe offen|Bagaj açık|Dur, bagajı kapat.|1
+bonnet open|motorhaube offen|Motor kaputu açık|Güvenli yerde dur ve kaputu kapat. Yolda açılırsa önünü göremezsin.|3
+fasten seat belt|gurt anlegen|Emniyet kemerini tak||1
+key not detected|schlüssel nicht erkannt|Anahtar bulunamadı|Anahtarı içeri al. Pili bitmiş olabilir.|1
+key battery low|schlüsselbatterie schwach|Anahtarın pili zayıf|Anahtar pilini değiştir.|1
+parking brake applied|parkbremse angezogen|El freni çekili|Yola çıkmadan el frenini indir.|1
+release parking brake|parkbremse lösen|El frenini indir||1
+risk of ice|glättegefahr|Yol buzlu olabilir|Yavaş git, mesafeni artır.|1
+take a break|pause empfohlen|Mola ver|Yorgun görünüyorsun, uygun yerde dinlen.|1

@@ -1,0 +1,30 @@
+"""Sanal telefonda düğmelere basar, ekran görüntüsü alır."""
+import re, subprocess as sp, sys, time
+P = "com.turkunyolu.app"
+def adb(*a): return sp.run(["adb", *a], capture_output=True).stdout
+def resim(ad): open(f"cikti/{ad}.png", "wb").write(adb("exec-out", "screencap", "-p"))
+def dok():
+    for _ in range(5):
+        adb("shell", "uiautomator", "dump", "/sdcard/u.xml"); s = adb("exec-out", "cat", "/sdcard/u.xml").decode()
+        if "<node" in s: return s
+        time.sleep(1)
+    return ""
+def bas(yazi, son=False):
+    for _ in range(8):
+        m = re.findall(r'text="%s"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"' % re.escape(yazi), dok())
+        if m:
+            x1, y1, x2, y2 = map(int, m[-1 if son else 0]); adb("shell", "input", "tap", str((x1+x2)//2), str((y1+y2)//2)); time.sleep(2); return
+        time.sleep(1)
+    resim("hata"); sys.exit(f"bulunamadi: {yazi}")
+def var(y): assert y in dok(), y; print("tamam:", y)
+adb("shell", "am", "start", "-W", "-n", P + "/.MainActivity"); time.sleep(4)
+bas("Eve git"); var("Evinin adresi")
+bas("Adres: sokak, numara, ilçe, il"); adb("shell", "input", "text", "Ankara%sKalesi"); time.sleep(1)
+bas("Kaydet") if "Kaydet" in dok() else bas("KAYDET"); time.sleep(3); var("Ankara Kalesi"); resim("ekran-1-yol")
+bas("Çevir"); var("Arabam ne diyor?"); resim("ekran-2-cevir")
+bas("Işıklar"); resim("ekran-3-isiklar"); bas("Yağ basıncı"); var("HEMEN DUR"); resim("ekran-4-isik")
+d = dok(); bas("Anladım" if "Anladım" in d else "ANLADIM")
+bas("Söyle"); resim("ekran-5-soyle"); bas("Çekici lazım."); var("Abschleppwagen"); resim("ekran-6-cumle")
+d = dok(); bas("Kapat" if "Kapat" in d else "KAPAT"); bas("Yol")
+bas("Eve git"); time.sleep(5); o = adb("shell", "dumpsys", "activity", "activities").decode()
+print([l.strip() for l in o.splitlines() if "ResumedActivity" in l][:2]); resim("harita")

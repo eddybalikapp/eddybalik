@@ -9,4 +9,5 @@
         <item name="android:statusBarColor">@color/mavi</item>
         <item name="android:navigationBarColor">@color/mavi</item>
     </style>
+    <string name="eve_git">Eve git</string>
 </resources>

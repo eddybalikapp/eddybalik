@@ -11,17 +11,24 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = surum
-        versionName = "1.0.$surum"
+        versionName = "2.0.$surum"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
-        release {
-            isMinifyEnabled = true
-            isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-        }
+        // Küçültme kapalı: denenen kod ile yayımlanan kod aynı olsun.
+        release { isMinifyEnabled = false }
+        debug { ndk { abiFilters += listOf("arm64-v8a", "x86_64") } }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+}
+
+dependencies {
+    implementation("androidx.core:core:1.16.0")
+    implementation("com.google.mlkit:text-recognition:16.0.1")
+    implementation("com.google.mlkit:translate:17.0.3")
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
 }

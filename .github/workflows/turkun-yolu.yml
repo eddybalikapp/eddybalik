@@ -2,7 +2,7 @@ name: "Türk'ün Yolu derle"
 on:
   push:
     branches: [turkun-yolu]
-    paths: ["app/**", "*.gradle.kts", "gradle.properties", ".github/workflows/turkun-yolu.yml"]
+    paths: ["app/**", "test/**", "*.gradle.kts", "gradle.properties", ".github/workflows/turkun-yolu.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,7 +19,7 @@ jobs:
       - name: Derle
         env: { VERSION_CODE: "${{ github.run_number }}" }
         run: |
-          gradle --no-daemon :app:lintRelease :app:bundleRelease :app:assembleDebug
+          gradle --no-daemon :app:lintRelease :app:bundleRelease :app:assembleDebug :app:assembleDebugAndroidTest
           mkdir cikti
           cp app/build/outputs/bundle/release/app-release.aab cikti/turkun-yolu-imzasiz.aab
           cp app/build/outputs/apk/debug/app-debug.apk cikti/turkun-yolu-deneme.apk
@@ -37,11 +37,14 @@ jobs:
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
-            adb install -r cikti/turkun-yolu-deneme.apk
-            adb shell am start -W -n com.turkunyolu.app/.MainActivity
-            sleep 5
-            adb exec-out screencap -p > cikti/ekran.png
-            adb logcat -d -t 500 AndroidRuntime:E '*:S' > cikti/hatalar.txt
+            adb install -r -t cikti/turkun-yolu-deneme.apk
+            adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+            adb logcat -c
+            adb shell am instrument -w com.turkunyolu.app.test/androidx.test.runner.AndroidJUnitRunner > cikti/test.txt || true
+            adb logcat -d -s CEVIRI:I AndroidRuntime:E > cikti/ceviri.txt
+            adb shell settings put global hide_error_dialogs 1
+            python3 test/gezi.py > cikti/gezi.txt 2>&1 || true
+            adb logcat -d AndroidRuntime:E '*:S' > cikti/hatalar.txt
       - name: Dosyaları turkun-yolu-cikti dalına kaydet
         run: |
           cd cikti && git init -q -b turkun-yolu-cikti

@@ -14,7 +14,9 @@ final class Yerler {
         Yer(String ad, String adres) { this.ad = ad; this.adres = adres; }
     }
 
+    static final int SON = 4;
     private final SharedPreferences kayit;
+    final List<String> son = new ArrayList<>();
     /** İlk iki yer her zaman ev ve iştir; adresleri boş olabilir. */
     final List<Yer> liste = new ArrayList<>();
 
@@ -29,6 +31,12 @@ final class Yerler {
         } catch (JSONException e) {
             liste.clear();
         }
+        try {
+            JSONArray s = new JSONArray(kayit.getString("son", "[]"));
+            for (int i = 0; i < s.length(); i++) son.add(s.getString(i));
+        } catch (JSONException e) {
+            son.clear();
+        }
         if (liste.size() < 2) {
             liste.clear();
             liste.add(new Yer("Eve git", ""));
@@ -42,6 +50,18 @@ final class Yerler {
         if (sabit(i)) liste.get(i).adres = "";
         else liste.remove(i);
         yaz();
+    }
+
+    void sonEkle(String adres) {
+        son.removeIf(s -> s.equalsIgnoreCase(adres));
+        son.add(0, adres);
+        while (son.size() > SON) son.remove(SON);
+        kayit.edit().putString("son", new JSONArray(son).toString()).apply();
+    }
+
+    void sonTemizle() {
+        son.clear();
+        kayit.edit().remove("son").apply();
     }
 
     void yaz() {

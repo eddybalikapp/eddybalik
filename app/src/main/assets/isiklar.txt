@@ -1,0 +1,24 @@
+# simge|ad|renk k kırmızı, s sarı, y yeşil, m mavi|seviye|ne demek|ne yapmalı
+yag|Yağ basıncı|k|3|Motora yeterli yağ basıncı gitmiyor.|Hemen güvenli yerde dur, motoru kapat ve bir daha çalıştırma. Çekici çağır. Sürmeye devam edersen motor bozulabilir.
+hararet|Motor harareti|k|3|Motor çok ısınmış ya da soğutma suyu azalmış.|Güvenli yerde dur, motoru kapat. Motor soğumadan kapağı açma, kaynar su fışkırır. Yol yardımını ara.
+fren|Fren sistemi|k|3|El freni çekili olabilir ya da frende arıza var.|El frenini indir. Işık sönmezse sürme, güvenli yerde dur ve çekici çağır.
+direksiyon|Direksiyon|k|3|Direksiyon desteği çalışmıyor olabilir.|Direksiyon çok ağırlaşabilir. Güvenli yerde dur ve servisi ara. Işık sarıysa yavaşça servise git.
+aku|Akü şarjı|k|2|Akü şarj olmuyor, araba yolda durabilir.|Klima ve radyoyu kapat, en yakın servise git. Hararet ışığı da yanarsa veya direksiyon ağırlaşırsa hemen dur.
+airbag|Hava yastığı|k|2|Hava yastığı veya kemer gergisinde arıza var.|Kazada açılmayabilir. En kısa zamanda servise git.
+kemer|Emniyet kemeri|k|1|Birinin kemeri takılı değil.|Herkes kemerini taksın.
+kapi|Kapı açık|k|1|Kapı veya bagaj tam kapanmamış.|Güvenli yerde dur, hepsini kapat.
+motor|Motor arızası|s|2|Motor veya egzoz sisteminde arıza var.|Sürekli yanıyorsa yavaş kullan, yakında servise git. Yanıp sönüyorsa gazı kes, güvenli yerde dur ve servisi ara.
+lastik|Lastik basıncı|s|2|Bir lastiğin havası az.|Ani fren yapma. Güvenli yerde dur, lastiklere bak. Patlaksa sürme, değilse en yakın yerde hava bas.
+abs|ABS|s|2|ABS çalışmıyor. Normal fren tutar ama sert frende tekerlek kilitlenebilir.|Yavaş git, mesafeni artır, servise göster. Kırmızı fren ışığı da yanıyorsa hemen dur.
+esp|Kayma önleyici|s|2|Yanıp sönüyorsa araba kayıyor. Sürekli yanıyorsa sistem kapalı veya arızalı.|Yanıp sönüyorsa gazı azalt, yavaşla. Sürekli yanıyorsa dikkatli sür, servise göster.
+balata|Fren balatası|s|2|Fren balataları incelmiş.|Uzun yola çıkmadan servise git, balataları değiştirt.
+dpf|Partikül filtresi|s|2|Dizel araçta egzoz filtresi dolmuş.|Kullanım kitabına bak. Genelde bir süre sabit hızla uzun yol yapmak temizler. Işık sönmezse servise git.
+kizdirma|Kızdırma bujisi|s|1|Dizel motor çalışmaya hazırlanıyor.|Işık sönünce motoru çalıştır. Sürüşte yanıp sönüyorsa servise git.
+yakit|Yakıt az|s|1|Depoda az yakıt kaldı.|En yakın benzinliğe git.
+adblue|AdBlue az|s|1|Dizel araçta AdBlue sıvısı azalmış.|Yakında doldur. Biterse motor yeniden çalışmayabilir. Yakıt deposuna koyma.
+camsuyu|Cam suyu|s|1|Cam suyu azalmış.|Cam suyu ekle. Kışın donmayan türden al.
+buz|Buz uyarısı|s|1|Dışarısı soğuk, yol buzlu olabilir.|Yavaş git, mesafeni artır, ani fren yapma.
+arkasis|Arka sis farı|s|1|Arka sis farı açık.|Yoğun sis yoksa kapat, arkadakinin gözünü alır.
+onsis|Ön sis farı|y|0|Ön sis farı açık.|Sis yoksa kapatabilirsin.
+kisafar|Kısa far|y|0|Kısa farlar açık.|Bir şey yapman gerekmez.
+uzunfar|Uzun far|m|0|Uzun farlar açık.|Karşıdan araç gelince kapat.

@@ -1,0 +1,38 @@
+# başlık veya türkçe|ingilizce|almanca
+=Araba bozuldu
+Arabam bozuldu.|My car has broken down.|Mein Auto hat eine Panne.
+Çekici lazım.|I need a tow truck.|Ich brauche einen Abschleppwagen.
+Akü bitti, takviye yapabilir misiniz?|The battery is dead. Can you give me a jump start?|Die Batterie ist leer. Können Sie mir Starthilfe geben?
+Lastiğim patladı.|I have a flat tyre.|Ich habe eine Reifenpanne.
+Yakıtım bitti.|I have run out of fuel.|Ich habe keinen Kraftstoff mehr.
+Bana yardım edebilir misiniz?|Can you help me, please?|Können Sie mir bitte helfen?
+=Kaza ve acil durum
+Kaza oldu, lütfen ambulans çağırın.|There has been an accident. Please call an ambulance.|Es gab einen Unfall. Bitte rufen Sie einen Krankenwagen.
+Lütfen polisi arayın.|Please call the police.|Bitte rufen Sie die Polizei.
+Yaralı var.|Someone is injured.|Es gibt Verletzte.
+Yaralı yok.|Nobody is injured.|Es gibt keine Verletzten.
+Sigorta bilgilerinizi alabilir miyim?|May I have your insurance details?|Kann ich bitte Ihre Versicherungsdaten haben?
+Tercüman istiyorum.|I would like an interpreter.|Ich möchte einen Dolmetscher.
+=Serviste
+Arabanın menüsüne Türkçe yükleyebilir misiniz?|Can you install Turkish as the menu language of the car?|Können Sie Türkisch als Menüsprache im Auto installieren?
+Bu uyarı ışığı yandı.|This warning light came on.|Diese Warnleuchte ist angegangen.
+Arabadan garip bir ses geliyor.|The car is making a strange noise.|Das Auto macht ein seltsames Geräusch.
+Ne kadar tutar?|How much will it cost?|Wie viel kostet das?
+Bana sormadan tamir etmeyin lütfen.|Please do not repair anything without asking me first.|Bitte reparieren Sie nichts, ohne mich vorher zu fragen.
+Ne zaman hazır olur?|When will it be ready?|Wann ist es fertig?
+Bu garantiye giriyor mu?|Is this covered by the warranty?|Ist das durch die Garantie abgedeckt?
+Fatura alabilir miyim?|Can I have an invoice, please?|Kann ich bitte eine Rechnung haben?
+=Benzinlikte
+Depoyu doldurun lütfen. Benzin.|Fill it up with petrol, please.|Bitte volltanken, mit Benzin.
+Depoyu doldurun lütfen. Dizel.|Fill it up with diesel, please.|Bitte volltanken, mit Diesel.
+Lastiklere nerede hava basabilirim?|Where can I put air in the tyres?|Wo kann ich die Reifen aufpumpen?
+Tuvalet nerede?|Where is the toilet?|Wo ist die Toilette?
+Kartla ödeyebilir miyim?|Can I pay by card?|Kann ich mit Karte zahlen?
+Vinyet burada satılıyor mu?|Do you sell motorway vignettes here?|Verkaufen Sie hier Vignetten?
+=Yolda
+Türkçe konuşan biri var mı?|Does anyone here speak Turkish?|Spricht hier jemand Türkisch?
+İngilizce veya Almanca bilmiyorum.|I do not speak English or German.|Ich spreche kein Englisch oder Deutsch.
+Burada park edebilir miyim?|Can I park here?|Darf ich hier parken?
+Bu adrese nasıl giderim?|How do I get to this address?|Wie komme ich zu dieser Adresse?
+Haritada gösterebilir misiniz?|Can you show me on the map?|Können Sie es mir auf der Karte zeigen?
+Teşekkür ederim.|Thank you very much.|Vielen Dank.
