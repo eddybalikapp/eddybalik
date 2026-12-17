@@ -1,4 +1,4 @@
-package com.turkunyolu.app;
+package com.balikciyolu.app;
 
 import android.content.Context;
 import android.graphics.Bitmap;

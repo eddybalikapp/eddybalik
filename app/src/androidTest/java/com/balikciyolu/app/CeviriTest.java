@@ -1,4 +1,4 @@
-package com.turkunyolu.app;
+package com.balikciyolu.app;
 
 import static org.junit.Assert.*;
 
@@ -67,6 +67,7 @@ public class CeviriTest {
         k.edit().clear().commit();
         Yedek.yukle(k, m);
         assertTrue(k.getString("meralar", "").contains("Gizli"));
+        Yedek.yukle(k, m.replace("balikciYolu", "turkunYolu"));
         try { Yedek.yukle(k, "{\"baska\":1}"); fail(); } catch (org.json.JSONException e) { /* beklenen */ }
         assertTrue(k.getString("meralar", "").contains("Gizli"));
     }

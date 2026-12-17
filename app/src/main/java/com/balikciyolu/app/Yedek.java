@@ -1,4 +1,4 @@
-package com.turkunyolu.app;
+package com.balikciyolu.app;
 
 import android.app.Activity;
 import android.content.Context;
@@ -19,7 +19,7 @@ final class Yedek {
     private Yedek() {}
 
     static String metin(SharedPreferences k) throws JSONException {
-        JSONObject o = new JSONObject().put("turkunYolu", 1);
+        JSONObject o = new JSONObject().put("balikciYolu", 1);
         for (String a : ALAN) o.put(a, new JSONArray(k.getString(a, "[]")));
         return o.toString(1);
     }
@@ -27,7 +27,8 @@ final class Yedek {
     /** Dosya bozuksa hiçbir şeyi değiştirmeden hata verir. */
     static void yukle(SharedPreferences k, String metin) throws JSONException {
         JSONObject o = new JSONObject(metin);
-        if (o.getInt("turkunYolu") < 1) throw new JSONException("sürüm");
+        // "turkunYolu": uygulamanın eski adıyla alınmış yedekler de açılır.
+        if (!o.has("balikciYolu") && !o.has("turkunYolu")) throw new JSONException("yedek değil");
         JSONArray y = o.getJSONArray("yerler"), m = o.getJSONArray("meralar"), s = o.getJSONArray("son");
         for (int i = 0; i < y.length(); i++) { y.getJSONObject(i).getString("ad"); y.getJSONObject(i).getString("adres"); }
         for (int i = 0; i < m.length(); i++) { m.getJSONObject(i).getString("ad"); m.getJSONObject(i).getString("yer"); }

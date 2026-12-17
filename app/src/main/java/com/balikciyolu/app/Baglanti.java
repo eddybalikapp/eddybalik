@@ -1,4 +1,4 @@
-package com.turkunyolu.app;
+package com.balikciyolu.app;
 
 import android.net.Uri;
 

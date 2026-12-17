@@ -1,6 +1,6 @@
 """Sanal telefonda düğmelere basar, ekran görüntüsü alır."""
 import re, subprocess as sp, sys, time
-P = "com.turkunyolu.app.deneme"
+P = "com.balikciyolu.app.deneme"
 def adb(*a): return sp.run(["adb", *a], capture_output=True).stdout
 def resim(ad): open(f"cikti/{ad}.png", "wb").write(adb("exec-out", "screencap", "-p"))
 def dok():
@@ -18,7 +18,7 @@ def bas(yazi, son=False):
         time.sleep(1)
     resim("hata"); sys.exit(f"bulunamadi: {yazi}")
 def var(y): assert y in dok(), y; print("tamam:", y)
-adb("shell", "am", "start", "-W", "-n", P + "/com.turkunyolu.app.MainActivity"); time.sleep(4)
+adb("shell", "am", "start", "-W", "-n", P + "/com.balikciyolu.app.MainActivity"); time.sleep(4)
 bas("Eve git"); var("Evinin adresi")
 bas("Adres: sokak, numara, ilçe, il"); adb("shell", "input", "text", "Ankara%sKalesi"); time.sleep(1)
 bas("Kaydet") if "Kaydet" in dok() else bas("KAYDET"); time.sleep(3); var("Ankara Kalesi"); resim("ekran-1-yol")
@@ -30,8 +30,8 @@ bas("Anadolu Kavağı" if 'text="Anadolu Kavağı"' in dok() else re.findall(r't
 d = dok(); bas("Kapat" if 'text="Kapat"' in d else "KAPAT")
 bas("Yol tarifi", True); time.sleep(6); o = adb("shell", "dumpsys", "activity", "activities").decode()
 print([l.strip() for l in o.splitlines() if "ResumedActivity" in l][:1]); resim("mera-harita")
-adb("shell", "am", "start", "-W", "-n", P + "/com.turkunyolu.app.MainActivity"); time.sleep(3)
-adb("shell", "am", "start", "-W", "-a", "android.intent.action.SEND", "-t", "text/plain", "--es", "android.intent.extra.TEXT", "Galata", "-n", P + "/com.turkunyolu.app.MainActivity"); time.sleep(3); var('text="Galata"')
+adb("shell", "am", "start", "-W", "-n", P + "/com.balikciyolu.app.MainActivity"); time.sleep(3)
+adb("shell", "am", "start", "-W", "-a", "android.intent.action.SEND", "-t", "text/plain", "--es", "android.intent.extra.TEXT", "Galata", "-n", P + "/com.balikciyolu.app.MainActivity"); time.sleep(3); var('text="Galata"')
 bas("Çevir"); var("Arabam ne diyor?"); resim("ekran-2-cevir")
 bas("Işıklar"); resim("ekran-3-isiklar"); bas("Yağ basıncı"); var("HEMEN DUR"); resim("ekran-4-isik")
 d = dok(); bas("Anladım" if "Anladım" in d else "ANLADIM")
@@ -39,7 +39,7 @@ bas("Söyle"); resim("ekran-5-soyle"); bas("Çekici lazım."); var("Abschleppwag
 d = dok(); bas("Kapat" if "Kapat" in d else "KAPAT"); bas("Yol")
 bas("Eve git"); time.sleep(5); o = adb("shell", "dumpsys", "activity", "activities").decode()
 print([l.strip() for l in o.splitlines() if "ResumedActivity" in l][:2]); resim("harita")
-adb("shell", "am", "start", "-W", "-n", P + "/com.turkunyolu.app.MainActivity"); time.sleep(3)
+adb("shell", "am", "start", "-W", "-n", P + "/com.balikciyolu.app.MainActivity"); time.sleep(3)
 d = dok(); bas("Yol"); adb("shell", "input", "swipe", "540", "1900", "540", "300", "300"); adb("shell", "input", "swipe", "540", "1900", "540", "300", "300"); time.sleep(2); var("Geri yükle"); resim("ekran-11-yedek")
-bas("Yedekle"); time.sleep(4); print("yedek penceresi:", "turkun-yolu-yedek.json" in dok())
-adb("shell", "input", "keyevent", "KEYCODE_HOME"); time.sleep(2); adb("shell", "input", "swipe", "540", "1900", "540", "400", "250"); time.sleep(4); resim("ekran-12-simge"); print("simge adi:", "Türk'ün Yolu" in dok())
+bas("Yedekle"); time.sleep(4); print("yedek penceresi:", "balikci-yolu-yedek.json" in dok())
+adb("shell", "input", "keyevent", "KEYCODE_HOME"); time.sleep(2); adb("shell", "input", "swipe", "540", "1900", "540", "400", "250"); time.sleep(4); resim("ekran-12-simge"); print("simge adi:", "Balıkçı Yolu" in dok())

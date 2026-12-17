@@ -1,4 +1,4 @@
-package com.turkunyolu.app;
+package com.balikciyolu.app;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -93,7 +93,7 @@ final class YolEkrani extends Arayuz {
         kok.addView(yazi("Telefon değiştirirsen veya uygulamayı silersen adreslerin ve meraların kaybolmasın.", 15, Color.WHITE, false), genis(0, 10));
         LinearLayout yd = yatay();
         TextView al = dugme("Yedekle", KOYU, Color.WHITE, 17), ver = dugme("Geri yükle", KOYU, Color.WHITE, 17);
-        al.setOnClickListener(v -> dosya(new Intent(Intent.ACTION_CREATE_DOCUMENT).putExtra(Intent.EXTRA_TITLE, "turkun-yolu-yedek.json"), YEDEK));
+        al.setOnClickListener(v -> dosya(new Intent(Intent.ACTION_CREATE_DOCUMENT).putExtra(Intent.EXTRA_TITLE, "balikci-yolu-yedek.json"), YEDEK));
         ver.setOnClickListener(v -> new AlertDialog.Builder(a).setTitle("Geri yükle")
             .setMessage("Yedekteki adresler ve meralar, şu anki kayıtlarının yerine geçer.")
             .setPositiveButton("Dosyayı seç", (d, w) -> dosya(new Intent(Intent.ACTION_OPEN_DOCUMENT), YUKLE)).setNegativeButton("Vazgeç", null).show());
@@ -123,7 +123,7 @@ final class YolEkrani extends Arayuz {
             if (kod == YEDEK) { Yedek.yaz(a, u); bilgi("Yedek kaydedildi."); }
             else { Yedek.oku(a, u); bilgi("Kayıtların geri yüklendi."); a.recreate(); }
         } catch (IOException | JSONException | RuntimeException e) {
-            bilgi(kod == YEDEK ? "Yedek kaydedilemedi." : "Bu dosya Türk'ün Yolu yedeği değil. Kayıtların değişmedi.");
+            bilgi(kod == YEDEK ? "Yedek kaydedilemedi." : "Bu dosya Balıkçı Yolu yedeği değil. Kayıtların değişmedi.");
         }
     }
 

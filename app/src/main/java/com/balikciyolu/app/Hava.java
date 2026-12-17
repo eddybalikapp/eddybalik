@@ -1,4 +1,4 @@
-package com.turkunyolu.app;
+package com.balikciyolu.app;
 
 import android.os.SystemClock;
 import android.util.Log;
@@ -81,7 +81,7 @@ final class Hava {
         HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
         c.setConnectTimeout(6000);
         c.setReadTimeout(8000);
-        c.setRequestProperty("User-Agent", "TurkunYolu/3.0 (Android; com.turkunyolu.app)");
+        c.setRequestProperty("User-Agent", "BalikciYolu/3.0 (Android; com.balikciyolu.app)");
         int kod = c.getResponseCode();
         if (kod != 200) { c.disconnect(); throw new IOException("sunucu " + kod); }
         try (BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream(), StandardCharsets.UTF_8))) {

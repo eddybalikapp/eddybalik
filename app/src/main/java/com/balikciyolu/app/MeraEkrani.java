@@ -1,4 +1,4 @@
-package com.turkunyolu.app;
+package com.balikciyolu.app;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -149,7 +149,7 @@ final class MeraEkrani extends Arayuz {
                 // Harita sunucusu, hangi uygulamanın istediğini bilmek ister.
                 try {
                     HttpURLConnection c = (HttpURLConnection) new URL(r.getUrl().toString()).openConnection();
-                    c.setRequestProperty("User-Agent", "TurkunYolu/3.0 (Android; com.turkunyolu.app)");
+                    c.setRequestProperty("User-Agent", "BalikciYolu/3.0 (Android; com.balikciyolu.app)");
                     c.setConnectTimeout(10000);
                     c.setReadTimeout(15000);
                     if (c.getResponseCode() == 200) return new WebResourceResponse("image/png", null, c.getInputStream());

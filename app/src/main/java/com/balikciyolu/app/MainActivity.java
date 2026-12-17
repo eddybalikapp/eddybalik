@@ -1,4 +1,4 @@
-package com.turkunyolu.app;
+package com.balikciyolu.app;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -20,8 +20,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MainActivity extends Activity {
-    static final String EVE = "com.turkunyolu.app.EVE_GIT";
-    private static final String SEKME = "com.turkunyolu.app.SEKME_";
+    static final String EVE = "com.balikciyolu.app.EVE_GIT";
+    private static final String SEKME = "com.balikciyolu.app.SEKME_";
     private static final String[] AD = {"Yol", "Meralar", "Çevir", "Işıklar", "Söyle"};
     private static final int[] SIMGE = {R.drawable.t_yol, R.drawable.t_mera, R.drawable.t_cevir, R.drawable.t_isik, R.drawable.t_soyle};
 

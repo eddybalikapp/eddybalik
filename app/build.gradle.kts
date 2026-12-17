@@ -4,10 +4,10 @@ fun env(n: String, d: String = "") = System.getenv(n)?.takeIf { it.isNotBlank() 
 val surum = env("VERSION_CODE", "1").toInt()
 
 android {
-    namespace = "com.turkunyolu.app"
+    namespace = "com.balikciyolu.app"
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.turkunyolu.app"
+        applicationId = "com.balikciyolu.app"
         minSdk = 26
         targetSdk = 36
         versionCode = surum

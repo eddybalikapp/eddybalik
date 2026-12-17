@@ -1,4 +1,4 @@
-name: "Türk'ün Yolu derle"
+name: "Balıkçı Yolu derle"
 on:
   push:
     branches: [turkun-yolu]
@@ -21,8 +21,8 @@ jobs:
         run: |
           gradle --no-daemon :app:lintRelease :app:bundleRelease :app:assembleDebug :app:assembleDebugAndroidTest
           mkdir cikti
-          cp app/build/outputs/bundle/release/app-release.aab cikti/turkun-yolu-imzasiz.aab
-          cp app/build/outputs/apk/debug/app-debug.apk cikti/turkun-yolu-deneme.apk
+          cp app/build/outputs/bundle/release/app-release.aab cikti/balikci-yolu-imzasiz.aab
+          cp app/build/outputs/apk/debug/app-debug.apk cikti/balikci-yolu-deneme.apk
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -38,10 +38,10 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
             adb shell settings put global hide_error_dialogs 1
-            adb install -r -t cikti/turkun-yolu-deneme.apk
+            adb install -r -t cikti/balikci-yolu-deneme.apk
             adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
             adb logcat -c
-            adb shell am instrument -w com.turkunyolu.app.deneme.test/androidx.test.runner.AndroidJUnitRunner > cikti/test.txt || true
+            adb shell am instrument -w com.balikciyolu.app.deneme.test/androidx.test.runner.AndroidJUnitRunner > cikti/test.txt || true
             adb logcat -d -s CEVIRI:I AndroidRuntime:E > cikti/ceviri.txt
             python3 test/gezi.py > cikti/gezi.txt 2>&1 || true
             adb logcat -d AndroidRuntime:E '*:S' > cikti/hatalar.txt
