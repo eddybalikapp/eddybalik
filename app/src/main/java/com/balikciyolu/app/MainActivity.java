@@ -119,10 +119,10 @@ public class MainActivity extends Activity {
 
     private void gelen(Intent i) {
         String is = i == null || i.getAction() == null ? "" : i.getAction();
-        if (is.equals(EVE)) { sec(0); yol.eveGit(); }
+        if (is.equals(EVE)) { sec(0); sayfa[0].scrollTo(0, 0); yol.eveGit(); }
         else if (is.equals(SEKME + 1)) sec(1);
         else if (is.equals(SEKME + 2)) sec(2);
-        else if (is.equals(Intent.ACTION_SEND)) { sec(0); yol.paylasildi(i.getStringExtra(Intent.EXTRA_TEXT)); }
+        else if (is.equals(Intent.ACTION_SEND)) { sec(0); sayfa[0].scrollTo(0, 0); yol.paylasildi(i.getStringExtra(Intent.EXTRA_TEXT)); }
     }
 
     @Override
