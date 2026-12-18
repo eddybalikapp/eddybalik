@@ -1,0 +1,6 @@
+--------- beginning of main
+12-18 15:04:59.717  2572  2712 I CEVIRI  : Reifendruck zu niedrig => Lastik havası çok az [2]
+12-18 15:04:59.718  2572  2712 I CEVIRI  : Bitte öffnen Sie das Fenster => Lütfen pencereyi açın [0]
+12-18 15:05:00.788  2572  2712 I CEVIRI  : hava 9 C, güneyden 3, sert 13, yagmur 0, dalga 0.1, durum 0
+12-18 15:05:08.240  2572  2712 I CEVIRI  : Oil pressure too low => Yağ basıncı çok düşük [3]
+12-18 15:05:08.240  2572  2712 I CEVIRI  : Your trunk was left open overnight => Bagajınız gece boyunca açık bırakıldı [0]

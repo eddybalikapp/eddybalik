@@ -1,0 +1,8 @@
+
+com.balikciyolu.app.CeviriTest:........
+
+Time: 56.407
+
+OK (8 tests)
+
+

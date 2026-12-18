@@ -1,0 +1,18 @@
+tamam: Evinin adresi
+tamam: Ankara Kalesi
+tamam: Balık meraları
+harita penceresi: True
+tamam: Balıkçı Yolu Pro
+pro al sonrasi acik: False
+tamam: Pro açık
+hava kaydi: 
+hava: ['Hava uygun görünüyor']
+['topResumedActivity=ActivityRecord{e884187 u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity t10}']
+tamam: text="Galata"
+tamam: Arabam ne diyor?
+tamam: HEMEN DUR
+tamam: Abschleppwagen
+['topResumedActivity=ActivityRecord{e884187 u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity t10}', 'ResumedActivity: ActivityRecord{e884187 u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity t10}']
+tamam: Geri yükle
+yedek penceresi: True
+simge adi: True
