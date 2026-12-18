@@ -1,6 +1,6 @@
 # Balıkçı Yolu – Gizlilik Politikası
 
-Son güncelleme: 17 Aralık 2026
+Son güncelleme: 18 Aralık 2026
 
 - Balıkçı Yolu reklam göstermez ve hesap açmanı istemez.
 - Kaydettiğin adresler, kendi meraların ve son gidilen yerler yalnızca telefonunda saklanır. Uygulamayı silince onlar da silinir.
@@ -11,6 +11,7 @@ Son güncelleme: 17 Aralık 2026
 - Yedekle düğmesi, kayıtlarını senin seçtiğin yere bir dosya olarak yazar. Dosya bize gönderilmez.
 - İnternet izni yalnızca çeviri dosyası, harita ve hava durumu için kullanılır. Uygulama konum, kamera veya mikrofon izni istemez; fotoğrafı telefonunun kendi kamera uygulaması çeker.
 - Bir yere gitmek istediğinde o adres, seçtiğin harita uygulamasına (Google Haritalar veya Yandex Navigasyon) iletilir. Bundan sonra o uygulamanın gizlilik politikası geçerlidir.
+- Balıkçı Yolu Pro satın alımı Google Play üzerinden yapılır. Ödeme bilgilerini Google işler, bize gelmez. Uygulama yalnızca Pro'nun alınıp alınmadığını Google Play'e sorar.
 - Mikrofon düğmesi telefonundaki sesle yazma hizmetini, hazır cümleler telefonundaki konuşma sesini kullanır.
 
 İletişim: Uygulamanın Google Play sayfasındaki geliştirici e-posta adresinden ulaşabilirsin.

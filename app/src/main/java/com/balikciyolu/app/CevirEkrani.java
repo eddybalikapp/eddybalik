@@ -95,6 +95,7 @@ final class CevirEkrani extends Arayuz {
     private File foto() { return new File(new File(a.getCacheDir(), "foto"), "ekran.jpg"); }
 
     private void cek() {
+        if (!Pro.acik(a)) { Pro.teklif(a, "Ekran fotoğrafını çevirmek Pro'da. Aşağıdaki sözlük ücretsiz."); return; }
         File f = foto();
         f.getParentFile().mkdirs();
         f.delete();
@@ -105,6 +106,7 @@ final class CevirEkrani extends Arayuz {
     }
 
     private void sec() {
+        if (!Pro.acik(a)) { Pro.teklif(a, "Ekran fotoğrafını çevirmek Pro'da. Aşağıdaki sözlük ücretsiz."); return; }
         Intent i = new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE);
         try { a.startActivityForResult(i, GALERI); } catch (ActivityNotFoundException e) { bilgi("Telefonda galeri bulunamadı."); }
     }

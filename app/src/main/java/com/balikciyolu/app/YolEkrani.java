@@ -93,13 +93,14 @@ final class YolEkrani extends Arayuz {
         kok.addView(yazi("Telefon değiştirirsen veya uygulamayı silersen adreslerin ve meraların kaybolmasın.", 15, Color.WHITE, false), genis(0, 10));
         LinearLayout yd = yatay();
         TextView al = dugme("Yedekle", KOYU, Color.WHITE, 17), ver = dugme("Geri yükle", KOYU, Color.WHITE, 17);
-        al.setOnClickListener(v -> dosya(new Intent(Intent.ACTION_CREATE_DOCUMENT).putExtra(Intent.EXTRA_TITLE, "balikci-yolu-yedek.json"), YEDEK));
-        ver.setOnClickListener(v -> new AlertDialog.Builder(a).setTitle("Geri yükle")
+        al.setOnClickListener(v -> { if (!Pro.acik(a)) { Pro.teklif(a, "Yedekleme Pro'da."); return; } dosya(new Intent(Intent.ACTION_CREATE_DOCUMENT).putExtra(Intent.EXTRA_TITLE, "balikci-yolu-yedek.json"), YEDEK); });
+        ver.setOnClickListener(v -> { if (!Pro.acik(a)) { Pro.teklif(a, "Geri yükleme Pro'da."); return; } new AlertDialog.Builder(a).setTitle("Geri yükle")
             .setMessage("Yedekteki adresler ve meralar, şu anki kayıtlarının yerine geçer.")
-            .setPositiveButton("Dosyayı seç", (d, w) -> dosya(new Intent(Intent.ACTION_OPEN_DOCUMENT), YUKLE)).setNegativeButton("Vazgeç", null).show());
+            .setPositiveButton("Dosyayı seç", (d, w) -> dosya(new Intent(Intent.ACTION_OPEN_DOCUMENT), YUKLE)).setNegativeButton("Vazgeç", null).show(); });
         yd.addView(al, yarim(0));
         yd.addView(ver, yarim(8));
         kok.addView(yd, genis(0, 0));
+        kok.addView(Pro.kutu(a), genis(0, 0));
         ciz();
         return kok;
     }

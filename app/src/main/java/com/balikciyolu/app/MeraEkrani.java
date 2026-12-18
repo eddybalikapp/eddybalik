@@ -94,6 +94,7 @@ final class MeraEkrani extends Arayuz {
     private static final String[] DURUM = {"Hava uygun görünüyor", "Dikkatli ol", "Gitme, tehlikeli olabilir"};
 
     private void havaGoster(Mera m) {
+        if (!Pro.acik(a)) { Pro.teklif(a, m.ad + " için hava, rüzgâr ve dalga Pro'da."); return; }
         LinearLayout k = dikey();
         k.setPadding(dp(22), dp(8), dp(22), 0);
         double[] p = konum(m.yer);
@@ -225,6 +226,7 @@ final class MeraEkrani extends Arayuz {
 
     /** i = -1 yeni mera ekler. */
     private void duzenle(int i, String konum) {
+        if (i < 0 && !benim.isEmpty() && !Pro.acik(a)) { Pro.teklif(a, "Ücretsiz sürümde 1 kendi meran olabilir. Daha fazlası için Pro."); return; }
         Mera m = i >= 0 ? benim.get(i) : null;
         LinearLayout k = dikey();
         k.setPadding(dp(22), dp(10), dp(22), 0);

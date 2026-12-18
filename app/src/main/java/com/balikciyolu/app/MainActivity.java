@@ -38,6 +38,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         u = new Arayuz(this);
+        Pro.al(this);
         yol = new YolEkrani(this);
 
         LinearLayout kok = u.dikey();
@@ -138,6 +139,9 @@ public class MainActivity extends Activity {
         else if (kod == YolEkrani.YEDEK || kod == YolEkrani.YUKLE) { if (veri != null && veri.getData() != null) yol.yedek(kod, veri.getData()); }
         else { sec(2); cevir.geldi(kod, veri); }
     }
+
+    @Override
+    protected void onResume() { super.onResume(); Pro.al(this).yenile(); }
 
     @Override
     protected void onDestroy() {
