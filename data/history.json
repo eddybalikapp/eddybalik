@@ -919,8 +919,8 @@
 "home": "Amedspor",
 "away": "Göztepe",
 "pick": "1",
-"over25": 0.5992,
-"btts": 0.5704,
+"over25": 0.5991,
+"btts": 0.5703,
 "confidence": 58
 },
 "T1-2026-12-18-Kasimpasa-Fenerbahce": {
@@ -944,7 +944,7 @@
 "away": "Eyüpspor",
 "pick": "1",
 "over25": 0.4034,
-"btts": 0.3605,
+"btts": 0.3606,
 "confidence": 69
 },
 "T1-2026-12-19-Buyuksehyr-Erzurumspor": {
@@ -956,7 +956,7 @@
 "away": "Erzurumspor FK",
 "pick": "1",
 "over25": 0.5241,
-"btts": 0.4047,
+"btts": 0.4048,
 "confidence": 86
 },
 "T1-2026-12-19-Galatasaray-Alanyaspor": {
@@ -967,7 +967,7 @@
 "home": "Galatasaray",
 "away": "Alanyaspor",
 "pick": "1",
-"over25": 0.6628,
+"over25": 0.6627,
 "btts": 0.4567,
 "confidence": 100
 },
@@ -979,8 +979,8 @@
 "home": "Gençlerbirliği",
 "away": "Çorum FK",
 "pick": "1",
-"over25": 0.5169,
-"btts": 0.5507,
+"over25": 0.5168,
+"btts": 0.5506,
 "confidence": 30
 },
 "T1-2026-12-20-Samsunspor-Gaziantep": {
@@ -991,7 +991,7 @@
 "home": "Samsunspor",
 "away": "Gaziantep FK",
 "pick": "1",
-"over25": 0.5637,
+"over25": 0.5636,
 "btts": 0.5393,
 "confidence": 58
 },
@@ -1003,8 +1003,8 @@
 "home": "Beşiktaş",
 "away": "Çaykur Rizespor",
 "pick": "1",
-"over25": 0.6537,
-"btts": 0.5723,
+"over25": 0.6536,
+"btts": 0.5722,
 "confidence": 74
 },
 "T1-2026-12-21-Trabzonspor-Kocaelispor": {
@@ -1016,7 +1016,7 @@
 "away": "Kocaelispor",
 "pick": "1",
 "over25": 0.3467,
-"btts": 0.3403,
+"btts": 0.3404,
 "confidence": 59
 },
 "E0-2026-12-19-Brentford-Newcastle": {
@@ -1039,7 +1039,7 @@
 "home": "Bournemouth",
 "away": "Coventry",
 "pick": "1",
-"over25": 0.6584,
+"over25": 0.6582,
 "btts": 0.5172,
 "confidence": 89
 },
@@ -1052,7 +1052,7 @@
 "away": "Fulham",
 "pick": "1",
 "over25": 0.314,
-"btts": 0.3638,
+"btts": 0.3639,
 "confidence": 39
 },
 "E0-2026-12-19-Man_City-Hull": {
@@ -1063,8 +1063,8 @@
 "home": "Man City",
 "away": "Hull",
 "pick": "1",
-"over25": 0.4105,
-"btts": 0.4558,
+"over25": 0.4106,
+"btts": 0.4559,
 "confidence": 37
 },
 "E0-2026-12-19-Liverpool-Tottenham": {
@@ -1075,8 +1075,8 @@
 "home": "Liverpool",
 "away": "Tottenham",
 "pick": "1",
-"over25": 0.4037,
-"btts": 0.4309,
+"over25": 0.4038,
+"btts": 0.431,
 "confidence": 46
 },
 "E0-2026-12-20-Brighton-Ipswich": {
@@ -1087,7 +1087,7 @@
 "home": "Brighton",
 "away": "Ipswich",
 "pick": "1",
-"over25": 0.5837,
+"over25": 0.5836,
 "btts": 0.4182,
 "confidence": 94
 },
@@ -1111,7 +1111,7 @@
 "home": "Sunderland",
 "away": "Crystal Palace",
 "pick": "1",
-"over25": 0.4673,
+"over25": 0.4674,
 "btts": 0.5051,
 "confidence": 37
 },
@@ -1124,7 +1124,7 @@
 "away": "Man United",
 "pick": "1",
 "over25": 0.6037,
-"btts": 0.458,
+"btts": 0.4581,
 "confidence": 90
 },
 "E0-2026-12-21-Chelsea-Aston_Villa": {
@@ -1135,8 +1135,8 @@
 "home": "Chelsea",
 "away": "Aston Villa",
 "pick": "1",
-"over25": 0.7115,
-"btts": 0.7058,
+"over25": 0.7114,
+"btts": 0.7057,
 "confidence": 35
 },
 "SP1-2026-12-19-Sevilla-Santander": {
@@ -1147,8 +1147,8 @@
 "home": "Sevilla",
 "away": "Santander",
 "pick": "1",
-"over25": 0.6819,
-"btts": 0.6271,
+"over25": 0.6817,
+"btts": 0.627,
 "confidence": 65
 },
 "SP1-2026-12-19-Valencia-Espanol": {
@@ -1159,8 +1159,8 @@
 "home": "Valencia",
 "away": "Espanol",
 "pick": "1",
-"over25": 0.3035,
-"btts": 0.3845,
+"over25": 0.3036,
+"btts": 0.3846,
 "confidence": 22
 },
 "SP1-2026-12-19-Osasuna-Villarreal": {
@@ -1196,7 +1196,7 @@
 "away": "Malaga",
 "pick": "1",
 "over25": 0.5043,
-"btts": 0.4329,
+"btts": 0.433,
 "confidence": 75
 },
 "SP1-2026-12-20-Celta-Ath_Madrid": {
@@ -1209,7 +1209,7 @@
 "pick": "2",
 "over25": 0.4361,
 "btts": 0.5074,
-"confidence": 12
+"confidence": 11
 },
 "SP1-2026-12-20-Alaves-Elche": {
 "league": "SP1",
@@ -1231,8 +1231,8 @@
 "home": "Getafe",
 "away": "Levante",
 "pick": "X",
-"over25": 0.2853,
-"btts": 0.383,
+"over25": 0.2854,
+"btts": 0.3831,
 "confidence": 6
 },
 "SP1-2026-12-20-La_Coruna-Real_Madrid": {
@@ -1244,7 +1244,7 @@
 "away": "Real Madrid",
 "pick": "2",
 "over25": 0.4558,
-"btts": 0.4562,
+"btts": 0.4563,
 "confidence": 55
 },
 "SP1-2026-12-21-Ath_Bilbao-Betis": {
@@ -1267,8 +1267,8 @@
 "home": "Frosinone",
 "away": "Lazio",
 "pick": "1",
-"over25": 0.6932,
-"btts": 0.6846,
+"over25": 0.6931,
+"btts": 0.6844,
 "confidence": 22
 },
 "I1-2026-12-18-Lecce-Inter": {
@@ -1279,8 +1279,8 @@
 "home": "Lecce",
 "away": "Inter",
 "pick": "2",
-"over25": 0.6388,
-"btts": 0.5519,
+"over25": 0.6387,
+"btts": 0.552,
 "confidence": 75
 },
 "I1-2026-12-19-Sassuolo-Parma": {
@@ -1291,8 +1291,8 @@
 "home": "Sassuolo",
 "away": "Parma",
 "pick": "1",
-"over25": 0.3535,
-"btts": 0.3901,
+"over25": 0.3536,
+"btts": 0.3902,
 "confidence": 36
 },
 "I1-2026-12-19-Milan-Como": {
@@ -1315,7 +1315,7 @@
 "home": "Roma",
 "away": "Juventus",
 "pick": "1",
-"over25": 0.5388,
+"over25": 0.5387,
 "btts": 0.4966,
 "confidence": 64
 },
@@ -1328,7 +1328,7 @@
 "away": "Bologna",
 "pick": "2",
 "over25": 0.4207,
-"btts": 0.4691,
+"btts": 0.469,
 "confidence": 10
 },
 "I1-2026-12-20-Torino-Cagliari": {
@@ -1339,7 +1339,7 @@
 "home": "Torino",
 "away": "Cagliari",
 "pick": "1",
-"over25": 0.4063,
+"over25": 0.4064,
 "btts": 0.4286,
 "confidence": 42
 },
@@ -1376,7 +1376,7 @@
 "away": "Napoli",
 "pick": "1",
 "over25": 0.4378,
-"btts": 0.4803,
+"btts": 0.4802,
 "confidence": 20
 },
 "D1-2026-12-18-Bayern_Munich-Werder_Bremen": {
@@ -1411,7 +1411,7 @@
 "home": "Elversberg",
 "away": "Hamburg",
 "pick": "1",
-"over25": 0.6655,
+"over25": 0.6654,
 "btts": 0.5426,
 "confidence": 85
 },
@@ -1423,7 +1423,7 @@
 "home": "Leverkusen",
 "away": "Ein Frankfurt",
 "pick": "1",
-"over25": 0.7419,
+"over25": 0.7418,
 "btts": 0.5809,
 "confidence": 94
 },
@@ -1435,7 +1435,7 @@
 "home": "Mainz",
 "away": "FC Koln",
 "pick": "1",
-"over25": 0.5577,
+"over25": 0.5576,
 "btts": 0.5611,
 "confidence": 44
 },
@@ -1460,7 +1460,7 @@
 "away": "Stuttgart",
 "pick": "1",
 "over25": 0.5851,
-"btts": 0.5574,
+"btts": 0.5573,
 "confidence": 58
 },
 "D1-2026-12-20-Union_Berlin-Hoffenheim": {
@@ -1472,7 +1472,7 @@
 "away": "Hoffenheim",
 "pick": "1",
 "over25": 0.495,
-"btts": 0.5424,
+"btts": 0.5425,
 "confidence": 9
 },
 "D1-2026-12-20-Schalke_04-M'gladbach": {
@@ -1483,8 +1483,8 @@
 "home": "Schalke 04",
 "away": "M'gladbach",
 "pick": "1",
-"over25": 0.3114,
-"btts": 0.3852,
+"over25": 0.3116,
+"btts": 0.3854,
 "confidence": 18
 }
 }
