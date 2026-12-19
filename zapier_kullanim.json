@@ -1,303 +1,311 @@
 {
- "aciklama": "Zapier ücretsiz plan (ayda 100 işlem) kullanım kaydı; iki kanalın bütün görevleri her çağrıyı buraya yazar. 1-9 Aralık 2026 kullanımı kayıtlı değil; ay toplamı bu yüzden Aralık için eksik görünür.",
- "kayitlar": [
-  {
-   "tarih": "2026-12-10",
-   "kanal": "luferpalamut",
-   "gorev": "günlük (Perşembe)",
-   "islem": "gemini_tts",
-   "adet": 1
-  },
-  {
-   "tarih": "2026-12-10",
-   "kanal": "luferpalamut",
-   "gorev": "günlük (Perşembe)",
-   "islem": "drive_upload",
-   "adet": 1
-  },
-  {
-   "tarih": "2026-12-10",
-   "kanal": "luferpalamut",
-   "gorev": "günlük (Perşembe)",
-   "islem": "youtube_upload",
-   "adet": 1
-  },
-  {
-   "tarih": "2026-12-10",
-   "kanal": "eddybalik",
-   "gorev": "yeni tarz örnek",
-   "islem": "gemini_tts",
-   "adet": 1
-  },
-  {
-   "tarih": "2026-12-10",
-   "kanal": "eddybalik",
-   "gorev": "yeni tarz örnek",
-   "islem": "drive_upload",
-   "adet": 1
-  },
-  {
-   "tarih": "2026-12-11",
-   "kanal": "luferpalamut",
-   "gorev": "Eddy'nin Balık Okulu (sohbet)",
-   "islem": "gemini_tts",
-   "adet": 4
-  },
-  {
-   "tarih": "2026-12-11",
-   "kanal": "luferpalamut",
-   "gorev": "Eddy'nin Balık Okulu (sohbet)",
-   "islem": "drive_upload",
-   "adet": 4
-  },
-  {
-   "tarih": "2026-12-11",
-   "kanal": "luferpalamut",
-   "gorev": "Eddy'nin Balık Okulu (sohbet)",
-   "islem": "youtube_upload",
-   "adet": 3
-  },
-  {
-   "tarih": "2026-12-11",
-   "kanal": "eddybalik",
-   "gorev": "Eddy'nin Balık Okulu (sohbet)",
-   "islem": "gemini_tts",
-   "adet": 2
-  },
-  {
-   "tarih": "2026-12-11",
-   "kanal": "eddybalik",
-   "gorev": "Eddy'nin Balık Okulu (sohbet)",
-   "islem": "drive_upload",
-   "adet": 2
-  },
-  {
-   "tarih": "2026-12-11",
-   "kanal": "luferpalamut",
-   "gorev": "Günlük Shorts (Cuma fıkra)",
-   "islem": "gemini_tts",
-   "adet": 1
-  },
-  {
-   "tarih": "2026-12-11",
-   "kanal": "luferpalamut",
-   "gorev": "Günlük Shorts (Cuma fıkra)",
-   "islem": "drive_upload",
-   "adet": 1
-  },
-  {
-   "tarih": "2026-12-11",
-   "kanal": "luferpalamut",
-   "gorev": "Günlük Shorts (Cuma fıkra)",
-   "islem": "youtube_upload",
-   "adet": 1
-  },
-  {
-   "tarih": "2026-12-11",
-   "kanal": "eddybalik",
-   "gorev": "Levrek dersi (sohbet)",
-   "islem": "gemini_tts",
-   "adet": 2
-  },
-  {
-   "tarih": "2026-12-11",
-   "kanal": "eddybalik",
-   "gorev": "Levrek dersi (sohbet)",
-   "islem": "drive_upload",
-   "adet": 2
-  },
-  {
-   "tarih": "2026-12-12",
-   "kanal": "eddybalik",
-   "gorev": "İstavrit dersi (sohbet)",
-   "islem": "gemini_tts",
-   "adet": 2
-  },
-  {
-   "tarih": "2026-12-12",
-   "kanal": "eddybalik",
-   "gorev": "İstavrit dersi (sohbet)",
-   "islem": "drive_upload",
-   "adet": 2
-  },
-  {
-   "tarih": "2026-12-12",
-   "kanal": "eddybalik",
-   "gorev": "Kefal dersi (sohbet)",
-   "islem": "gemini_tts",
-   "adet": 2
-  },
-  {
-   "tarih": "2026-12-12",
-   "kanal": "eddybalik",
-   "gorev": "Kefal dersi (sohbet)",
-   "islem": "drive_upload",
-   "adet": 2
-  },
-  {
-   "tarih": "2026-12-12",
-   "kanal": "eddybalik",
-   "gorev": "Çipura dersi (sohbet)",
-   "islem": "gemini_tts",
-   "adet": 3
-  },
-  {
-   "tarih": "2026-12-12",
-   "kanal": "eddybalik",
-   "gorev": "Çipura dersi (sohbet)",
-   "islem": "drive_upload",
-   "adet": 2
-  },
-  {
-   "tarih": "2026-12-12",
-   "kanal": "luferpalamut",
-   "gorev": "cumartesi",
-   "islem": "gemini_tts",
-   "adet": 1
-  },
-  {
-   "tarih": "2026-12-12",
-   "kanal": "luferpalamut",
-   "gorev": "cumartesi",
-   "islem": "drive_upload",
-   "adet": 1
-  },
-  {
-   "tarih": "2026-12-12",
-   "kanal": "luferpalamut",
-   "gorev": "cumartesi",
-   "islem": "youtube_upload",
-   "adet": 1
-  },
-  {
-   "tarih": "2026-12-13",
-   "kanal": "eddybalik",
-   "gorev": "Pazar toplu üretim",
-   "islem": "gemini_tts",
-   "adet": 1
-  },
-  {
-   "tarih": "2026-12-13",
-   "kanal": "eddybalik",
-   "gorev": "Pazar toplu üretim",
-   "islem": "drive_upload",
-   "adet": 1
-  },
-  {
-   "tarih": "2026-12-13",
-   "kanal": "luferpalamut",
-   "gorev": "Pazar toplu üretim",
-   "islem": "gemini_tts",
-   "adet": 1
-  },
-  {
-   "tarih": "2026-12-13",
-   "kanal": "luferpalamut",
-   "gorev": "Pazar toplu üretim",
-   "islem": "drive_upload",
-   "adet": 1
-  },
-  {
-   "tarih": "2026-12-13",
-   "kanal": "luferpalamut",
-   "gorev": "Pazar kesit",
-   "islem": "youtube_upload",
-   "adet": 1
-  },
-  {
-   "tarih": "2026-12-13",
-   "kanal": "luferpalamut",
-   "gorev": "haftalık rapor",
-   "islem": "youtube_okuma",
-   "adet": 1
-  },
-  {
-   "tarih": "2026-12-14",
-   "kanal": "eddybalik",
-   "gorev": "sohbet: istavrit temizleme (Erdinç onayıyla eb_toplu bütçesinden)",
-   "islem": "gemini_tts",
-   "adet": 1,
-   "grup": "eb_toplu"
-  },
-  {
-   "tarih": "2026-12-14",
-   "kanal": "eddybalik",
-   "gorev": "sohbet: istavrit temizleme (Erdinç onayıyla eb_toplu bütçesinden)",
-   "islem": "drive_upload",
-   "adet": 1,
-   "grup": "eb_toplu"
-  },
-  {
-   "tarih": "2026-12-14",
-   "kanal": "luferpalamut",
-   "gorev": "günlük (Pazartesi) hazır video yükleme",
-   "islem": "youtube_upload",
-   "adet": 1,
-   "grup": "lp_yukleme"
-  },
-  {
-   "tarih": "2026-12-15",
-   "kanal": "luferpalamut",
-   "gorev": "günlük (Salı) hazır video yükleme",
-   "islem": "youtube_upload",
-   "adet": 1,
-   "grup": "lp_yukleme"
-  },
-  {
-   "tarih": "2026-12-16",
-   "kanal": "luferpalamut",
-   "gorev": "günlük (Çarşamba) tekli üretim; yedek aşımı Erdinç sohbette onayladı",
-   "islem": "gemini_tts",
-   "adet": 1,
-   "grup": "yedek"
-  },
-  {
-   "tarih": "2026-12-16",
-   "kanal": "luferpalamut",
-   "gorev": "günlük (Çarşamba) tekli üretim; yedek aşımı Erdinç sohbette onayladı",
-   "islem": "drive_upload",
-   "adet": 1,
-   "grup": "yedek"
-  },
-  {
-   "tarih": "2026-12-16",
-   "kanal": "luferpalamut",
-   "gorev": "günlük (Çarşamba) tekli üretim yükleme; Erdinç sohbette onayladı",
-   "islem": "youtube_upload",
-   "adet": 1,
-   "grup": "yedek"
-  },
-  {
-   "tarih": "2026-12-16",
-   "kanal": "luferpalamut",
-   "gorev": "sohbet: 19 Aralık Cumartesi bölümü üretimi (yedek aşımı Erdinç onayıyla)",
-   "islem": "gemini_tts",
-   "adet": 1,
-   "grup": "yedek"
-  },
-  {
-   "tarih": "2026-12-16",
-   "kanal": "luferpalamut",
-   "gorev": "sohbet: 19 Aralık Cumartesi bölümü üretimi (yedek aşımı Erdinç onayıyla)",
-   "islem": "drive_upload",
-   "adet": 1,
-   "grup": "yedek"
-  },
-  {
-   "tarih": "2026-12-17",
-   "kanal": "luferpalamut",
-   "gorev": "sohbet: iki şarkıyı çocuklara özel yapma (yedek aşımı Erdinç onayıyla)",
-   "islem": "youtube_okuma",
-   "adet": 1,
-   "grup": "yedek"
-  },
-  {
-   "tarih": "2026-12-17",
-   "kanal": "luferpalamut",
-   "gorev": "sohbet: iki şarkıyı çocuklara özel yapma (yedek aşımı Erdinç onayıyla)",
-   "islem": "youtube_guncelleme",
-   "adet": 2,
-   "grup": "yedek"
-  }
- ]
+  "aciklama": "Zapier ücretsiz plan (ayda 100 işlem) kullanım kaydı; iki kanalın bütün görevleri her çağrıyı buraya yazar. 1-9 Aralık 2026 kullanımı kayıtlı değil; ay toplamı bu yüzden Aralık için eksik görünür.",
+  "kayitlar": [
+    {
+      "tarih": "2026-12-10",
+      "kanal": "luferpalamut",
+      "gorev": "günlük (Perşembe)",
+      "islem": "gemini_tts",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-10",
+      "kanal": "luferpalamut",
+      "gorev": "günlük (Perşembe)",
+      "islem": "drive_upload",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-10",
+      "kanal": "luferpalamut",
+      "gorev": "günlük (Perşembe)",
+      "islem": "youtube_upload",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-10",
+      "kanal": "eddybalik",
+      "gorev": "yeni tarz örnek",
+      "islem": "gemini_tts",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-10",
+      "kanal": "eddybalik",
+      "gorev": "yeni tarz örnek",
+      "islem": "drive_upload",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-11",
+      "kanal": "luferpalamut",
+      "gorev": "Eddy'nin Balık Okulu (sohbet)",
+      "islem": "gemini_tts",
+      "adet": 4
+    },
+    {
+      "tarih": "2026-12-11",
+      "kanal": "luferpalamut",
+      "gorev": "Eddy'nin Balık Okulu (sohbet)",
+      "islem": "drive_upload",
+      "adet": 4
+    },
+    {
+      "tarih": "2026-12-11",
+      "kanal": "luferpalamut",
+      "gorev": "Eddy'nin Balık Okulu (sohbet)",
+      "islem": "youtube_upload",
+      "adet": 3
+    },
+    {
+      "tarih": "2026-12-11",
+      "kanal": "eddybalik",
+      "gorev": "Eddy'nin Balık Okulu (sohbet)",
+      "islem": "gemini_tts",
+      "adet": 2
+    },
+    {
+      "tarih": "2026-12-11",
+      "kanal": "eddybalik",
+      "gorev": "Eddy'nin Balık Okulu (sohbet)",
+      "islem": "drive_upload",
+      "adet": 2
+    },
+    {
+      "tarih": "2026-12-11",
+      "kanal": "luferpalamut",
+      "gorev": "Günlük Shorts (Cuma fıkra)",
+      "islem": "gemini_tts",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-11",
+      "kanal": "luferpalamut",
+      "gorev": "Günlük Shorts (Cuma fıkra)",
+      "islem": "drive_upload",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-11",
+      "kanal": "luferpalamut",
+      "gorev": "Günlük Shorts (Cuma fıkra)",
+      "islem": "youtube_upload",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-11",
+      "kanal": "eddybalik",
+      "gorev": "Levrek dersi (sohbet)",
+      "islem": "gemini_tts",
+      "adet": 2
+    },
+    {
+      "tarih": "2026-12-11",
+      "kanal": "eddybalik",
+      "gorev": "Levrek dersi (sohbet)",
+      "islem": "drive_upload",
+      "adet": 2
+    },
+    {
+      "tarih": "2026-12-12",
+      "kanal": "eddybalik",
+      "gorev": "İstavrit dersi (sohbet)",
+      "islem": "gemini_tts",
+      "adet": 2
+    },
+    {
+      "tarih": "2026-12-12",
+      "kanal": "eddybalik",
+      "gorev": "İstavrit dersi (sohbet)",
+      "islem": "drive_upload",
+      "adet": 2
+    },
+    {
+      "tarih": "2026-12-12",
+      "kanal": "eddybalik",
+      "gorev": "Kefal dersi (sohbet)",
+      "islem": "gemini_tts",
+      "adet": 2
+    },
+    {
+      "tarih": "2026-12-12",
+      "kanal": "eddybalik",
+      "gorev": "Kefal dersi (sohbet)",
+      "islem": "drive_upload",
+      "adet": 2
+    },
+    {
+      "tarih": "2026-12-12",
+      "kanal": "eddybalik",
+      "gorev": "Çipura dersi (sohbet)",
+      "islem": "gemini_tts",
+      "adet": 3
+    },
+    {
+      "tarih": "2026-12-12",
+      "kanal": "eddybalik",
+      "gorev": "Çipura dersi (sohbet)",
+      "islem": "drive_upload",
+      "adet": 2
+    },
+    {
+      "tarih": "2026-12-12",
+      "kanal": "luferpalamut",
+      "gorev": "cumartesi",
+      "islem": "gemini_tts",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-12",
+      "kanal": "luferpalamut",
+      "gorev": "cumartesi",
+      "islem": "drive_upload",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-12",
+      "kanal": "luferpalamut",
+      "gorev": "cumartesi",
+      "islem": "youtube_upload",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-13",
+      "kanal": "eddybalik",
+      "gorev": "Pazar toplu üretim",
+      "islem": "gemini_tts",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-13",
+      "kanal": "eddybalik",
+      "gorev": "Pazar toplu üretim",
+      "islem": "drive_upload",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-13",
+      "kanal": "luferpalamut",
+      "gorev": "Pazar toplu üretim",
+      "islem": "gemini_tts",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-13",
+      "kanal": "luferpalamut",
+      "gorev": "Pazar toplu üretim",
+      "islem": "drive_upload",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-13",
+      "kanal": "luferpalamut",
+      "gorev": "Pazar kesit",
+      "islem": "youtube_upload",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-13",
+      "kanal": "luferpalamut",
+      "gorev": "haftalık rapor",
+      "islem": "youtube_okuma",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-14",
+      "kanal": "eddybalik",
+      "gorev": "sohbet: istavrit temizleme (Erdinç onayıyla eb_toplu bütçesinden)",
+      "islem": "gemini_tts",
+      "adet": 1,
+      "grup": "eb_toplu"
+    },
+    {
+      "tarih": "2026-12-14",
+      "kanal": "eddybalik",
+      "gorev": "sohbet: istavrit temizleme (Erdinç onayıyla eb_toplu bütçesinden)",
+      "islem": "drive_upload",
+      "adet": 1,
+      "grup": "eb_toplu"
+    },
+    {
+      "tarih": "2026-12-14",
+      "kanal": "luferpalamut",
+      "gorev": "günlük (Pazartesi) hazır video yükleme",
+      "islem": "youtube_upload",
+      "adet": 1,
+      "grup": "lp_yukleme"
+    },
+    {
+      "tarih": "2026-12-15",
+      "kanal": "luferpalamut",
+      "gorev": "günlük (Salı) hazır video yükleme",
+      "islem": "youtube_upload",
+      "adet": 1,
+      "grup": "lp_yukleme"
+    },
+    {
+      "tarih": "2026-12-16",
+      "kanal": "luferpalamut",
+      "gorev": "günlük (Çarşamba) tekli üretim; yedek aşımı Erdinç sohbette onayladı",
+      "islem": "gemini_tts",
+      "adet": 1,
+      "grup": "yedek"
+    },
+    {
+      "tarih": "2026-12-16",
+      "kanal": "luferpalamut",
+      "gorev": "günlük (Çarşamba) tekli üretim; yedek aşımı Erdinç sohbette onayladı",
+      "islem": "drive_upload",
+      "adet": 1,
+      "grup": "yedek"
+    },
+    {
+      "tarih": "2026-12-16",
+      "kanal": "luferpalamut",
+      "gorev": "günlük (Çarşamba) tekli üretim yükleme; Erdinç sohbette onayladı",
+      "islem": "youtube_upload",
+      "adet": 1,
+      "grup": "yedek"
+    },
+    {
+      "tarih": "2026-12-16",
+      "kanal": "luferpalamut",
+      "gorev": "sohbet: 19 Aralık Cumartesi bölümü üretimi (yedek aşımı Erdinç onayıyla)",
+      "islem": "gemini_tts",
+      "adet": 1,
+      "grup": "yedek"
+    },
+    {
+      "tarih": "2026-12-16",
+      "kanal": "luferpalamut",
+      "gorev": "sohbet: 19 Aralık Cumartesi bölümü üretimi (yedek aşımı Erdinç onayıyla)",
+      "islem": "drive_upload",
+      "adet": 1,
+      "grup": "yedek"
+    },
+    {
+      "tarih": "2026-12-17",
+      "kanal": "luferpalamut",
+      "gorev": "sohbet: iki şarkıyı çocuklara özel yapma (yedek aşımı Erdinç onayıyla)",
+      "islem": "youtube_okuma",
+      "adet": 1,
+      "grup": "yedek"
+    },
+    {
+      "tarih": "2026-12-17",
+      "kanal": "luferpalamut",
+      "gorev": "sohbet: iki şarkıyı çocuklara özel yapma (yedek aşımı Erdinç onayıyla)",
+      "islem": "youtube_guncelleme",
+      "adet": 2,
+      "grup": "yedek"
+    },
+    {
+      "tarih": "2026-12-19",
+      "kanal": "luferpalamut",
+      "gorev": "Cumartesi hazır video yükleme",
+      "islem": "youtube_upload",
+      "adet": 1,
+      "grup": "lp_yukleme"
+    }
+  ]
 }
