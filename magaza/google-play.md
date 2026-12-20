@@ -66,7 +66,7 @@ Kan yok, korku yok, gerçek parayla satın alma yok, hesap açmak yok. Oyun inte
    - **Geçiş (Interstitial):** adı "Bölüm arası". Google'ın çocuk oyunu kuralı reklamın 5 saniyede kapatılabilmesini istiyor, bu yüzden bu birimde yalnızca resimli/yazılı reklama izin ver, videoyu kapat.
 4. Çıkan üç kimliği (uygulama kimliği **~** işaretli olan ve iki birim kimliği **/** işaretli olan) bana gönder. Kodda yerlerine yazıp yeni dosya derlerim.
 
-O zamana kadar oyunda Google'ın **deneme reklamları** var. Deneme reklamı para kazandırmaz, ama kapalı testte kullanmak doğrudur.
+Gerçek kimlikler 20 Aralık 2026'da oyuna eklendi. Kendi reklamlarına asla dokunma: AdMob hesabını kapatabilir.
 
 ## App Store (iPhone)
 

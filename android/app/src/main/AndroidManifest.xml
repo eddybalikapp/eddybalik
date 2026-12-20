@@ -30,7 +30,7 @@
         <!-- AdMob uygulama kimliği: src/reklam-kimlik.js ile aynı olmalı -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-9860366832171541~4470186759" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
