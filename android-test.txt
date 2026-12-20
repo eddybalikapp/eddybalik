@@ -1,0 +1,3 @@
+Error: oyun sayfası bulunamadı: com.eddybalik.zombi,com.google.android.googlequicksearchbox:search
+    at ac (/home/runner/work/eddybalik/eddybalik/test/android.cjs:16:11)
+    at async /home/runner/work/eddybalik/eddybalik/test/android.cjs:19:11
