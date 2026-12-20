@@ -306,6 +306,20 @@
       "islem": "youtube_upload",
       "adet": 1,
       "grup": "lp_yukleme"
+    },
+    {
+      "tarih": "2026-12-20",
+      "kanal": "eddybalik",
+      "gorev": "Pazar toplu üretim",
+      "islem": "gemini_tts",
+      "adet": 1
+    },
+    {
+      "tarih": "2026-12-20",
+      "kanal": "eddybalik",
+      "gorev": "Pazar toplu üretim",
+      "islem": "drive_upload",
+      "adet": 1
     }
   ]
 }

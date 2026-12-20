@@ -382,7 +382,7 @@ if __name__ == "__main__":
     T, t = [], 0.15
     for i, du in enumerate(durs):
         T.append((t, du)); t += du + (0.9 if i == 0 else 0.25)  # kancadan sonra düşünme molası (geri sayım)
-    END = 3.4; ses_son = t; total = t + END
+    END = spec.get("bitis_sn", 3.4); ses_son = t; total = t + END
     print(f"toplam {total:.1f} sn")
 
     def frame(tt):
