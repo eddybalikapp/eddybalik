@@ -1,0 +1,82 @@
+name: Zombi oyunu derle
+on:
+  push:
+    branches: [zombi-oyunu]
+    paths: ["src/**", "www/**", "android/**", "ios/**", "test/**", "package*.json", "capacitor.config.json", ".github/workflows/zombi-oyunu.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  SURUM_KODU: ${{ github.run_number }}
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - run: npm ci && npm run hazirla
+      - name: Oyun kurallarını ve ekranları dene
+        run: mkdir -p cikti && (node test/mantik.js && node test/ekran.js cikti/ekran) 2>&1 | tee cikti/mantik-test.txt
+      - name: Derle
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew --no-daemon bundleRelease assembleDebug
+      - run: cp android/app/build/outputs/bundle/release/app-release.aab cikti/zombi-imzasiz.aab && cp android/app/build/outputs/apk/debug/app-debug.apk cikti/zombi-deneme.apk
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: npm i --no-save playwright@1.56.0
+        env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" }
+      - name: Emülatörde dene
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            adb shell settings put global hide_error_dialogs 1
+            adb install -r cikti/zombi-deneme.apk
+            node test/android.js > cikti/android-test.txt 2>&1 || (cat cikti/android-test.txt; adb logcat -d -t 1500 > cikti/logcat.txt; exit 1)
+            cat cikti/android-test.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android, path: cikti }
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci && npm run hazirla
+      - name: Derle
+        run: |
+          set -o pipefail; mkdir -p cikti; xcodebuild -version | tee cikti/ios-derleme.txt
+          sed -i '' "s/CURRENT_PROJECT_VERSION = 1;/CURRENT_PROJECT_VERSION = $SURUM_KODU;/" ios/App/App.xcodeproj/project.pbxproj
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tail -40 | tee -a cikti/ios-derleme.txt
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -derivedDataPath /tmp/dd2 CODE_SIGNING_ALLOWED=NO build 2>&1 | tail -15 | tee -a cikti/ios-derleme.txt
+      - name: Simülatörde aç
+        continue-on-error: true
+        run: bash test/ios.sh /tmp/dd/Build/Products/Release-iphonesimulator/App.app 2>&1 | tee cikti/ios-test.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: ios, path: cikti }
+  cikti:
+    needs: [android, ios]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: |
+          cd out && ls -la && git init -q -b zombi-oyunu-cikti
+          git config user.name "zombi-bot" && git config user.email "zombi-bot@users.noreply.github.com"
+          git add . && git commit -qm "Derleme ${{ github.run_number }} (${{ github.sha }})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" zombi-oyunu-cikti

@@ -1,0 +1,21 @@
+{
+  "appId": "com.eddybalik.zombi",
+  "appName": "Eddy Zombi",
+  "webDir": "www",
+  "backgroundColor": "#7ccdfc",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "hidden": true
+    }
+  },
+  "ios": {
+    "includePlugins": [
+      "@capacitor/app",
+      "@capacitor/preferences"
+    ]
+  }
+}
