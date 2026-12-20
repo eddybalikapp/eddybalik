@@ -336,6 +336,13 @@
    "islem": "drive_upload",
    "adet": 1,
    "grup": "lp_toplu"
+  },
+  {
+   "tarih": "2026-12-20",
+   "kanal": "luferpalamut",
+   "gorev": "haftalık rapor",
+   "islem": "youtube_okuma",
+   "adet": 1
   }
  ]
 }
