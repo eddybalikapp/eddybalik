@@ -1,0 +1,87 @@
+{
+ "slug": "fikra-15-karabatak-hediye",
+ "baslik": "Karabatak'ın Hediyesi",
+ "not": "Toplu üretim 2026-12-20 (yayın 26 Aralık Cumartesi; gündem: yılbaşı hediyeleri ve yeni yıl sözleri). Ders: hediyenin güzeli düşünülüp verilenidir. Açılış panik değil, şüpheli hediye; son replik 'bi hediye daha' ile başa bağlanır.",
+ "satirlar": [
+  {
+   "kim": "karabatak",
+   "soz": "Balukçuklar, hediye getirdum! Bu yıl iyi kuş olacağum!"
+  },
+  {
+   "kim": "palamut",
+   "soz": "Uy, parlak paket! Hayde açalum, açalum!"
+  },
+  {
+   "kim": "lufer",
+   "soz": "Dur ula! Kemal'un paketinden tuzak çıkar!"
+  },
+  {
+   "kim": "palamut",
+   "soz": "Tuzak değil, kazak çıktı! Kendi örmiş!"
+  },
+  {
+   "kim": "lufer",
+   "soz": "Ama Kemal, bizum kolumuz yok ki!"
+  },
+  {
+   "kim": "palamut",
+   "soz": "Olsun! Hediyenun güzeli, düşünülüp verilenidur!",
+   "olay": "rahat"
+  },
+  {
+   "kim": "karabatak",
+   "soz": "Sağolun! Kazak benum olsun... Durun, bi hediye daha getirdum!"
+  }
+ ],
+ "kadro": {
+  "karabatak": [
+   760,
+   760,
+   -1,
+   0.95
+  ],
+  "palamut": [
+   290,
+   1060,
+   1,
+   0.82
+  ],
+  "lufer": [
+   740,
+   1400,
+   -1,
+   0.82
+  ]
+ },
+ "kart_kadro": [
+  [
+   "karabatak",
+   540,
+   900,
+   0.95,
+   1
+  ],
+  [
+   "palamut",
+   300,
+   1320,
+   0.78,
+   1
+  ],
+  [
+   "lufer",
+   790,
+   1360,
+   0.78,
+   -1
+  ]
+ ],
+ "bitis": {
+  "ust": "Hediyenun güzeli",
+  "alt": "düşünülüp verilenidur!",
+  "kim": "karabatak",
+  "soru": "Paketi açar miydun, kaçar miydun?"
+ },
+ "alt_baslik": "Lüfer ile Palamut",
+ "bicim": "dikey kısa (kisa_bolum.py)"
+}
