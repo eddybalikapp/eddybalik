@@ -6,6 +6,10 @@ Kullanım:
   --sahte : ses yerine harf*0.065 sn sessizlik (taslak kontrolü için).
 Spec: {slug, etiket ("DOĞRU MU, YANLIŞ MI?"), secenekler ["DOĞRU","YANLIŞ"], cevap "YANLIŞ",
        satirlar [{soz, ikon}], outro_ust, outro_alt}
+foto (22 Aralık 2026, KURALLAR 2c): satıra "foto": "<tools/assets/foto/ dosyası>" yazılırsa ikon yerine
+  ortada gerçek fotoğraf kartı (yavaş yakınlaşma, alt köşede kredi); "deger" varsa fotoğrafın altında sarı etiket.
+  Spec 'fotograflar' listesindeki "dosya: yazar, lisans, ..." satırından kredi alınır. Satır 0'da foto varsa
+  seçenek düğmeleri kartın altına iner (ilk karede fotoğraf + soru).
 ikon: makara, makara_sik, kopan, igne_cikan, yuzde (deger), el_cek, yazi (deger; "\\n" ile 2 satır), balik (deger), dogru (deger), yanlis (deger), soru
 Satır 0 = kanca (iddia + soru, seçenek düğmeleri), satır 1 = cevap damgası.
 """
@@ -273,6 +277,38 @@ def ikon(img, d, kind, t, k, val=None):
         d.text((x, y), "?", font=F(int(300 * s)), fill=WHITE, anchor="mm", stroke_width=10, stroke_fill=INK)
 
 
+_FOTO = {}
+
+
+def foto_kart(img, spec, s, t0, k):
+    """Gerçek fotoğraf kartı: 960x540 kutuya sığdırılır (y 520-1060), hafif yakınlaşma."""
+    ad = s["foto"]
+    if ad not in _FOTO: _FOTO[ad] = Image.open(os.path.join(HERE, "assets", "foto", ad)).convert("RGB")
+    ph = _FOTO[ad]; BW, BH, cy = 960, 540, 790
+    z = 1.0 + 0.06 * ease(k)
+    sc = min(BW / ph.width, BH / ph.height); w, h = int(ph.width * sc), int(ph.height * sc)
+    cw, ch = int(w / z), int(h / z); ox, oy = (ph.width - ph.width / z) / 2, (ph.height - ph.height / z) / 2
+    crop = ph.crop((int(ox), int(oy), int(ox + ph.width / z), int(oy + ph.height / z))).resize((w, h), Image.LANCZOS)
+    x0, y0 = (W - w) // 2, cy - h // 2
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([x0 - 12, y0 - 12, x0 + w + 12, y0 + h + 12], 30, fill=WHITE, outline=INK, width=6)
+    m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w, h], 22, fill=255)
+    img.paste(crop, (x0, y0), m); d = ImageDraw.Draw(img)
+    kr = next((f.split(":", 1)[1].split(", commons")[0].strip() for f in spec.get("fotograflar", []) if f.startswith(ad + ":")), "")
+    if kr:
+        f = F(24, "SemiBold"); tw = d.textlength("Foto: " + kr, font=f)
+        d.rounded_rectangle([x0 + w - tw - 30, y0 + h - 44, x0 + w - 6, y0 + h - 6], 14, fill=(0, 0, 0))
+        d.text((x0 + w - tw - 18, y0 + h - 40), "Foto: " + kr, font=f, fill=WHITE)
+    if s.get("deger"):
+        lines = s["deger"].split("\n"); sc2 = pop(k * 3); f1, f2 = F(int(72 * sc2)), F(int(46 * sc2), "ExtraBold")
+        ww = max(d.textlength(lines[0], font=f1), d.textlength(lines[1], font=f2) if len(lines) > 1 else 0)
+        yb = y0 + h + 40; hh = 100 + (60 if len(lines) > 1 else 0)
+        d.rounded_rectangle([760 - ww / 2 - 36, yb, 760 + ww / 2 + 36, yb + hh], 30, fill=YEL, outline=INK, width=7)
+        d.text((760, yb + 52), lines[0], font=f1, fill=INK, anchor="mm")
+        if len(lines) > 1: d.text((760, yb + 120), lines[1], font=f2, fill=INK, anchor="mm")
+    return d
+
+
 def kutu_yazi(d, cx, y, text, font, fill, bg, pad=26, r=28):
     w = d.textlength(text, font=font); h = font.size
     d.rounded_rectangle([cx - w / 2 - pad, y - h / 2 - pad * .7, cx + w / 2 + pad, y + h / 2 + pad * .7], r, fill=bg)
@@ -372,14 +408,15 @@ if __name__ == "__main__":
         sponsor_pill(d, 168)
         s = S[cur] if cur is not None else S[0]; st, du = T[cur] if cur is not None else T[0]
         k = (tt - st) / max(du, 0.1)
-        ikon(img, d, s.get("ikon", "soru"), tt, k, s.get("deger"))
+        if s.get("foto"): d = foto_kart(img, spec, s, tt, k)
+        else: ikon(img, d, s.get("ikon", "soru"), tt, k, s.get("deger"))
         # kanca: seçenek düğmeleri + geri sayım
         if cur == 0:
             show = ease((tt - st - du * 0.55) / 0.3)
             if show > 0:
                 for n, (lab, col) in enumerate(zip(spec["secenekler"], (GREEN, RED))):
                     cx = 300 + n * 480; sc = pop((tt - st - du * 0.55) / 0.3)
-                    f = F(int(66 * sc)); kutu_yazi(d, cx, 720, lab, f, WHITE, col, pad=34)
+                    f = F(int(66 * sc)); kutu_yazi(d, cx, 1045 if S[0].get("foto") else 720, lab, f, WHITE, col, pad=34)
             if tt > st + du:
                 n = 3 - int((tt - st - du) / 0.3); d.text((540, 960), str(max(1, n)), font=F(220), fill=WHITE, anchor="mm", stroke_width=12, stroke_fill=INK)
         if cur == 1 and tt - st < 1.6:  # cevap damgası
