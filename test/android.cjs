@@ -19,14 +19,19 @@ const ok = (k, m) => { console.log(k ? 'TAMAM' : 'BASARISIZ', m); if (!k) proces
   let p = await ac();
   await p.waitForFunction(() => window.__oyun && window.__oyun.ekran === 'menu');
   const ek = await p.evaluate(() => window.__ekran());
-  const dokun = async (vx, vy) => { const x = Math.round((vx * ek.olcek + ek.ox) / ek.oran * ek.dpr), y = Math.round((vy * ek.olcek + ek.oy) / ek.oran * ek.dpr); sh(`input tap ${x} ${y}`); };
+  // WebView ekranın en üstünde değilse aradaki boşluğu hesaba kat
+  const ekranY = +sh('wm size').match(/(\d+)x(\d+)/)[2];
+  const ust = Math.max(0, Math.round(ekranY - ek.yukseklik * ek.dpr) - (ek.altBosluk || 0));
+  console.log('ekran', JSON.stringify(ek), 'üst boşluk', ust);
+  const dokun = async (vx, vy) => { const x = Math.round((vx * ek.olcek + ek.ox) / ek.oran * ek.dpr), y = ust + Math.round((vy * ek.olcek + ek.oy) / ek.oran * ek.dpr); sh(`input tap ${x} ${y}`); };
+  const bekleEkran = async (ad, sn = 6) => { for (let i = 0; i < sn * 4; i++) { if (await ekran() === ad) return true; await bekle(250); } return false; };
   const ekran = () => p.evaluate(() => window.__oyun.ekran);
   // düğme yerleri sabit (src/ekranlar.js)
   const D = { oyna: [200, 447], anladim: [200, 642], bolum1: [92, 552], sonraki: [200, 500], ikikat: [200, 573], bolumler: [200, 638] };
   await bekle(1500); cek('1-menu');
-  await dokun(...D.oyna); await bekle(1200); ok(await ekran() === 'bilgi', 'Oyna düğmesi gerçek dokunuşla çalışıyor'); cek('2-nasil');
-  await dokun(...D.anladim); await bekle(1200); ok(await ekran() === 'harita', 'bölüm haritası açıldı'); cek('3-harita');
-  await dokun(...D.bolum1); await bekle(1200); ok(await ekran() === 'oyun', '1. bölüm başladı');
+  await dokun(...D.oyna); ok(await bekleEkran('bilgi'), 'Oyna düğmesi gerçek dokunuşla çalışıyor'); cek('2-nasil');
+  await dokun(...D.anladim); ok(await bekleEkran('harita'), 'bölüm haritası açıldı'); cek('3-harita');
+  await dokun(...D.bolum1); ok(await bekleEkran('oyun'), '1. bölüm başladı');
   let resim = false;
   for (let i = 0; i < 400 && (await ekran()) === 'oyun'; i++) {
     const h = await p.evaluate(() => { const o = window.__oyun.o; const z = [...o.zombiler].sort((a, b) => b.y - a.y)[0]; return z ? { x: z.x, y: z.y + z.hiz * 0.35 } : null; });
@@ -52,8 +57,8 @@ const ok = (k, m) => { console.log(k ? 'TAMAM' : 'BASARISIZ', m); if (!k) proces
   await p.evaluate(() => window.__oyun.ekran === 'son' || true);
   const n2 = await p.evaluate(() => window.__oyun.k.acik); ok(n2 >= 2, '2. bölüm açıldı');
   await p.evaluate(() => { const u = window.__oyun; u.ekran = 'harita'; }); await bekle(500);
-  await dokun(200, 510); await bekle(1500); ok(await ekran() === 'oyun', '2. bölüm haritadan başladı');
-  sh('input keyevent 4'); await bekle(1200); ok(await ekran() === 'duraklat', 'telefonun geri tuşu oyunu duraklatıyor'); cek('9-mola');
+  await dokun(200, 510); ok(await bekleEkran('oyun'), '2. bölüm haritadan başladı');
+  sh('input keyevent 4'); ok(await bekleEkran('duraklat'), 'telefonun geri tuşu oyunu duraklatıyor'); cek('9-mola');
   // yeniden açılınca kayıt duruyor
   sh(`am force-stop ${PKG}`); await d.close().catch(() => { }); await bekle(1500);
   p = await ac(); await p.waitForFunction(() => window.__oyun);

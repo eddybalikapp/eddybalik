@@ -57,7 +57,7 @@ async function basla() {
   const kayit = await kayitOku();
   u = E.yeniUygulama(kayit, { kaydet, ses: { cal }, reklam, simdi: () => Date.now() });
   window.__oyun = u; // denemeler için
-  window.__ekran = () => ({ olcek, ox, oy, oran, dpr: window.devicePixelRatio || 1 });
+  window.__ekran = () => ({ olcek, ox, oy, oran, dpr: window.devicePixelRatio || 1, yukseklik: innerHeight });
   document.getElementById('yukleniyor').remove();
   dongu(performance.now());
   if (Capacitor.isNativePlatform()) {
