@@ -342,5 +342,44 @@
       "not": "2026-12-03 stok olarak üretildi (yeni sesle)",
       "atlanma_nedeni": "Erdinç 10 Aralık 2026: yeni tarza (sesli, karakterli) geçildi; eski tarz videolar yayınlanmaz. Konu yeni tarzda yeniden üretilebilir."
     }
+  ],
+  "taslaklar": [
+    {
+      "tarih": "2026-12-27",
+      "onay": "Erdinç 20 Aralık 2026'da bu taslağın 27 Aralık Pazar videosu olarak sıraya eklenmesini onayladı.",
+      "konu": "Balık nasıl geri bırakılır (küçük balığı doğru bırakmak; 25 Aralık istavrit boyu videosunun devamı)",
+      "format": "BU HATAYI YAPIYOR MUSUN?",
+      "secenekler": [
+        "EVET",
+        "HAYIR"
+      ],
+      "cevap": "HATA",
+      "title": "Balık Nasıl Geri Bırakılır? 🎣 #shorts",
+      "kaynak": "NOAA Fisheries, Catch and Release Fishing Best Practices: https://www.fisheries.noaa.gov/national/resources-fishing/catch-and-release-fishing-best-practices (ıslak elle ve az tut; iğneyi mümkünse suda çıkar; havada 60 sn'den az; yutulan iğnede misinayı iğneye en yakın yerden kes; göz ve solungaca dokunma)",
+      "satirlar_taslak": [
+        "Küçük balığı geri bırakırken kuru elle mi tutuyorsun? Evet mi, hayır mı?",
+        "Hata! Balığı yalnızca ıslak elle ve olabildiğince az tut.",
+        "İğneyi mümkünse balık suyun içindeyken çıkar, onu bir dakikadan fazla havada tutma.",
+        "İğneyi yutmuşsa zorla çekme, misinayı iğneye en yakın yerden kes.",
+        "Gözüne ve solungacına dokunma, sonra yavaşça suya bırak. Kaydet!",
+        "Sen balığı eline alırken elini ıslatıyor musun: evet mi, hayır mı? Yorumlara yaz!"
+      ],
+      "fotograf_notu": "KURALLAR 2c: en az 3 gerçek fotoğraf (balık bırakma, ıslak elle tutma, iğne çıkarma), Wikimedia Commons CC0/PD/CC BY; kredileri açıklamadaki yer tutucuya yaz.",
+      "description": "🔔 Abone olup destekleyin! Yeni balıkçılık ipuçları ve düğüm videoları: @eddybalik\n📱 Eddy Balık uygulamasını dene (tahmin ve av günlüğü): https://www.eddybalik.com\n🧪 Eddy Balık Android uygulamasının test kullanıcısı ol, Google Play'e çıkmasına destek ol: https://play.google.com/apps/testing/com.eddybalik.gunluk\n\nKüçük balığı kuru elle tutup havada bekletirsen, denize bıraksan bile yaşamayabilir. Elini ıslat, iğneyi mümkünse suyun içinde çıkar, balığı bir dakikadan fazla sudan dışarıda tutma. İğneyi yutmuşsa zorla çekme, misinayı iğneye en yakın yerden kes. Kaydet!\n\n🎣 Balığı eline alırken elini ıslatıyor musun: EVET mi, HAYIR mı? Yorumlara yaz!\n\n#balıkavı #yakalabırak #balıkçılık #shorts\n\nKaynak: NOAA Fisheries, yakala-bırak önerileri.\n📷 Fotoğraflar (Wikimedia Commons): <üretimde eklenecek>\n\n🎣 Bu video Tonguç Balıkçılık iş birliğiyle hazırlanmıştır. #reklam #işbirliği #sponsor\nAv malzemeleri: LRF, kamış, makine, yem, misina, iğne\n🌐 https://www.tongucbalikcilik.com/?utm_source=youtube&utm_medium=shorts&utm_campaign=eddybalik\n📞 0533 725 29 26\n📍 Cumhuriyet Mah., Aşık Veysel Cd. No:51/A, 34290 Küçükçekmece / İstanbul",
+      "tags": [
+        "Eddy Balık",
+        "balık avı",
+        "balıkçı",
+        "balıkçılık",
+        "shorts",
+        "balık nasıl geri bırakılır",
+        "yakala bırak",
+        "küçük balık",
+        "iğne çıkarma",
+        "Tonguç Balıkçılık",
+        "Küçükçekmece balıkçı",
+        "balıkçı malzemeleri"
+      ]
+    }
   ]
 }
