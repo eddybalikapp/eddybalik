@@ -6,8 +6,16 @@ const ok = (k, m) => { console.log(k ? 'TAMAM' : 'BASARISIZ', m); if (!k) proces
 (async () => {
   fs.mkdirSync('cikti', { recursive: true });
   let d;
-  const ac = async () => { sh(`am start -W -n ${PKG}/.MainActivity`); await bekle(7000); [d] = await _android.devices(); d.setDefaultTimeout(60000); const w = await d.webView({ pkg: PKG }); return await w.page(); };
-  sh('settings put global hide_error_dialogs 1');
+  const ac = async () => {
+    sh(`am start -W -n ${PKG}/.MainActivity`); await bekle(8000); [d] = await _android.devices(); d.setDefaultTimeout(60000);
+    // reklam kütüphanesinin de kendi WebView'leri olabilir: oyunun sayfasını adresinden bul
+    for (let k = 0; k < 10; k++) {
+      for (const w of d.webViews().filter(w => w.pkg() === PKG)) { try { const pg = await w.page(); if (/localhost/.test(pg.url()) && await pg.evaluate(() => !!window.__oyun)) return pg; } catch (e) { } }
+      await bekle(2000);
+    }
+    throw new Error('oyun sayfası bulunamadı: ' + d.webViews().map(w => w.pkg()).join(','));
+  };
+  sh('settings put global hide_error_dialogs 1'); sh('settings put secure immersive_mode_confirmations confirmed');
   let p = await ac();
   await p.waitForFunction(() => window.__oyun && window.__oyun.ekran === 'menu');
   const ek = await p.evaluate(() => window.__ekran());
@@ -37,7 +45,6 @@ const ok = (k, m) => { console.log(k ? 'TAMAM' : 'BASARISIZ', m); if (!k) proces
     sh('input keyevent 4'); await bekle(3000);
     try { sh('uiautomator dump /sdcard/u.xml'); const x = sh('cat /sdcard/u.xml'); const m = x.match(/(?:content-desc|text)="(?:Close|Kapat|Ödülü al|Close ad)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/i); if (m) { sh(`input tap ${(+m[1] + +m[3]) >> 1} ${(+m[2] + +m[4]) >> 1}`); await bekle(3000); } } catch (e) { }
     cek('8-reklam-sonrasi');
-    try { p = await (await d.webView({ pkg: PKG })).page(); } catch (e) { }
     console.log('reklamdan sonra:', JSON.stringify(await p.evaluate(() => ({ ekran: window.__oyun.ekran, son: window.__oyun.son, para: window.__oyun.k.para }))));
   }
   // geri tuşu
