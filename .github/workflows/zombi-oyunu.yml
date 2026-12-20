@@ -43,7 +43,7 @@ jobs:
           script: |
             adb shell settings put global hide_error_dialogs 1
             adb install -r cikti/zombi-deneme.apk
-            node test/android.js > cikti/android-test.txt 2>&1 || (cat cikti/android-test.txt; adb logcat -d -t 1500 > cikti/logcat.txt; exit 1)
+            node test/android.cjs > cikti/android-test.txt 2>&1 || (cat cikti/android-test.txt; adb logcat -d -t 1500 > cikti/logcat.txt; exit 1)
             cat cikti/android-test.txt
       - uses: actions/upload-artifact@v4
         if: always()
