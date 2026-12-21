@@ -1,0 +1,16 @@
+uygulama çalışıyor mu (pid): 3007
+TAMAM oyun açıldı, ana menü görünüyor
+TAMAM yazı tipi internetsiz yüklendi
+ekran Physical size: 1080x2400
+TAMAM Oyna düğmesi gerçek dokunuşla çalışıyor
+TAMAM geri tuşu menüye döndürdü
+TAMAM av başladı
+TAMAM olta atıldı: fly
+TAMAM vuruş dokunuşu balığı taktı
+BASARISIZ balık yakalandı, kart açıldı
+BASARISIZ oyunda geri tuşu duraklattı
+HATA page.evaluate: TypeError: Cannot read properties of null (reading 'click')
+    at eval (eval at evaluate (:290:30), <anonymous>:1:40)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/eddybalik/eddybalik/test/android.cjs:52:11

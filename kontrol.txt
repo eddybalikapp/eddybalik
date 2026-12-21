@@ -1,0 +1,1 @@
+KONTROL: Ayarlar uygulaması açıldı, emülatör ayakta
