@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Olta Ustası</string>
+    <string name="title_activity_main">Olta Ustası</string>
+    <string name="package_name">com.oltaustasi.app</string>
+    <string name="custom_url_scheme">com.oltaustasi.app</string>
+</resources>

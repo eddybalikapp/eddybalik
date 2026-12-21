@@ -1,0 +1,23 @@
+{
+  "name": "olta-ustasi",
+  "version": "1.0.0",
+  "description": "Olta Ustası: balık tutma oyunu",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "paketle": "esbuild src/kopru.js --bundle --minify --target=chrome87 --outfile=www/kopru.js",
+    "hazirla": "npm run paketle && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/preferences": "^9.0.2",
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "esbuild": "^0.28.2"
+  }
+}

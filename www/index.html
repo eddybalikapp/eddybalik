@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Olta Ustası</title>
+<style>
+@font-face{font-family:'Baloo 2';font-weight:600;font-display:block;src:url(baloo-2-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Baloo 2';font-weight:600;font-display:block;src:url(baloo-2-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:block;src:url(baloo-2-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:block;src:url(baloo-2-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Nunito';font-weight:600;font-display:block;src:url(nunito-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Nunito';font-weight:600;font-display:block;src:url(nunito-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Nunito';font-weight:800;font-display:block;src:url(nunito-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Nunito';font-weight:800;font-display:block;src:url(nunito-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:dark;--bg:#041721;--ink:#eaf7f6;--pan:rgba(5,30,44,.92);--pan2:rgba(9,48,68,.95);--acc:#ffb020;--teal:#2ec4b6;--red:#ff5d4a;--mut:#9cc3c8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#0b3a52,#020c12)}
+#stage{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;overflow:hidden;font-size:16px;box-shadow:0 0 60px #000a}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.05}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:.7em;min-height:2.4em;padding:.45em 1em;font-weight:800}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.b1{background:var(--acc);color:#2a1700;box-shadow:0 .25em 0 #b86f00}
+.b1:active{transform:translateY(.15em);box-shadow:0 .1em 0 #b86f00}
+.b2{background:#ffffff1c;border:2px solid #ffffff38}
+.b2:active{background:#ffffff30}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;padding:1.1em 1.4em;overflow:auto;background:linear-gradient(180deg,rgba(2,16,26,.55),rgba(2,16,26,.92))}
+.scr.on{display:flex}
+.top{display:flex;align-items:center;gap:.8em;margin-bottom:.7em}
+.top h2{font-size:1.9em;flex:1}
+.coin{background:#0008;border-radius:2em;padding:.25em .8em;font-weight:800;color:var(--acc);white-space:nowrap}
+.mut{color:var(--mut)}
+.sm{font-size:.82em}
+</style>
+</head>
+<body>
+<div id="app"><div id="stage">
+<canvas id="cv"></canvas>
+
+<style>
+#sMenu{background:linear-gradient(90deg,rgba(2,16,26,.88) 0,rgba(2,16,26,.55) 46%,rgba(2,16,26,0) 70%);justify-content:center}
+#sMenu .logo{font-size:4.2em;color:#fff;text-shadow:0 .06em 0 #0a5d7a,0 .12em 0 #063247,0 .2em .3em #0008;letter-spacing:.01em}
+#sMenu .logo span{color:var(--acc)}
+#sMenu .tag{font-size:1.15em;margin:.3em 0 1.1em;max-width:24em;color:#cfe9ea}
+#sMenu .col{display:flex;flex-direction:column;gap:.6em;width:17em}
+#sMenu .row{display:flex;gap:.5em}
+#sMenu .row button{flex:1}
+.mode{display:flex;background:#0007;border-radius:.8em;padding:.25em;gap:.25em}
+.mode button{flex:1;min-height:2.1em;background:transparent;font-size:.9em;padding:.3em .5em}
+.mode button.on{background:var(--teal);color:#032}
+</style>
+<section class="scr on" id="sMenu">
+ <h1 class="logo">Olta <span>Ustası</span></h1>
+ <p class="tag">Doğru yeri, doğru takımı, doğru yemi seç. Zehirli balıkları tanı, yenilebilenleri kovana doldur.</p>
+ <div class="col">
+  <button class="b1" id="btnPlay" style="font-size:1.3em">Oyna</button>
+  <div class="mode" id="modeSel"><button data-m="cocuk">Çocuk modu</button><button data-m="usta">Usta modu</button></div>
+  <div class="row"><button class="b2" id="btnBook">Balık Rehberi</button><button class="b2" id="btnHow">Nasıl oynanır</button></div>
+  <div class="row"><span class="coin" id="menuCoin" style="flex:1;text-align:center;align-self:center"></span><button class="b2" id="btnMute" style="flex:0 0 5.5em">Ses</button></div>
+ </div>
+</section>
+
+<style>
+#chars{display:flex;gap:.8em;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6em;flex:1}
+.ch{flex:0 0 13.6em;scroll-snap-align:start;background:var(--pan);border:2px solid #ffffff1a;border-radius:1em;padding:.6em .7em;display:flex;flex-direction:column;gap:.3em}
+.ch.sel{border-color:var(--acc);box-shadow:0 0 0 3px #ffb02055}
+.ch canvas{width:100%;aspect-ratio:20/17;border-radius:.7em;background:linear-gradient(#1b6c8a,#0b3346)}
+.ch h3{font-size:1.25em}
+.ch .un{color:var(--acc);font-weight:800;font-size:.85em}
+.ch .rod{font-size:.78em;color:#bfe;background:#ffffff12;border-radius:.5em;padding:.2em .45em}
+.st{display:grid;grid-template-columns:4.6em 1fr;gap:.15em .4em;font-size:.72em;align-items:center}
+.st i{display:block;height:.55em;border-radius:1em;background:#ffffff1c;overflow:hidden}
+.st i b{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--acc))}
+.ch .bio{font-size:.72em;color:var(--mut);flex:1}
+.ch button{min-height:2.2em;padding:.3em .6em}
+.lock{filter:grayscale(.6) brightness(.75)}
+.tags{display:flex;gap:.25em;flex-wrap:wrap}
+.tg{font-size:.7em;font-weight:800;padding:.1em .5em;border-radius:1em;background:#2ec4b633;color:#9ff}
+</style>
+<section class="scr" id="sChar">
+ <div class="top"><button class="b2" data-go="menu">Geri</button><h2>Balıkçını seç</h2><span class="coin" id="charCoin"></span></div>
+ <div id="chars"></div>
+</section>
+
+<style>
+.grp{margin-bottom:.7em}
+.grp h3{font-size:1.15em;margin-bottom:.35em}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5em}
+.opt{background:var(--pan);border:2px solid #ffffff1a;border-radius:.8em;padding:.5em .6em;text-align:left;min-height:0;font-weight:600}
+.opt b{display:block;font-size:1.02em}
+.opt span{display:block;font-size:.76em;color:var(--mut);line-height:1.3}
+.opt.on{border-color:var(--acc);background:var(--pan2)}
+.opt .ok{color:#7ef0a0;font-size:.7em;font-weight:800}
+#baitOpts,#discOpts{grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr))}
+.go{display:flex;justify-content:flex-end;gap:.6em;margin-top:auto;padding-top:.4em}
+</style>
+<section class="scr" id="sSetup">
+ <div class="top"><button class="b2" data-go="char">Geri</button><h2 id="setupTitle">Av planı</h2><span class="coin" id="setupWho"></span></div>
+ <div class="grp" id="discGrp"><h3>Disiplin</h3><div class="opts" id="discOpts"></div></div>
+ <div class="grp"><h3>Mera</h3><div class="opts" id="spotOpts"></div></div>
+ <div class="grp"><h3>Yem / Suni yem</h3><div class="opts" id="baitOpts"></div></div>
+ <div class="go"><span class="mut sm" id="setupHint" style="flex:1;align-self:center"></span><button class="b1" id="btnStart" style="font-size:1.2em">Ava çık</button></div>
+</section>
+
+<style>
+#hud{position:absolute;inset:0 0 auto 0;display:none;align-items:center;gap:.5em;padding:.55em .8em;pointer-events:none}
+#hud.on{display:flex}
+#hud>*{pointer-events:auto}
+.hp{background:#000a;border-radius:.8em;padding:.25em .7em;font-weight:800;white-space:nowrap}
+#hScore{color:var(--acc);font-size:1.2em}
+#hTime{min-width:4.2em;text-align:center}
+#hLives{color:var(--red);letter-spacing:.1em}
+#hud button{background:#000a;border:2px solid #ffffff30;min-height:2.2em;padding:.2em .8em;font-size:.9em}
+#hBait{max-width:14em;overflow:hidden;text-overflow:ellipsis}
+#toast{position:absolute;left:50%;top:3.8em;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.35em;pointer-events:none;width:min(36em,90%)}
+.tst{background:rgba(3,22,33,.92);border-left:.3em solid var(--teal);padding:.45em .9em;border-radius:.6em;font-weight:700;font-size:.95em;animation:tin .25s ease-out;text-align:center}
+.tst.bad{border-color:var(--red)}.tst.good{border-color:#7ef0a0}.tst.info{border-color:var(--acc)}
+@keyframes tin{from{opacity:0;transform:translateY(-.5em)}}
+</style>
+<div id="hud">
+ <span style="flex:1"></span><span class="hp" id="hScore">0</span><span class="hp" id="hCombo"></span>
+ <span style="flex:1"></span>
+ <span class="hp" id="hLives"></span><span class="hp" id="hTime">2:00</span>
+ <button id="hBait">Yem</button><button id="hPause">Duraklat</button>
+</div>
+<div id="toast"></div>
+
+<style>
+.mod{position:absolute;inset:0;display:none;place-items:center;background:#0009;padding:1em}
+.mod.on{display:grid}
+.card{background:linear-gradient(180deg,#0b3c55,#062433);border:2px solid #ffffff22;border-radius:1.1em;padding:1em 1.2em;width:min(40em,100%);max-height:100%;overflow:auto;box-shadow:0 1em 3em #000a}
+.card h2{font-size:1.8em}
+.card .lat{font-style:italic;color:var(--mut);font-size:.85em}
+.card canvas{width:100%;height:8.5em;display:block;border-radius:.8em;background:radial-gradient(ellipse at 50% 60%,#1c7f9c,#08364a);margin:.5em 0}
+.card p{margin:.4em 0;line-height:1.45;font-size:.93em}
+.card .acts{display:flex;gap:.6em;flex-wrap:wrap;margin-top:.7em}
+.card .acts button{flex:1 1 10em}
+.big{font-family:"Baloo 2";font-size:1.5em;color:var(--acc);font-weight:800}
+.warn{background:#ff5d4a22;border:2px solid var(--red);border-radius:.8em;padding:.5em .7em}
+.warn h2{color:#ffb4a8}
+.warn canvas{height:6em}
+.q{display:flex;flex-direction:column;gap:.45em;margin-top:.6em}
+.q button{text-align:left;background:#ffffff14;border:2px solid #ffffff2a;font-weight:700}
+.q button.right{background:#1f8f5a;border-color:#7ef0a0}
+.q button.wrong{background:#8f2d24;border-color:var(--red)}
+.pill{display:inline-block;font-size:.75em;font-weight:800;border-radius:1em;padding:.15em .6em;margin-right:.3em}
+.p-ok{background:#1f8f5a}.p-v{background:#c0392b}.p-t{background:#6c2bd9}.p-y{background:#ad7a00}
+</style>
+<div class="mod" id="mCatch"><div class="card" id="catchCard"></div></div>
+
+<style>
+#bookGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(12.5em,1fr));gap:.6em}
+.bk{background:var(--pan);border:2px solid #ffffff18;border-radius:.9em;padding:.5em .6em;text-align:left;min-height:0;font-weight:600}
+.bk canvas{width:100%;height:4.6em;display:block;border-radius:.6em;background:radial-gradient(ellipse at 50% 60%,#16708a,#07303f)}
+.bk b{display:block;font-size:1.02em;margin-top:.25em}
+.bk span{display:block;font-size:.74em;color:var(--mut)}
+.bk.dz{border-color:#ff5d4a66}
+.tabs{display:flex;gap:.4em}
+.tabs button{background:#ffffff14;font-size:.9em}
+.tabs button.on{background:var(--acc);color:#2a1700}
+</style>
+<section class="scr" id="sBook">
+ <div class="top"><button class="b2" data-go="menu">Geri</button><h2>Balık Rehberi</h2>
+  <div class="tabs" id="bookTabs"><button data-t="ok" class="on">Yenilebilir</button><button data-t="dz">Tehlikeli</button></div></div>
+ <div id="bookGrid"></div>
+</section>
+
+<section class="scr" id="sHow">
+ <div class="top"><button class="b2" data-go="menu">Geri</button><h2>Nasıl oynanır</h2></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:.7em" id="howGrid"></div>
+</section>
+
+<section class="scr" id="sResult" style="justify-content:center;align-items:center">
+ <div class="card" id="resCard"></div>
+</section>
+
+<div id="rot" style="display:none!important;position:fixed;inset:auto 0 0 0;padding:.6em;text-align:center;background:#000c;font-weight:800;font-size:14px">Daha rahat oynamak için telefonunu yan çevir</div>
+</div></div>
+
+<script src="kopru.js"></script>
+<script src="oyun.js"></script>
+
+</body>
+</html>

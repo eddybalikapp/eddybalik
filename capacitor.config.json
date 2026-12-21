@@ -1,0 +1,9 @@
+{
+  "appId": "com.oltaustasi.app",
+  "appName": "Olta Ustası",
+  "webDir": "www",
+  "backgroundColor": "#041721",
+  "android": {
+    "allowMixedContent": false
+  }
+}
