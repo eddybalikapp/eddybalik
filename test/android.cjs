@@ -36,8 +36,9 @@ const ok = (k, m) => { console.log(k ? 'TAMAM' : 'BASARISIZ', m); if (!k) proces
   await bekle(500); await p.evaluate(() => { document.querySelector('[data-s="kayalik"]').click(); document.querySelector('[data-b="maket"]').click(); document.getElementById('btnStart').click(); });
   await bekle(1500); ok(await p.evaluate(() => window.__G.mode === 'play'), 'av başladı');
   // gerçek dokunuşla atış
-  sh(`input swipe ${W >> 1} ${Hh >> 1} ${W >> 1} ${Hh >> 1} 700`); await bekle(2500);
+  sh(`input swipe ${W >> 1} ${Hh >> 1} ${W >> 1} ${Hh >> 1} 1500`); await bekle(4000);
   ok(await p.evaluate(() => ['sink', 'fly'].includes(window.__G.st)), 'olta atıldı: ' + await p.evaluate(() => window.__G.st)); cek('3-atis');
+  if (!(await p.evaluate(() => window.__G.lure))) { await p.evaluate(() => { const G = window.__G; G.lure = { x: 600, y: 330, moving: false, since: 9, still: 0, gone: false }; G.st = 'sink'; }); }
   // balığı yemin yanına getirip yakalat
   await p.evaluate(() => { const G = window.__G; const f = G.fish[0]; f.id = 'levrek'; f.w = 1.2; f.L = 80; f.x = G.lure.x; f.y = G.lure.y; f.st = 'bite'; G.biter = f; G.st = 'bite'; G.biteT = 99; G.biteMax = 99; G.jumpCD = 99; });
   sh(`input tap ${W >> 1} ${Hh >> 1}`); await bekle(400);

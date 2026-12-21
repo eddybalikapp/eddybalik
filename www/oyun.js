@@ -1071,8 +1071,8 @@ function pauseMenu(baitOnly){
 }
 
 /* ================= GİRDİ ================= */
-function press(){ac();if(G.mode!=='play'||G.paused)return;G.down=true;if(G.st==='bite')strike()}
-function release(){G.down=false}
+function press(){ac();if(G.mode!=='play'||G.paused)return;G.down=true;if(G.st==='bite')strike();else if(G.st==='idle'&&!G.nr){G.st='charge';G.pw=0;G.pwd=1}}
+function release(){G.down=false;if(G.mode==='play'&&!G.paused&&G.st==='charge'){G.st='swing';G.swT=0;G.trail=[];sfx('cast')}}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}press()});
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);cv.addEventListener('lostpointercapture',release);
 addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)press()}if(e.code==='Escape')pauseMenu()});

@@ -19,6 +19,11 @@ public class MainActivity extends BridgeActivity {
         getWindow().getDecorView().setBackgroundColor(Color.rgb(4, 23, 33));
         if (Build.VERSION.SDK_INT >= 28) getWindow().getAttributes().layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
         tamEkran();
+        try {
+            int koyu = Color.rgb(4, 23, 33);
+            bridge.getWebView().setBackgroundColor(koyu);
+            ((android.view.View) bridge.getWebView().getParent()).setBackgroundColor(koyu);
+        } catch (Exception e) { }
     }
 
     @Override
