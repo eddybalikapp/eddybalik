@@ -7,7 +7,12 @@ const ok = (k, m) => { console.log(k ? 'TAMAM' : 'BASARISIZ', m); if (!k) proces
   fs.mkdirSync('cikti', { recursive: true });
   let d;
   const ac = async () => {
-    sh(`am start -W -n ${PKG}/.MainActivity`); await bekle(7000); [d] = await _android.devices(); d.setDefaultTimeout(60000);
+    sh(`am start -W -n ${PKG}/.MainActivity`); await bekle(9000);
+    console.log('uygulama çalışıyor mu (pid):', (() => { try { return sh(`pidof ${PKG}`).trim(); } catch (e) { return 'YOK'; } })());
+    try { cek('0-acilis'); } catch (e) { console.log('ekran alınamadı', e.message); }
+    for (let k = 0; k < 6 && !d; k++) { try { [d] = await _android.devices(); } catch (e) { console.log('cihaz bekleniyor', e.message.slice(0, 80)); await bekle(5000); } }
+    if (!d) throw new Error('playwright cihaza bağlanamadı');
+    d.setDefaultTimeout(60000);
     for (let k = 0; k < 10; k++) {
       for (const w of d.webViews().filter(w => w.pkg() === PKG)) { try { const pg = await w.page(); if (await pg.evaluate(() => !!window.__G)) return pg; } catch (e) { } }
       await bekle(2000);
