@@ -1,0 +1,42 @@
+{
+ "tarih": "2026-12-21",
+ "kaynak": "Windsor YouTube (hesap 142406 eddybalikapp). Analytics verisi 24-48 saat gecikmeli (kanal günlük verisi 18 Aralık'a kadar); toplam izlenmeler Data API anlığı. 'İzlemeye devam %' (stayed to watch) bu kaynakta yok.",
+ "not": "14-21 Aralık'ta yayınlanan Shorts'lardan yalnızca 'İstavrit Nasıl Temizlenir' KURALLAR 2c ile üretildi; Misina (18 Ara) ve Makara (20 Ara) 13 Aralık toplu üretiminden, 2c öncesi.",
+ "once_11_13_aralik": {
+  "video_sayisi": 7,
+  "videolar": [
+   {"id": "FxddOF856FQ", "baslik": "İstavrit Çaparisi Nasıl Kullanılır?", "sure_sn": 66, "izlenme": 1040, "engaged": 470, "ort_izleme_sn": 27.3, "ort_izleme_yuzde": 38.0, "abone": 1},
+   {"id": "q8kpNSoTsQs", "baslik": "Çipura Neden Yemi Alıp Kaçıyor?", "izlenme": 1021, "engaged": 558, "ort_izleme_yuzde": 34.0, "abone": 0},
+   {"id": "NdedPGrgA0Q", "baslik": "Balığın Bozuluyorsa: Buz mu, Kova mı?", "izlenme": 1011, "engaged": 409, "ort_izleme_yuzde": 55.4, "abone": 0},
+   {"id": "WSUj4Ii5vZ4", "baslik": "Kefal Ekmekle Nasıl Tutulur?", "izlenme": 970, "engaged": 316, "ort_izleme_yuzde": 38.8, "abone": 0},
+   {"id": "Wx5vbQDBTqs", "baslik": "Mırmır Tutamıyorsan Bunu İzle", "izlenme": 512, "engaged": 246, "ort_izleme_yuzde": 63.7, "abone": 0},
+   {"id": "Mml5DXiFNAs", "baslik": "Levrek Tutamıyorsan Şunu Dene", "izlenme": 512, "engaged": 230, "ort_izleme_yuzde": 30.5, "abone": 0}
+  ],
+  "kanal_abone_7_13_aralik": "+4 / -1 (net +3)",
+  "kanal_gunluk_izlenme_11_14": [992, 2790, 1152, 1021]
+ },
+ "sonra_14_21_aralik": {
+  "video_sayisi": 3,
+  "videolar": [
+   {"id": "qGfxR8OsdlA", "baslik": "İstavrit Nasıl Temizlenir? 4 Adım", "kural_2c": true, "sure_sn": 32, "izlenme": 1093, "engaged": 395, "ort_izleme_sn": 32.2, "ort_izleme_yuzde": 89.5, "abone": 1, "begeni": 1, "yorum": 0},
+   {"id": "VdXwRbMd7Wg", "baslik": "Misinan Burulursa: Fırdöndü Şart mı?", "kural_2c": false, "izlenme": 16, "yorum": 1},
+   {"id": "EDvGaNll5nE", "baslik": "Makaran Paslanıyorsa Bu Hatayı Yapma", "kural_2c": false, "izlenme": 1020, "begeni": 2, "not": "20 Ara yayın; analytics henüz yok"}
+  ],
+  "tanitim": {"id": "RGP2AD1xKXQ", "baslik": "Kaç Balık Tuttun Unutma: Av Günlüğü", "izlenme": 5},
+  "kanal_abone_14_18_aralik": "+1 / -0",
+  "kanal_gunluk_izlenme_15_18": [121, 31, 27, 26]
+ },
+ "sonuc": [
+  "Kural 2c'li tek videoda ortalama izleme %38'den %89,5'e çıktı (32 sn'lik videonun ~32 sn'si izleniyor); izlenme benzer (~1.050).",
+  "Abone dönüşümü değişmedi: 395 engaged izlenmeden 1 abone (bazda 470'ten 1). Hedef %1'e ulaşılmadı.",
+  "Haftalık abone düştü (net +3'ten +1'e, 18 Ara'ya kadar veri): yayın sayısı 7'den 3'e indi, kanal günlük izlenmesi 15-18 Ara'da ~30'a düştü.",
+  "Videoda söz verilen 'Kefal nasıl temizlenir' bölümü üretilmedi."
+ ],
+ "sonraki_hafta": [
+  "Söz verilen Kefal Nasıl Temizlenir'i üret (seri sözü tutulmazsa abone çağrısı inandırıcı olmaz).",
+  "Haftada 3 yerine en az 5 Shorts (Zapier/Metricool bütçesi Erdinç onayıyla).",
+  "2c öncesi kuyrukta kalan eski videoları (Fren ayarı) 2c'ye göre yeniden üret ya da atla.",
+  "Abone çağrısını videonun ortasına da ekle (adım 2'den sonra kısa 'seri devam ediyor, abone ol'), sabitlenmiş yorumda seri listesi.",
+  "Bir 'Balık Temizleme' oynatma listesi aç; İstavrit + Kefal + sonraki bölümler orada."
+ ]
+}
