@@ -991,7 +991,7 @@
 "home": "Samsunspor",
 "away": "Gaziantep FK",
 "pick": "1",
-"over25": 0.5636,
+"over25": 0.5635,
 "btts": 0.5393,
 "confidence": 58
 },
@@ -1003,8 +1003,8 @@
 "home": "Beşiktaş",
 "away": "Çaykur Rizespor",
 "pick": "1",
-"over25": 0.6535,
-"btts": 0.5722,
+"over25": 0.6534,
+"btts": 0.5721,
 "confidence": 74
 },
 "T1-2026-12-21-Trabzonspor-Kocaelispor": {
@@ -1015,8 +1015,8 @@
 "home": "Trabzonspor",
 "away": "Kocaelispor",
 "pick": "1",
-"over25": 0.3468,
-"btts": 0.3405,
+"over25": 0.3469,
+"btts": 0.3406,
 "confidence": 59
 },
 "E0-2026-12-19-Brentford-Newcastle": {
@@ -1087,8 +1087,8 @@
 "home": "Brighton",
 "away": "Ipswich",
 "pick": "1",
-"over25": 0.5835,
-"btts": 0.4183,
+"over25": 0.5833,
+"btts": 0.4184,
 "confidence": 94
 },
 "E0-2026-12-20-Nott'm_Forest-Everton": {
@@ -1099,8 +1099,8 @@
 "home": "Nott'm Forest",
 "away": "Everton",
 "pick": "1",
-"over25": 0.3831,
-"btts": 0.4442,
+"over25": 0.3832,
+"btts": 0.4443,
 "confidence": 30
 },
 "E0-2026-12-20-Sunderland-Crystal_Palace": {
@@ -1124,7 +1124,7 @@
 "away": "Man United",
 "pick": "1",
 "over25": 0.6036,
-"btts": 0.4582,
+"btts": 0.4583,
 "confidence": 90
 },
 "E0-2026-12-21-Chelsea-Aston_Villa": {
@@ -1135,8 +1135,8 @@
 "home": "Chelsea",
 "away": "Aston Villa",
 "pick": "1",
-"over25": 0.7113,
-"btts": 0.7056,
+"over25": 0.7112,
+"btts": 0.7055,
 "confidence": 35
 },
 "SP1-2026-12-19-Sevilla-Santander": {
@@ -1196,7 +1196,7 @@
 "away": "Malaga",
 "pick": "1",
 "over25": 0.5043,
-"btts": 0.4331,
+"btts": 0.4332,
 "confidence": 75
 },
 "SP1-2026-12-20-Celta-Ath_Madrid": {
@@ -1219,8 +1219,8 @@
 "home": "Alaves",
 "away": "Elche",
 "pick": "1",
-"over25": 0.5008,
-"btts": 0.5199,
+"over25": 0.5007,
+"btts": 0.5198,
 "confidence": 44
 },
 "SP1-2026-12-20-Getafe-Levante": {
@@ -1231,9 +1231,9 @@
 "home": "Getafe",
 "away": "Levante",
 "pick": "X",
-"over25": 0.2855,
+"over25": 0.2856,
 "btts": 0.3832,
-"confidence": 6
+"confidence": 5
 },
 "SP1-2026-12-20-La_Coruna-Real_Madrid": {
 "league": "SP1",
@@ -1244,7 +1244,7 @@
 "away": "Real Madrid",
 "pick": "2",
 "over25": 0.4558,
-"btts": 0.4564,
+"btts": 0.4565,
 "confidence": 55
 },
 "SP1-2026-12-21-Ath_Bilbao-Betis": {
@@ -1255,8 +1255,8 @@
 "home": "Ath Bilbao",
 "away": "Betis",
 "pick": "1",
-"over25": 0.5049,
-"btts": 0.5549,
+"over25": 0.5048,
+"btts": 0.5548,
 "confidence": 23
 },
 "I1-2026-12-18-Frosinone-Lazio": {
@@ -1352,7 +1352,7 @@
 "away": "Monza",
 "pick": "2",
 "over25": 0.4087,
-"btts": 0.4501,
+"btts": 0.4502,
 "confidence": 27
 },
 "I1-2026-12-20-Genoa-Udinese": {
@@ -1483,8 +1483,8 @@
 "home": "Schalke 04",
 "away": "M'gladbach",
 "pick": "1",
-"over25": 0.3118,
-"btts": 0.3856,
+"over25": 0.3121,
+"btts": 0.3857,
 "confidence": 18
 }
 }
