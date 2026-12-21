@@ -1,0 +1,126 @@
+{
+ "slug": "okul-05-levrek",
+ "ders": 5,
+ "ust": "EDDY'NİN BALIK OKULU · LEVREK",
+ "baslik": "Levrek Tutamıyorsan Şunu Dene 🎣 #shorts",
+ "konu": "Levrek: yaşadığı yer, yemi, spin ve yemli av",
+ "kaynak": "FishBase 'Dicentrarchus labrax' (kıyısal, en çok sığ suda; haliç, lagün, bazen nehir; yazın kıyıya ve nehir ağızlarına girer, soğukta açığa çekilir; yavrular omurgasız, erginler balıkçıl; karides, yumuşakça ve balıkla beslenir; sportif balıkçıların gözdesi); British Sea Fishing 'Bass' (şafak ve akşam en iyi saatler; büyük kumsallarda kırılan dalgaların arkası, kayalıklar ve haliçler; suni yemle avcılık).",
+ "fotograflar": [
+  "levrek-1.jpg: Roberto Pillon, CC BY, commons File:Dicentrarchus_labrax_Minorca.jpg (FishBase'de aynı seri CC-BY)",
+  "levrek-2.jpg: daczison (iNaturalist 316467200), CC BY 4.0, commons File:Dicentrarchus_labrax_316467200.jpg"
+ ],
+ "satirlar": [
+  {
+   "kim": "palamut",
+   "soz": "Ula Eddy abi, şu gümüş gibi parlayan, iri ağızlı balık kim?",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "levrek-1.jpg",
+    "yazi": "LEVREK NASIL TUTULUR?",
+    "kredi": "Roberto Pillon · CC BY · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "O levrek, Palamut! Sportif balıkçıların en sevdiği avcı balıklardan biri.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "levrek-1.jpg",
+    "yazi": "GÜMÜŞ GÖVDE · İRİ AĞIZ",
+    "kredi": "Roberto Pillon · CC BY · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Levrek kıyıya yakın, sığ sularda yaşar. Haliçlerde, lagünlerde, hatta nehir ağızlarında bile görülür.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "levrek-2.jpg",
+    "yazi": "KIYI · HALİÇ · NEHİR AĞZI",
+    "kredi": "daczison (iNaturalist) · CC BY 4.0 · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Yazın kıyıya ve nehir ağızlarına gelir, havalar soğuyunca açığa çekilir.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "levrek-1.jpg",
+    "yazi": "YAZ KIYIDA · KIŞ AÇIKTA",
+    "kredi": "Roberto Pillon · CC BY · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Büyüdükçe avcı olur. Karides, yumuşakçalar ve küçük balıklar en sevdiği yemlerdir.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "levrek-2.jpg",
+    "yazi": "KARİDES · KÜÇÜK BALIK",
+    "kredi": "daczison (iNaturalist) · CC BY 4.0 · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "palamut",
+   "soz": "Ula, o zaman benim gibi küçük balıkları mı yiyor?!"
+  },
+  {
+   "kim": "eddy",
+   "soz": "Korkma Palamut! Biz de bu yüzden ona küçük balığa benzeyen suni yemler atıyoruz.",
+   "gorsel": {
+    "tip": "suni",
+    "yazi": "SUNİ YEM"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "En bilinen teknik spin: silikon ya da maket balık yemi at, kıvrak kıvrak sar.",
+   "gorsel": {
+    "tip": "suni",
+    "yazi": "SPİN"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Kumsalda kırılan dalgaların arkası, kayalıklar ve haliçler iyi yerlerdir.",
+   "gorsel": {
+    "tip": "yazi",
+    "deger": "DALGA ARKASI\nKAYALIK · HALİÇ"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "En iyi saatler genellikle şafak ve akşam alacakaranlığıdır.",
+   "gorsel": {
+    "tip": "yazi",
+    "deger": "ŞAFAK\nAKŞAM"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Yemle avlanacaksan taze karides iyi bir seçimdir.",
+   "gorsel": {
+    "tip": "karides"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Unutma: yasal av boyunun altındaki levreği hemen denize geri bırak.",
+   "gorsel": {
+    "tip": "yazi",
+    "deger": "KÜÇÜĞÜ\nDENİZE GERİ!"
+   }
+  },
+  {
+   "kim": "palamut",
+   "soz": "Ula ben de abime söyleyeyim, sahte balıklara kanmasun!"
+  },
+  {
+   "kim": "eddy",
+   "soz": "Sen levreği hangisiyle tuttun: silikonla mı, maketle mi? Yorumlara yaz!",
+   "gorsel": {
+    "tip": "soru"
+   }
+  }
+ ]
+}

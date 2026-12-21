@@ -1,0 +1,27 @@
+{
+ "slug": "fikra-03-parlak-sey",
+ "baslik": "Parlayan Her Şey Altın Değil",
+ "alt_baslik": "Lüfer ile Palamut",
+ "satirlar": [
+  {"kim": "palamut", "soz": "Uy uşağum, bugün içumde bir his var. Bugün şanslı günümdeyum!"},
+  {"kim": "lufer", "soz": "Senin şanslı günün her gün Palamut. Sonra da başımız belaya girer."},
+  {"kim": "palamut", "soz": "Ula Lüfer, sen hep böyle karamsarsun!"},
+  {"kim": "istavrit", "soz": "Ehem. Günaydın. Size çok önemli bir bilimsel uyarım var.", "olay": "istavrit_gir"},
+  {"kim": "palamut", "soz": "Eyvah, İstavrit geldi. Şimdi ders başlar."},
+  {"kim": "istavrit", "soz": "Bugün yukarıda çok sayıda tekne var. Yani çok sayıda olta demek."},
+  {"kim": "palamut", "soz": "Aaa! Bakın bakın! Yukarıdan pırıl pırıl bir şey iniyor!", "olay": "olta_in"},
+  {"kim": "palamut", "soz": "Bu altın! Kesin altın! Zengin olduk uşaklar!"},
+  {"kim": "lufer", "soz": "Ula dur! Altın denize ipe bağlı mı iner? Arkasında iğne var!"},
+  {"kim": "istavrit", "soz": "Lüfer haklı. Bilimsel kural şudur: parlayan her şey altın değildir."},
+  {"kim": "palamut", "soz": "Peki ama ya bu sefer gerçekten altınsa?"},
+  {"kim": "lufer", "soz": "O zaman da balıkçının altını olsun. Biz denizde kalalum."},
+  {"kim": "istavrit", "soz": "Herkes kayanın arkasına. Gözlem yapacağız. Bilim sabır ister.", "olay": "saklan"},
+  {"kim": "palamut", "soz": "Sabır mı? Ben sabrı hiç sevmem. Ama iğneyi daha az severum!"},
+  {"kim": "lufer", "soz": "Bak, olta boş boş sallanıyor. Kimse yanaşmayınca yukarı çekiliyor."},
+  {"kim": "istavrit", "soz": "Gözlem tamamlandı. Sonuç: dikkatli balık, uzun yaşar.", "olay": "rahat"},
+  {"kim": "palamut", "soz": "Tamam tamam, anladum. Bundan sonra parlak bir şey görünce önce Lüfer'e sorayım."},
+  {"kim": "lufer", "soz": "Aferin uşağum! Akıl akıldan üstündür."},
+  {"kim": "lufer", "soz": "Sizce Palamut bu dersi unutur mu? Yorumlara yazın!", "olay": "son"},
+  {"kim": "palamut", "soz": "Bir dahaki macerada görüşürüz uşaklar! Haydi bakalum!"}
+ ]
+}

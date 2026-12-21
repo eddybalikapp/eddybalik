@@ -1,0 +1,24 @@
+{
+ "slug": "2026-12-06-tanitim-kontrol-listesi",
+ "hook_top": "Balığa çıkmadan önce",
+ "hook_big": "BUNU KONTROL ET!",
+ "label": "Uygulama",
+ "numbered": false,
+ "pill": "EDDY BALIK UYGULAMASI",
+ "step_seconds": 5.0,
+ "steps": [
+  {"title": "Çıkmadan önce kontrol listesi", "fig": "list",
+   "value": "Can yeleği: kayalık ve tekne için şart|Haber ver: nereye gidiyorsun, ne zaman dönüyorsun|Şarj: telefon dolu, yanında powerbank",
+   "caption": "Uygulamada tek dokunuşla işaretle"},
+  {"title": "Unutulanlar da listede", "fig": "list",
+   "value": "Av yasağı: yasak ve boy sınırlarına bak|Su ve kıyafet: havaya uygun olsun|Fener: alacakaranlık ve gece için|Çöp torbası: mera temiz kalsın",
+   "caption": ""},
+  {"title": "Tehlikeli havada uyarır", "fig": "list",
+   "value": "Fırtına: gök gürültülü fırtına riski|Rüzgâr: çok şiddetli rüzgâr|Dalga: denizde tehlikeli dalga",
+   "caption": "Uyarı varsa kayalıklara ve açık yerlere çıkma"},
+  {"title": "Liste her gün sıfırlanır", "fig": "do",
+   "caption": "Ücretsiz dene: www.eddybalik.com"}
+ ],
+ "outro_line": "Eddy Balık uygulamasını dene: www.eddybalik.com",
+ "title": "Çıkmadan Önce Kontrol Listesi 📋🎣 Eddy Balık Uygulaması #shorts"
+}

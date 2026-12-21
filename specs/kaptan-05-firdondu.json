@@ -1,0 +1,59 @@
+{
+ "slug": "kaptan-05-firdondu",
+ "baslik": "Misinan Burulursa: Fırdöndü Şart mı? 🎣 #shorts",
+ "etiket": "DOĞRU MU, YANLIŞ MI?",
+ "secenekler": [
+  "DOĞRU",
+  "YANLIŞ"
+ ],
+ "cevap": "YANLIŞ",
+ "kaynak": "Sports Illustrated On SI 'Fishing line twist: how to prevent & fix' (dönen kaşık/döner yemler misinayı burar; burulma misinanın makaradan fırlamasına, atış zorluğuna ve misinanın zayıflamasına yol açar; yem ile misina arasına bilyeli fırdöndü). Wikipedia 'Fishing swivel' (fırdöndü iki parçanın ayrı dönmesini sağlar, burulmayı açar).",
+ "satirlar": [
+  {
+   "soz": "Fırdöndüye gerek yok, misinayı yeme direkt bağla, fark etmez. Doğru mu, yanlış mı?",
+   "ikon": "soru"
+  },
+  {
+   "soz": "Yanlış! Dönen kaşık ve döner yemler misinayı burar.",
+   "ikon": "makara"
+  },
+  {
+   "soz": "Burulan misina makaradan kıvrılarak fırlar, atışı bozar ve zayıflar.",
+   "ikon": "kopan"
+  },
+  {
+   "soz": "Fırdöndü o dönüşü kendisi alır, böylece misinan düz kalır.",
+   "ikon": "yazi",
+   "deger": "FIRDÖNDÜ\nburulmayı önler"
+  },
+  {
+   "soz": "Sen döner yemde fırdöndü kullanıyor musun: evet mi, hayır mı? Yorumlara yaz!",
+   "ikon": "soru"
+  }
+ ],
+ "ses": "Gemini TTS, voiceName Charon",
+ "yayin_tarihi": "2026-12-18",
+ "sinirlar": [
+  [
+   0.15,
+   4.39
+  ],
+  [
+   5.14,
+   8.2
+  ],
+  [
+   9.04,
+   12.55
+  ],
+  [
+   13.21,
+   16.17
+  ],
+  [
+   16.87,
+   20.69
+  ]
+ ],
+ "ses_dosyasi": "Drive eddy-toplu-2026-12-13.wav (67.53-88.42 sn)"
+}

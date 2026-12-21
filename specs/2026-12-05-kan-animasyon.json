@@ -1,0 +1,47 @@
+{
+  "slug": "2026-12-05-kan-animasyon",
+  "hook_top": "Eş kalınlıkta iki misina",
+  "hook_big": "KAN DÜĞÜMÜ",
+  "label": "Kan düğümü",
+  "steps": [
+    {
+      "title": "İki ucu ters yönde üst üste koy",
+      "scene": "kan_1",
+      "caption": "Uçlar birbirini geçsin"
+    },
+    {
+      "title": "Yeşil ucu mavi misinaya sar",
+      "scene": "kan_2",
+      "caption": "Turlar düzgün dizilsin"
+    },
+    {
+      "title": "Ucu ortadaki boşluktan geçir",
+      "scene": "kan_3",
+      "caption": "İki misinanın arasındaki boşluk"
+    },
+    {
+      "title": "Mavi ucu da sar, boşluktan ters geçir",
+      "scene": "kan_4",
+      "caption": "İki uç zıt yönden çıkar"
+    },
+    {
+      "title": "Islat, iki ana misinayı çek, kes",
+      "scene": "kan_5",
+      "caption": "Sarımlar ortada toplanır"
+    }
+  ],
+  "outro_line": "Kaydet, sahilde lazım olacak",
+  "title": "Kan Düğümü: İki Misinayı Ekle 🎣 #shorts",
+  "description": "Benzer kalınlıktaki iki misinayı eklemek için klasik kan düğümü (blood knot). Adım adım animasyon, kaydet!\n\n#balıkavı #düğüm #olta #balıkçı #shorts",
+  "tags": [
+    "kan düğümü",
+    "blood knot",
+    "misina ekleme",
+    "misina birleştirme",
+    "olta düğümü",
+    "balık avı",
+    "balıkçı düğümleri",
+    "shorts"
+  ],
+  "konu": "Kan düğümü (animasyon)"
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "2026-12-05-albright-animasyon",
+  "hook_top": "Kalın lider bağlama",
+  "hook_big": "ALBRIGHT",
+  "label": "Albright düğümü",
+  "steps": [
+    {
+      "title": "Kalın misinanın ucunu katla",
+      "scene": "albright_1",
+      "caption": "Mavi: kalın lider"
+    },
+    {
+      "title": "İnce misinayı halkadan geçir",
+      "scene": "albright_2",
+      "caption": "Yeşil: ince ana misina"
+    },
+    {
+      "title": "İnce ucu halkanın üstüne sar",
+      "scene": "albright_3",
+      "caption": "Halkanın ucuna doğru 10 tur kadar"
+    },
+    {
+      "title": "Ucu girdiği taraftan halkadan çıkar",
+      "scene": "albright_4",
+      "caption": "Aynı yönden geri çıkar"
+    },
+    {
+      "title": "Sarımları it, ıslat, sık, kes",
+      "scene": "albright_5",
+      "caption": "Sarımlar üst üste binmesin"
+    }
+  ],
+  "outro_line": "Kaydet, sahilde lazım olacak",
+  "title": "Albright Düğümü: Adım Adım Animasyon 🎣 #shorts",
+  "description": "Farklı kalınlıktaki iki misinayı birleştiren albright düğümü. Net animasyonla 5 adım, kaydet!\n\n#balıkavı #düğüm #olta #balıkçı #shorts",
+  "tags": [
+    "albright düğümü",
+    "albright knot",
+    "lider bağlama",
+    "şok lider",
+    "olta düğümü",
+    "balık avı",
+    "balıkçı düğümleri",
+    "shorts"
+  ],
+  "konu": "Albright düğümü (animasyon)"
+}

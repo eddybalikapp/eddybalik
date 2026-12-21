@@ -1,0 +1,47 @@
+{
+  "slug": "2026-12-03-snell-dugumu",
+  "hook_top": "İğneyi sapından bağla",
+  "hook_big": "SNELL",
+  "label": "Snell düğümü",
+  "steps": [
+    {
+      "title": "Misinayı iğne gözünden geçir",
+      "fig": "hook_line",
+      "caption": "15-20 cm pay bırak"
+    },
+    {
+      "title": "Sapın altında geniş bir ilmek yap",
+      "fig": "hook_line",
+      "caption": "İlmeği parmakla sapa bastır"
+    },
+    {
+      "title": "İlmeğin koluyla sapı sar",
+      "fig": "big_text",
+      "value": "6-8 TUR",
+      "caption": "İnce misinada daha çok tur at"
+    },
+    {
+      "title": "Ana misinayı çek, sarımları göze kaydır",
+      "fig": "hook_knot",
+      "caption": "Islatıp yavaşça sıkıştır"
+    },
+    {
+      "title": "Ucu kes, iğne hazır",
+      "fig": "do",
+      "caption": "Çekiş iğne sapıyla aynı hatta olur"
+    }
+  ],
+  "outro_line": "Kaydet, yemli avda lazım olacak",
+  "title": "Snell Düğümü: İğneyi Sapından Bağla 🎣 #shorts",
+  "description": "İğneyi gözünden değil sapından bağlayan güçlü düğüm: snell. Yemli avda çekiş düz olur. 5 adımda öğren, kaydet!\n\n#balıkavı #düğüm #iğnebağlama #olta #shorts",
+  "tags": [
+    "snell düğümü",
+    "snell knot",
+    "iğne bağlama",
+    "olta iğnesi",
+    "olta düğümü",
+    "yemli av",
+    "balık avı",
+    "shorts"
+  ]
+}

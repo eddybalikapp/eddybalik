@@ -1,0 +1,73 @@
+{
+ "slug": "fikra-08-barbun-aynasi",
+ "baslik": "Barbun Bey'in Aynası",
+ "not": "Toplu üretim (18 Aralık 2026 Cuma). Ders: suçlamadan önce sor.",
+ "satirlar": [
+  {
+   "kim": "barbun",
+   "soz": "İmdat! Aynam kayboldu!"
+  },
+  {
+   "kim": "barbun",
+   "soz": "Palamut, sen aldun! Parlak şeye bayılaysun!"
+  },
+  {
+   "kim": "palamut",
+   "soz": "Ben mi? Yemin ederum almadum!"
+  },
+  {
+   "kim": "yengec",
+   "soz": "Ayna bende! Yan yürürken arkamı göreyrum!"
+  },
+  {
+   "kim": "barbun",
+   "soz": "Yaşar! Bir sorsaydun bari!"
+  },
+  {
+   "kim": "palamut",
+   "soz": "Sen de beni suçlamadan önce sorsaydun!"
+  },
+  {
+   "kim": "lufer",
+   "soz": "Önce sor, sonra kız uşağum!"
+  }
+ ],
+ "kart_kadro": [
+  [
+   "barbun",
+   540,
+   900,
+   0.9,
+   1
+  ],
+  [
+   "palamut",
+   300,
+   1300,
+   0.8,
+   1
+  ],
+  [
+   "yengec",
+   790,
+   1350,
+   0.8,
+   -1
+  ],
+  [
+   "lufer",
+   540,
+   1620,
+   0.8,
+   -1
+  ]
+ ],
+ "bitis": {
+  "ust": "Suçlamadan önce",
+  "alt": "bir sor uşağum!",
+  "kim": "lufer",
+  "soru": "Barbun mu haklı, Palamut mu?"
+ },
+ "alt_baslik": "Lüfer ile Palamut",
+ "bicim": "dikey kısa (kisa_bolum.py)"
+}

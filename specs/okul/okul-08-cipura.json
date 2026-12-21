@@ -1,0 +1,182 @@
+{
+ "slug": "okul-08-cipura",
+ "ders": 8,
+ "ust": "EDDY'NİN BALIK OKULU · ÇİPURA",
+ "baslik": "Çipura Neden Yemi Alıp Kaçıyor? 🎣 #shorts",
+ "konu": "Çipura: tanıma, yaşadığı yer, yemi, dip takımı",
+ "kaynak": "FishBase 'Sparus aurata' (deniz çayırları, kumlu dipler ve sörf bölgesi, genelde ~30 m'ye kadar; ilkbaharda acı sulu lagün ve haliçlere girer; yerleşik, tek başına ya da küçük gruplar; çoğunlukla etçil, midye ve istiridye gibi kabuklular; solungaç kapağında büyük siyah leke); Tom's Catch ve Fishing Cyprus Wiki (dip takımı, kurşun dipte tek iğne; yem karides, kurt, midye, küçük yengeç; erken tasma yapma, çipura yemi dener); onWater ve Fishingbait (midye yatakları çevresi).",
+ "fotograflar": [
+  "cipura-1.jpg: Julien Renoult (iNaturalist 167478208), CC BY 4.0, commons File:Sparus_aurata_-_Goldbrasse_167478208.jpg",
+  "cipura-2.jpg: Roberto Pillon, CC BY 3.0, commons File:Sparus_aurata_Sardegna.jpg"
+ ],
+ "satirlar": [
+  {
+   "kim": "palamut",
+   "soz": "Ula Eddy abi, solungacında kara leke olan şu balık kim?",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "cipura-1.jpg",
+    "yazi": "ÇİPURA NASIL TUTULUR?",
+    "kredi": "Julien Renoult · CC BY 4.0 · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "O çipura, Palamut! Solungaç kapağındaki büyük siyah lekeden hemen tanırsın.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "cipura-1.jpg",
+    "yazi": "SOLUNGAÇTA SİYAH LEKE",
+    "kredi": "Julien Renoult · CC BY 4.0 · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Deniz çayırlarında, kumlu diplerde ve dalgaların kırıldığı kıyı şeridinde yaşar.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "cipura-2.jpg",
+    "yazi": "ÇAYIR · KUM · DALGA KIYISI",
+    "kredi": "Roberto Pillon · CC BY 3.0 · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "İlkbaharda acı sulu lagünlere ve haliçlere de girer.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "cipura-2.jpg",
+    "yazi": "BAHARDA LAGÜN · HALİÇ",
+    "kredi": "Roberto Pillon · CC BY 3.0 · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Genelde tek başına ya da küçük gruplar halinde gezer.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "cipura-1.jpg",
+    "yazi": "TEK BAŞINA · KÜÇÜK GRUP",
+    "kredi": "Julien Renoult · CC BY 4.0 · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Çoğunlukla etçildir. Midye, istiridye gibi kabukluları çok sever.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "cipura-2.jpg",
+    "yazi": "MİDYE · İSTİRİDYE",
+    "kredi": "Roberto Pillon · CC BY 3.0 · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "palamut",
+   "soz": "Ula, kabuklu yiyen balık mı olur? Dişleri sağlam olmalı!"
+  },
+  {
+   "kim": "eddy",
+   "soz": "Biz de ona sevdiği yemleri veriyoruz: midye, yengeç, deniz kurdu ve karides.",
+   "gorsel": {
+    "tip": "yemler",
+    "liste": [
+     "midye",
+     "yengec",
+     "kurt",
+     "karides"
+    ]
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "En etkili teknik dip takımı: kurşun dipte, tek iğne ve sağlam bir köstek.",
+   "gorsel": {
+    "tip": "dip",
+    "mod": "durgun",
+    "tek": true
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Çipura çok temkinlidir. İlk minik vuruşta tasma yapma, yemi denemesine izin ver.",
+   "gorsel": {
+    "tip": "dip",
+    "mod": "vurus",
+    "tek": true
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Kumlu kıyılar ve midyeli kayalıkların çevresi iyi yerlerdir.",
+   "gorsel": {
+    "tip": "yazi",
+    "deger": "KUMLU KIYI\nMİDYELİ KAYALIK"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Unutma: yasal av boyunun altındaki balığı hemen denize geri bırak.",
+   "gorsel": {
+    "tip": "yazi",
+    "deger": "KÜÇÜĞÜ\nDENİZE GERİ!"
+   }
+  },
+  {
+   "kim": "palamut",
+   "soz": "Ula ben de midye severum, ama yengeçten korkarum!"
+  },
+  {
+   "kim": "eddy",
+   "soz": "Sen çipurayı neyle tutuyorsun: midyeyle mi, yengeçle mi? Yorumlara yaz!",
+   "gorsel": {
+    "tip": "soru"
+   }
+  }
+ ],
+ "sinirlar_eddy": [
+  [
+   0.0,
+   5.49
+  ],
+  [
+   6.43,
+   10.66
+  ],
+  [
+   11.82,
+   14.58
+  ],
+  [
+   15.75,
+   18.35
+  ],
+  [
+   19.2,
+   22.93
+  ],
+  [
+   23.96,
+   29.0
+  ],
+  [
+   30.0,
+   34.56
+  ],
+  [
+   35.71,
+   40.34
+  ],
+  [
+   41.32,
+   44.39
+  ],
+  [
+   45.36,
+   49.0
+  ],
+  [
+   49.73,
+   53.57
+  ]
+ ]
+}

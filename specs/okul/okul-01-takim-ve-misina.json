@@ -1,0 +1,155 @@
+{
+ "slug": "okul-01-takim-ve-misina",
+ "ders": 1,
+ "baslik": "Makaran Hep Dolaşıyorsa Bunu İzle 🎣 #shorts",
+ "konu": "Takımı tanı, makineye misina sar",
+ "kaynak": "Field & Stream 'How to Spool a Spinning Reel' (misinayı ilk halkadan geçir, tel kolu aç, makara (arbor) düğümüyle bağla, kolu kapat, aşırı doldurma); Wired2Fish ve L.L.Bean (misina makarası saat yönünün tersine boşalmalı, yanlış yön burulma yapar; makarayı kenardan ~3 mm (1/8 inç) boş bırak, hafif gergin sar); Ankara Üniv. açık ders 'Olta avcılığı' (şamandıra oltayı istenen derinlikte tutar).",
+ "satirlar": [
+  {
+   "kim": "palamut",
+   "soz": "Ula Eddy abi, siz insanlar balığı nasıl tutaysunuz? Çok merak ettum!",
+   "gorsel": {
+    "tip": "kapak",
+    "baslik": "Takımı tanı,\nmisinayı sar"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Gel bakalım Palamut! Balık tutmaya yeni başlayanlar için ilk dersimiz: takım ve misina."
+  },
+  {
+   "kim": "eddy",
+   "soz": "Önce takımı tanıyalım. Bir olta kamışı, bir makine ve makineye sarılı misina.",
+   "gorsel": {
+    "tip": "takim",
+    "vurgu": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Misinanın ucuna da iğne, kurşun ve istersen şamandıra takılır.",
+   "gorsel": {
+    "tip": "takim",
+    "vurgu": [
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "kim": "palamut",
+   "soz": "Şamandıra ne ola? Ben onu denizde top sandum!",
+   "gorsel": {
+    "tip": "samandira",
+    "mod": "durgun"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Şamandıra suyun üstünde durur ve yemi istediğin derinlikte tutar."
+  },
+  {
+   "kim": "eddy",
+   "soz": "Balık yemi çekince şamandıra batar. Böylece vuruşu gözünle görürsün.",
+   "gorsel": {
+    "tip": "samandira",
+    "mod": "vurus"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Şimdi en çok yapılan hataya geldik: makineye misinayı yanlış sarmak.",
+   "gorsel": {
+    "tip": "yazi",
+    "deger": "EN ÇOK YAPILAN\nHATA"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Önce misinayı kamışın, makineye en yakın halkasından geçir.",
+   "gorsel": {
+    "tip": "makara",
+    "adim": 1
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Makinenin tel kolunu aç, misinayı makara düğümüyle makaraya bağla.",
+   "gorsel": {
+    "tip": "dugum",
+    "sahne": "arbor_4",
+    "ad": "MAKARA DÜĞÜMÜ"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Sonra tel kolu kapat. Misina makarasını yere öyle koy ki misina saat yönünün tersine çıksın.",
+   "gorsel": {
+    "tip": "makara",
+    "adim": 2
+   }
+  },
+  {
+   "kim": "palamut",
+   "soz": "Ya ters çıkarsa ne olur abi?"
+  },
+  {
+   "kim": "eddy",
+   "soz": "Misina burulur, kıvrılır ve atışta kuş yuvası gibi dolaşır.",
+   "gorsel": {
+    "tip": "dolasik"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Sararken misinayı iki parmağının arasında hafif gergin tut.",
+   "gorsel": {
+    "tip": "makara",
+    "adim": 3
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Makarayı ağzına kadar doldurma. Kenardan yaklaşık üç milimetre boş bırak.",
+   "gorsel": {
+    "tip": "makara",
+    "adim": 4
+   }
+  },
+  {
+   "kim": "palamut",
+   "soz": "Fazla doldurursam ne olur?"
+  },
+  {
+   "kim": "eddy",
+   "soz": "Misina makaradan kendiliğinden taşar ve yine dolaşır.",
+   "gorsel": {
+    "tip": "dolasik"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "İşte bu kadar! Takımın hazır. Sıradaki derste misinanın ucuna iğneyi bağlayacağız.",
+   "gorsel": {
+    "tip": "yazi",
+    "deger": "SIRADAKİ DERS:\nDÜĞÜMLER"
+   }
+  },
+  {
+   "kim": "palamut",
+   "soz": "Ula ben o dersi kaçırmayrum! Abone olun da siz de kaçırmayun!"
+  },
+  {
+   "kim": "eddy",
+   "soz": "Sen makineni nerede sardırıyorsun: kendin mi, dükkânda mı? Yorumlara yaz!",
+   "gorsel": {
+    "tip": "soru"
+   }
+  }
+ ]
+}

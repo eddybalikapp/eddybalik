@@ -1,0 +1,42 @@
+{
+  "slug": "2026-12-05-dropper-animasyon",
+  "hook_top": "Misinanın ortasına halka",
+  "hook_big": "ÇAPARİ İLMEĞİ",
+  "label": "Köstek (dropper) ilmeği",
+  "steps": [
+    {
+      "title": "Misinada bir halka oluştur",
+      "scene": "dropper_1",
+      "caption": "Halkayı misinanın ortasında yap"
+    },
+    {
+      "title": "Halkanın bir yanını birkaç kez çevir",
+      "scene": "dropper_2",
+      "caption": "Turlar iki yanda eşit olsun"
+    },
+    {
+      "title": "Halkanın tepesini ortadaki boşluktan geçir",
+      "scene": "dropper_3",
+      "caption": "Ortadaki açıklık"
+    },
+    {
+      "title": "Halkayı tutup iki ucu çek",
+      "scene": "dropper_4",
+      "caption": "Halka misinaya dik çıkar"
+    }
+  ],
+  "outro_line": "Kaydet, sahilde lazım olacak",
+  "title": "Çapari İlmeği: Misinanın Ortasına Halka 🎣 #shorts",
+  "description": "Misinanın ortasına köstek takmak için halka: dropper ilmeği. Çapari ve köstekli takımlar için. Kaydet!\n\n#balıkavı #düğüm #olta #balıkçı #shorts",
+  "tags": [
+    "dropper loop",
+    "köstek ilmeği",
+    "çapari takımı",
+    "halka düğümü",
+    "olta düğümü",
+    "balık avı",
+    "balıkçı düğümleri",
+    "shorts"
+  ],
+  "konu": "Çapari ilmeği (animasyon)"
+}

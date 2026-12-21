@@ -1,0 +1,65 @@
+{
+ "slug": "kaptan-01-fren-ayari",
+ "baslik": "Fren Sıkıysa Balık Kaçmaz mı? 🎣 #shorts",
+ "etiket": "DOĞRU MU, YANLIŞ MI?",
+ "secenekler": [
+  "DOĞRU",
+  "YANLIŞ"
+ ],
+ "cevap": "YANLIŞ",
+ "kaynak": "Wired2Fish 'How to Set the Drag on Fishing Reels' (misinanın %20-30'u, çok sıkı fren misinayı koparır, elle çekerek test); Salt Water Sportsman 'How Much Drag Pressure Should I Use on My Reel?' (%20-33; çok gevşekse iğne düşer, çok sıkıysa iğne yırtılır).",
+ "satirlar": [
+  {
+   "soz": "Makaranın freni ne kadar sıkıysa, balık o kadar kaçmaz. Doğru mu, yanlış mı?",
+   "ikon": "makara_sik"
+  },
+  {
+   "soz": "Yanlış! Fren çok sıkıysa, balık birden kaçtığında misina kopar.",
+   "ikon": "kopan"
+  },
+  {
+   "soz": "Çok gevşekse de iğne balığın ağzından çıkabilir.",
+   "ikon": "igne_cikan"
+  },
+  {
+   "soz": "Kural şu: freni, misinanın kopma direncinin yüzde yirmi ile otuzu arasına ayarla.",
+   "ikon": "yuzde",
+   "deger": "%20-30"
+  },
+  {
+   "soz": "Misinayı elinle çek. Makara yumuşakça boşalıyorsa tamamdır.",
+   "ikon": "el_cek"
+  },
+  {
+   "soz": "Sen freni sıkı mı kullanıyorsun, gevşek mi? Yorumlara yaz!",
+   "ikon": "soru"
+  }
+ ],
+ "ses": "Gemini TTS, voiceName Charon",
+ "sinirlar": [
+  [
+   0,
+   4.33
+  ],
+  [
+   4.93,
+   8.79
+  ],
+  [
+   9.24,
+   11.66
+  ],
+  [
+   12.23,
+   16.87
+  ],
+  [
+   17.5,
+   20.61
+  ],
+  [
+   21.24,
+   23.92
+  ]
+ ]
+}

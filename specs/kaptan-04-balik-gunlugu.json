@@ -1,0 +1,70 @@
+{
+ "slug": "kaptan-04-balik-gunlugu",
+ "baslik": "Kaç Balık Tuttun Unutma: Av Günlüğü 📒 #shorts",
+ "etiket": "UYGULAMADA NE VAR?",
+ "secenekler": [
+  "EVET",
+  "HAYIR"
+ ],
+ "cevap": "ÇÖZÜM",
+ "kaynak": "eddybalikapp/eddybalik main dalı: index.html '📒 Balık günlüğüm' (balık, adet, rüzgâr/deniz gerçekte nasıldı, yem/takım, not; 'Kayıtlar yalnızca bu telefonda saklanır'), app.js (yer ve o anki skor otomatik eklenir; 'Yedeği indir' / 'Yedekten yükle'; çıkış ve toplam balık özeti).",
+ "satirlar": [
+  {
+   "soz": "Geçen ay hangi yemle kaç balık tuttun, hatırlıyor musun? Evet mi, hayır mı?",
+   "ikon": "soru"
+  },
+  {
+   "soz": "Çözüm: Eddy Balık uygulamasındaki balık günlüğü!",
+   "ikon": "yazi",
+   "deger": "BALIK\nGÜNLÜĞÜM"
+  },
+  {
+   "soz": "Tuttuğun balığı, adedini, yemini ve notunu kaydet.",
+   "ikon": "yazi",
+   "deger": "KAYDET\nbalık · adet · yem · not"
+  },
+  {
+   "soz": "Yer ve o anki av skoru kendiliğinden eklenir.",
+   "ikon": "yazi",
+   "deger": "OTOMATİK\nyer + av skoru"
+  },
+  {
+   "soz": "Kayıtlar yalnızca senin telefonunda kalır, yedeğini de indirebilirsin.",
+   "ikon": "yazi",
+   "deger": "SADECE\nsenin telefonunda"
+  },
+  {
+   "soz": "Sen avlarını nereye yazıyorsun: deftere mi, uygulamaya mı? Yorumlara yaz!",
+   "ikon": "soru"
+  }
+ ],
+ "ses": "Gemini TTS, voiceName Charon",
+ "yayin_tarihi": "2026-12-16",
+ "sinirlar": [
+  [
+   0.15,
+   3.97
+  ],
+  [
+   4.81,
+   7.26
+  ],
+  [
+   7.94,
+   10.59
+  ],
+  [
+   11.22,
+   13.51
+  ],
+  [
+   14.17,
+   17.36
+  ],
+  [
+   17.92,
+   21.58
+  ]
+ ],
+ "ses_dosyasi": "Drive eddy-toplu-2026-12-13.wav (45.54-67.32 sn)"
+}

@@ -1,0 +1,88 @@
+{
+ "slug": "tanitim-01-kanal",
+ "baslik": "Hoş geldunuz uşaklar!",
+ "alt_baslik": "Lüfer ile Palamut",
+ "bicim": "dikey kısa (kisa_bolum.py)",
+ "not": "Kanal tanıtım videosu (8 Aralık 2026, Erdinç istedi). İçerik türlerini tanıtır: aile hikâyeleri, tarifler (sakın bizi yemeyin), beslenme bilgisi, şarkılar.",
+ "satirlar": [
+  {
+   "kim": "lufer",
+   "soz": "Uy uşaklar, hoş geldunuz! Ben Lüfer!"
+  },
+  {
+   "kim": "palamut",
+   "soz": "Ben de Palamut! Burası bizum kanal!"
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Her hafta yeni maceralar var! Vıııın!",
+   "olay": "hamsi_gir"
+  },
+  {
+   "kim": "istavrit",
+   "soz": "Bilgi de var! Balıkta protein ve omega üç bulunur.",
+   "olay": "istavrit_gir"
+  },
+  {
+   "kim": "ton",
+   "soz": "Şarkılar da söyleyeceğuz! Dayınızın sesi gürdür!",
+   "olay": "ton_gir"
+  },
+  {
+   "kim": "palamut",
+   "soz": "Bir de tarifler var... Ama sakın bizi pişirmeyun!"
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Beni hiç yemeyun! Ben çok küçüğum!"
+  },
+  {
+   "kim": "lufer",
+   "soz": "Aileyle izleyun, abone olun! Hayde, görüşürük!",
+   "olay": "son"
+  }
+ ],
+ "kart_kadro": [
+  [
+   "lufer",
+   300,
+   880,
+   0.95,
+   1
+  ],
+  [
+   "palamut",
+   780,
+   1080,
+   0.95,
+   -1
+  ],
+  [
+   "hamsi",
+   320,
+   1320,
+   0.7,
+   1
+  ],
+  [
+   "istavrit",
+   770,
+   1400,
+   0.8,
+   -1
+  ],
+  [
+   "ton",
+   540,
+   1640,
+   0.8,
+   1
+  ]
+ ],
+ "bitis": {
+  "ust": "Aileyle izle,",
+  "alt": "birlikte gülelim!",
+  "kim": "palamut",
+  "soru": "En çok hangi balığı sevdun?"
+ }
+}

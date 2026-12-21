@@ -1,0 +1,42 @@
+{
+  "slug": "2026-12-05-cilmek-animasyon",
+  "hook_top": "Ucunda hızlı halka",
+  "hook_big": "CERRAH İLMEĞİ",
+  "label": "Cerrah ilmeği",
+  "steps": [
+    {
+      "title": "Misinanın ucunu ikiye katla",
+      "scene": "cilmek_1",
+      "caption": "Katlı kısım halkayı oluşturur"
+    },
+    {
+      "title": "Katlı misinayla basit düğüm at",
+      "scene": "cilmek_2",
+      "caption": "Gevşek bırak"
+    },
+    {
+      "title": "Halkayı düğümden bir kez daha geçir",
+      "scene": "cilmek_3",
+      "caption": "İki geçiş = cerrah ilmeği"
+    },
+    {
+      "title": "Islat, halkayı ve uçları çek, kes",
+      "scene": "cilmek_4",
+      "caption": "Halka istediğin boyda kalsın"
+    }
+  ],
+  "outro_line": "Kaydet, sahilde lazım olacak",
+  "title": "Cerrah İlmeği: Hızlı ve Sağlam Halka 🎣 #shorts",
+  "description": "Misinanın ucunda hızlı ve sağlam bir halka: cerrah ilmeği. Köstek ve takım bağlamak için. Kaydet!\n\n#balıkavı #düğüm #olta #balıkçı #shorts",
+  "tags": [
+    "cerrah ilmeği",
+    "surgeon's loop",
+    "halka düğümü",
+    "köstek bağlama",
+    "olta düğümü",
+    "balık avı",
+    "balıkçı düğümleri",
+    "shorts"
+  ],
+  "konu": "Cerrah ilmeği (animasyon)"
+}

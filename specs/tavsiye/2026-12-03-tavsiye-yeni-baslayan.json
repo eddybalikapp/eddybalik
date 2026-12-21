@@ -1,0 +1,48 @@
+{
+ "slug": "2026-12-03-tavsiye-yeni-baslayan",
+ "hook_top": "Yeni başlayan herkes yapıyor",
+ "hook_big": "5 HATA",
+ "label": "Balıkçı tavsiyesi",
+ "numbered": true,
+ "pill": "HATA",
+ "steps": [
+  {
+   "title": "Fren ayarını unutmak",
+   "fig": "big_text",
+   "value": "FREN",
+   "caption": "Fazla sıkı fren, büyük balıkta misinayı koparır"
+  },
+  {
+   "title": "Düğümü ıslatmadan sıkmak",
+   "fig": "dont",
+   "caption": "Sürtünme misinayı ısıtır ve zayıflatır"
+  },
+  {
+   "title": "Gereğinden kalın misina",
+   "fig": "big_text",
+   "value": "İNCE",
+   "caption": "Kalın misina atış mesafesini kısaltır"
+  },
+  {
+   "title": "Her merada aynı yem",
+   "fig": "big_text",
+   "value": "YEM",
+   "caption": "Hedef balığa ve meraya göre yem seç"
+  },
+  {
+   "title": "Oltayı sürekli çekip bakmak",
+   "fig": "dont",
+   "caption": "Yemi rahat bırak, balığa zaman tanı"
+  }
+ ],
+ "outro_line": "Kaydet, bir sonraki avda hatırla",
+ "title": "Yeni Başlayanların 5 Hatası 🎣 #shorts",
+ "description": "Balığa yeni başlayanların en sık yaptığı 5 hata ve çözümü. Kaydet!\n\n#balıkavı #balıkçı #olta #yenibaşlayan #shorts",
+ "tags": [
+  "balık avı",
+  "yeni başlayan balıkçı",
+  "olta hataları",
+  "balıkçı tavsiyeleri",
+  "shorts"
+ ]
+}

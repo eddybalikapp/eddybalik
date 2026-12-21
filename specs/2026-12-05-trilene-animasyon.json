@@ -1,0 +1,42 @@
+{
+  "slug": "2026-12-05-trilene-animasyon",
+  "hook_top": "Gözden iki kez geçir",
+  "hook_big": "TRİLENE",
+  "label": "Trilene düğümü",
+  "steps": [
+    {
+      "title": "Misinayı gözden iki kez geçir",
+      "scene": "trilene_1",
+      "caption": "Gözde çift halka oluşur"
+    },
+    {
+      "title": "Ucu ana misinaya 5-6 tur sar",
+      "scene": "trilene_2",
+      "caption": "Turlar düzgün dizilsin"
+    },
+    {
+      "title": "Ucu gözdeki çift halkadan geçir",
+      "scene": "trilene_3",
+      "caption": "İki halkanın içinden birlikte"
+    },
+    {
+      "title": "Islat, sık, ucu kes",
+      "scene": "trilene_4",
+      "caption": "Halkalar göze otursun"
+    }
+  ],
+  "outro_line": "Kaydet, sahilde lazım olacak",
+  "title": "Trilene Düğümü: Çift Halkalı Bağlantı 🎣 #shorts",
+  "description": "Misina iğne gözünden iki kez geçer: trilene düğümü. İğne ve fırdöndü için. Adım adım animasyonla, kaydet!\n\n#balıkavı #düğüm #olta #balıkçı #shorts",
+  "tags": [
+    "trilene düğümü",
+    "trilene knot",
+    "iğne bağlama",
+    "olta düğümü",
+    "olta düğümü",
+    "balık avı",
+    "balıkçı düğümleri",
+    "shorts"
+  ],
+  "konu": "Trilene düğümü (animasyon)"
+}

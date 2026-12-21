@@ -1,0 +1,78 @@
+{
+ "slug": "tarif-01-firinda-palamut",
+ "baslik": "Fırında Palamut",
+ "not": "Toplu üretim (15 Aralık 2026 Salı). Tarif: yemek.com Sebzeli Fırında Palamut (200 °C, 15 dk kapalı + 20 dk açık).",
+ "satirlar": [
+  {
+   "kim": "palamut",
+   "soz": "Uy anam, tepsi çıktı! Sakın bizi yemeyun!",
+   "olay": "saklan"
+  },
+  {
+   "kim": "mezgit",
+   "soz": "Bir: palamutu temizle, limon, tuz sür.",
+   "olay": "mezgit_gir"
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Palamut mu? Oh be! Vıııın!",
+   "olay": "hamsi_kac"
+  },
+  {
+   "kim": "mezgit",
+   "soz": "İki: domates, biber, soğanla tepsiye diz."
+  },
+  {
+   "kim": "mezgit",
+   "soz": "Üç: fırını büyükler yaksın! İki yüz derece, otuz beş dakika."
+  },
+  {
+   "kim": "lufer",
+   "soz": "Hayde Palamut, kaç! Tepsi bekleyayr!",
+   "olay": "rahat"
+  },
+  {
+   "kim": "palamut",
+   "soz": "Ben tepsiye değil, denize gideyrum!",
+   "olay": "palamut_cik"
+  }
+ ],
+ "kart_kadro": [
+  [
+   "mezgit",
+   540,
+   900,
+   0.9,
+   1
+  ],
+  [
+   "palamut",
+   300,
+   1300,
+   0.8,
+   1
+  ],
+  [
+   "hamsi",
+   790,
+   1320,
+   0.7,
+   -1
+  ],
+  [
+   "lufer",
+   540,
+   1620,
+   0.8,
+   -1
+  ]
+ ],
+ "bitis": {
+  "ust": "Ocağı, fırını",
+  "alt": "büyükler yaksın!",
+  "kim": "mezgit",
+  "soru": "Fırında mı, ızgarada mı?"
+ },
+ "alt_baslik": "Lüfer ile Palamut",
+ "bicim": "dikey kısa (kisa_bolum.py)"
+}

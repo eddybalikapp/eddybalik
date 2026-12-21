@@ -1,0 +1,16 @@
+{
+  "slug": "ornek-iyi-dugum-kurallari",
+  "hook_top": "Düğümün neden kopuyor?",
+  "hook_big": "3 ALTIN KURAL",
+  "label": "Düğüm kuralları",
+  "numbered": true,
+  "steps": [
+    {"title": "Sıkmadan önce düğümü ıslat", "fig": "do", "caption": "Kuru misina sürtünmeyle ısınır ve zayıflar"},
+    {"title": "Sarımları üst üste bindirme", "fig": "hook_knot", "caption": "Düzgün, yan yana sarımlar daha sağlam"},
+    {"title": "Ucu dibinden kesme", "fig": "big_text", "value": "3-4 mm", "caption": "Biraz pay bırak, düğüm kaymasın"}
+  ],
+  "outro_line": "Kaydet, bir sonraki avda lazım olacak",
+  "title": "Düğümün Neden Kopuyor? 3 Altın Kural 🎣 #shorts",
+  "description": "Düğümlerin kopmasın diye 3 basit kural. #balıkavı #düğüm #olta #shorts",
+  "tags": ["olta düğümü", "düğüm kuralları", "misina", "balık avı", "shorts"]
+}

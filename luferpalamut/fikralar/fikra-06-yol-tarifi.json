@@ -1,0 +1,87 @@
+{
+ "slug": "fikra-06-yol-tarifi",
+ "baslik": "Yengeç Yaşar'ın Yol Tarifi",
+ "alt_baslik": "Lüfer ile Palamut",
+ "bicim": "dikey kısa (kisa_bolum.py)",
+ "not": "9 Aralık 2026 günlük Shorts. Şarkı günüydü ama vidIQ kredisi yetersiz (2 < 25), aile hikâyesi yapıldı. Ders: acele etme, önce etrafına bak.",
+ "satirlar": [
+  {
+   "kim": "hamsi",
+   "soz": "Uy anam, yolu kaybettum! Kalkan Dede'nun evi nerede, ula?"
+  },
+  {
+   "kim": "yengec",
+   "soz": "Bana sor uşağum! Dümdüz git, sonra sağa, sağa, bir daha sağa!"
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Hayde! Sağa, sağa, bir daha sağa! Vıııın!",
+   "olay": "hamsi_kac"
+  },
+  {
+   "kim": "lufer",
+   "soz": "Hamsi, ne yapaysun? Aynı yerde dönüp durayrsun!",
+   "olay": "lufer_gir"
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Yaşar abi tarif etti! Dört kere sağa döndum, yine buradayum!"
+  },
+  {
+   "kim": "lufer",
+   "soz": "Ula Yaşar, sen düz gidemeysun ki, yolu nereden bileysun?"
+  },
+  {
+   "kim": "yengec",
+   "soz": "Ben yanlış yöne gitmeyrum uşağum. Yol yanlış!"
+  },
+  {
+   "kim": "kalkan",
+   "soz": "Uy uşaklar, ne bağırayrsunuz? Ben burdayum, kumun altında!"
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Dede! Dört tur attum, sen burnumun dibindeymişsun!"
+  },
+  {
+   "kim": "kalkan",
+   "soz": "Acele eden yolda kalur uşağum. Önce dur, etrafına bir bak."
+  }
+ ],
+ "kart_kadro": [
+  [
+   "hamsi",
+   300,
+   900,
+   0.8,
+   1
+  ],
+  [
+   "lufer",
+   780,
+   1080,
+   0.85,
+   -1
+  ],
+  [
+   "yengec",
+   300,
+   1450,
+   0.85,
+   1
+  ],
+  [
+   "kalkan",
+   760,
+   1640,
+   0.85,
+   -1
+  ]
+ ],
+ "bitis": {
+  "ust": "Acele etme,",
+  "alt": "önce etrafına bak!",
+  "kim": "kalkan",
+  "soru": "Sen hiç yolunu kaybettun mu?"
+ }
+}

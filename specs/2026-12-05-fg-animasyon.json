@@ -1,0 +1,48 @@
+{
+  "slug": "2026-12-05-fg-animasyon",
+  "hook_top": "Örgü + lider için",
+  "hook_big": "FG",
+  "label": "FG düğümü",
+  "steps": [
+    {
+      "title": "Lideri gergin tut, örgüyü üstüne koy",
+      "scene": "fg_1",
+      "caption": "Yeşil: örgü, mavi: lider"
+    },
+    {
+      "title": "Örgüyü lidere çapraz sarmaya başla",
+      "scene": "fg_2",
+      "caption": "Bir üstten bir alttan"
+    },
+    {
+      "title": "20 kadar çapraz tur at",
+      "scene": "fg_3",
+      "caption": "Sarımlar sıkı ve düzgün olsun"
+    },
+    {
+      "title": "Birkaç yarım düğümle kilitle",
+      "scene": "fg_4",
+      "caption": "Kilit sarımları gevşemesin"
+    },
+    {
+      "title": "Sık, lider ucunu kes",
+      "scene": "fg_5",
+      "caption": "Düğüm ince ve düz kalır"
+    }
+  ],
+  "outro_line": "Kaydet, sahilde lazım olacak",
+  "title": "FG Düğümü: Örgüye Lider Bağla 🎣 #shorts",
+  "description": "LRF ve spin için örgü misinaya lider bağlamada sevilen FG düğümü. Adım adım animasyonla, kaydet!\n\n#balıkavı #düğüm #olta #balıkçı #shorts",
+  "tags": [
+    "fg düğümü",
+    "fg knot",
+    "örgü misina",
+    "lider bağlama",
+    "LRF",
+    "olta düğümü",
+    "balık avı",
+    "balıkçı düğümleri",
+    "shorts"
+  ],
+  "konu": "Fg düğümü (animasyon)"
+}

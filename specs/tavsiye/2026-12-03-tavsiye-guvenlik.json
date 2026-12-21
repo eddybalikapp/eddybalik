@@ -1,0 +1,46 @@
+{
+ "slug": "2026-12-03-tavsiye-guvenlik",
+ "hook_top": "Balık kaçar, sen kaçma",
+ "hook_big": "5 GÜVENLİK KURALI",
+ "label": "Balıkçı tavsiyesi",
+ "numbered": true,
+ "pill": "İPUCU",
+ "steps": [
+  {
+   "title": "Kaymayan tabanlı ayakkabı giy",
+   "fig": "big_text",
+   "value": "TABAN",
+   "caption": "Islak kaya ve yosun çok kaygandır"
+  },
+  {
+   "title": "Kayalık ve iskelede can yeleği",
+   "fig": "do",
+   "caption": "Suya düşersen seni yüzeyde tutar"
+  },
+  {
+   "title": "Denize sırtını dönme",
+   "fig": "dont",
+   "caption": "Büyük bir dalga arada bir gelir, hazırlıksız yakalar"
+  },
+  {
+   "title": "Fırtına uyarısı varsa çıkma",
+   "fig": "dont",
+   "caption": "Rüzgâr ve dalga uyarısı olan gün bekle"
+  },
+  {
+   "title": "Birine haber ver",
+   "fig": "do",
+   "caption": "Nereye gittiğini ve dönüş saatini söyle"
+  }
+ ],
+ "outro_line": "Güvenliğin balıktan önce gelir",
+ "title": "Kıyıda Güvenlik: 5 Kural 🎣 #shorts",
+ "description": "Kayalıkta ve iskelede balık tutarken 5 güvenlik kuralı. Kaydet, arkadaşına gönder!\n\n#balıkavı #balıkçı #güvenlik #kıyıbalıkçılığı #shorts",
+ "tags": [
+  "balık avı",
+  "balıkçı güvenliği",
+  "kayalık balıkçılığı",
+  "balıkçı tavsiyeleri",
+  "shorts"
+ ]
+}

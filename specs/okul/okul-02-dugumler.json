@@ -1,0 +1,182 @@
+{
+ "slug": "okul-02-dugumler",
+ "ders": 2,
+ "baslik": "Düğümün Kopmasın: 3 Temel Düğüm 🎣 #shorts",
+ "konu": "Klinç, palomar ve çift uni düğümleri",
+ "kaynak": "Kanalın doğrulanmış düğüm animasyonları (specs/2026-12-05-klinc-animasyon.json, palomar-animasyon.json, ciftuni-animasyon.json): klinçte ucu 15 cm bırak, 5-7 tur sar, küçük sonra büyük halkadan geçir; palomarda katla, gevşek basit düğüm, halkayı iğnenin üstünden geçir; çift unide iki uç ters yönde sarılır; her düğümde ıslatıp sık.",
+ "satirlar": [
+  {
+   "kim": "palamut",
+   "soz": "Ula Eddy abi, dedem hep kötü bağlanmış düğümler sayesinde kurtulmuş, bilir misun?",
+   "gorsel": {
+    "tip": "kapak",
+    "baslik": "3 temel\ndüğüm"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Haklı Palamut! Kötü düğüm, balığı kaçırmanın en kolay yolu. Bugün üç temel düğüm öğreniyoruz.",
+   "gorsel": {
+    "tip": "dugum_ozet"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Birincisi klinç düğümü. İğne, fırdöndü ve suni yem bağlamak için en bilinen düğüm.",
+   "gorsel": {
+    "tip": "dugum",
+    "sahne": "klinc_5",
+    "ad": "KLİNÇ"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Misinayı iğnenin gözünden geçir. Ucu on beş santim kadar uzun bırak.",
+   "gorsel": {
+    "tip": "dugum",
+    "sahne": "klinc_1",
+    "ad": "KLİNÇ 1/5"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Ucu ana misinaya beş ile yedi tur sar. Turlar yan yana dizilsin.",
+   "gorsel": {
+    "tip": "dugum",
+    "sahne": "klinc_2",
+    "ad": "KLİNÇ 2/5"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Ucu, gözün hemen üstündeki küçük halkadan geçir.",
+   "gorsel": {
+    "tip": "dugum",
+    "sahne": "klinc_3",
+    "ad": "KLİNÇ 3/5"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Sonra oluşan büyük halkadan da geçir. Düğümü geliştirilmiş yapan adım bu.",
+   "gorsel": {
+    "tip": "dugum",
+    "sahne": "klinc_4",
+    "ad": "KLİNÇ 4/5"
+   }
+  },
+  {
+   "kim": "palamut",
+   "soz": "Tamam, hemen sıkayım mi?"
+  },
+  {
+   "kim": "eddy",
+   "soz": "Önce ıslat! Islatmak sürtünmeyi azaltır. Sonra sık ve fazlalığı kes.",
+   "gorsel": {
+    "tip": "dugum",
+    "sahne": "klinc_5",
+    "ad": "KLİNÇ 5/5"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "İkincisi palomar düğümü. Çok sağlamdır ve bağlaması kolaydır.",
+   "gorsel": {
+    "tip": "dugum",
+    "sahne": "palomar_5",
+    "ad": "PALOMAR"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Misinayı ikiye katla ve katlı ucu iğnenin gözünden geçir.",
+   "gorsel": {
+    "tip": "dugum",
+    "sahne": "palomar_1",
+    "ad": "PALOMAR 1/5"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Katlı misinayla basit bir düğüm at, ama sıkma, gevşek bırak.",
+   "gorsel": {
+    "tip": "dugum",
+    "sahne": "palomar_2",
+    "ad": "PALOMAR 2/5"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Şimdi halkayı iğnenin üstünden geçir. Halka iğnenin tamamını geçsin.",
+   "gorsel": {
+    "tip": "dugum",
+    "sahne": "palomar_3",
+    "ad": "PALOMAR 3/5"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Islat ve iki ucu birlikte çek. Fazlalığı kes, ama ucu çok dipten kesme.",
+   "gorsel": {
+    "tip": "dugum",
+    "sahne": "palomar_4",
+    "ad": "PALOMAR 4/5"
+   }
+  },
+  {
+   "kim": "palamut",
+   "soz": "Ula misina koparsa, iki misinayı nasıl birleştireceğuz?"
+  },
+  {
+   "kim": "eddy",
+   "soz": "Onun için üçüncü düğüm: çift uni. İki misinayı birbirine bağlar.",
+   "gorsel": {
+    "tip": "dugum",
+    "sahne": "ciftuni_1",
+    "ad": "ÇİFT UNİ 1/4"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "İki misinanın uçlarını üst üste koy. Birinci uçla bir halka yap ve iki misinayı birlikte sar.",
+   "gorsel": {
+    "tip": "dugum",
+    "sahne": "ciftuni_2",
+    "ad": "ÇİFT UNİ 2/4"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Aynısını öbür uçla, diğer tarafta yap.",
+   "gorsel": {
+    "tip": "dugum",
+    "sahne": "ciftuni_3",
+    "ad": "ÇİFT UNİ 3/4"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Islat ve ana misinaları çek. İki düğüm kayıp birleşsin, sonra uçları kes.",
+   "gorsel": {
+    "tip": "dugum",
+    "sahne": "ciftuni_4",
+    "ad": "ÇİFT UNİ 4/4"
+   }
+  },
+  {
+   "kim": "palamut",
+   "soz": "Üç düğüm, tek kural: ıslat, sık, kes! Ben de ezberledum.",
+   "gorsel": {
+    "tip": "yazi",
+    "deger": "ISLAT · SIK · KES"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Her düğümü balığa gitmeden önce evde bir kez dene. Sen hangisini kullanıyorsun: klinç mi, palomar mı? Yorumlara yaz!",
+   "gorsel": {
+    "tip": "soru"
+   }
+  }
+ ]
+}

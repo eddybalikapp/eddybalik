@@ -1,0 +1,17 @@
+{
+  "slug": "2026-12-01-uni-dugumu",
+  "hook_top": "Her işe yarayan tek düğüm",
+  "hook_big": "UNİ DÜĞÜMÜ",
+  "label": "Uni düğümü",
+  "steps": [
+    {"title": "Misinayı iğnenin gözünden geçir", "fig": "hook_line", "caption": "Ucu ana misinaya paralel geri getir"},
+    {"title": "Uçla ana misinanın yanında bir ilmek yap", "fig": "hook_line", "caption": "İlmek, sarım yapacak kadar büyük olsun"},
+    {"title": "Ucu ilmeğin içinden iki misinaya sar", "fig": "big_text", "value": "5-7 TUR", "caption": "İnce ve kaygan misinada daha fazla tur"},
+    {"title": "Islat, ucu çekip sarımları topla", "fig": "hook_knot", "caption": "Sonra ana misinayı çek, düğüm göze kaysın"},
+    {"title": "Fazlasını kes, hazırsın", "fig": "do", "caption": "İğne, fırdöndü ve suni yem için kullanılır"}
+  ],
+  "outro_line": "Kaydet, sahilde lazım olacak",
+  "title": "Uni Düğümü: Her İşe Yarayan Düğüm 🎣 #shorts",
+  "description": "İğne, fırdöndü ve suni yem bağlamak için en çok kullanılan düğümlerden biri: Uni düğümü. 5 adımda öğren, kaydet!\n\n#balıkavı #düğüm #olta #lrf #misina #shorts",
+  "tags": ["uni düğümü", "olta düğümü", "iğne bağlama", "fırdöndü bağlama", "misina düğümü", "balık avı", "shorts"]
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "2026-12-05-arbor-animasyon",
+  "hook_top": "Misinayı makaraya bağla",
+  "hook_big": "MAKARA DÜĞÜMÜ",
+  "label": "Makara (arbor) düğümü",
+  "steps": [
+    {
+      "title": "Misinayı makara göbeğine dolaştır",
+      "scene": "arbor_1",
+      "caption": "Göbeğin etrafından bir tur"
+    },
+    {
+      "title": "Uçla ana misinaya basit düğüm at",
+      "scene": "arbor_2",
+      "caption": "Gevşek bırak"
+    },
+    {
+      "title": "Ucun kendisine de basit düğüm at",
+      "scene": "arbor_3",
+      "caption": "Bu düğüm durdurucu olur"
+    },
+    {
+      "title": "Ana misinayı çek, düğüm göbeğe otursun",
+      "scene": "arbor_4",
+      "caption": "Fazla ucu kes"
+    }
+  ],
+  "outro_line": "Kaydet, sahilde lazım olacak",
+  "title": "Makara Düğümü: Misinayı Makaraya Bağla 🎣 #shorts",
+  "description": "Yeni misinayı makaraya sarmadan önce göbeğe bağlamak için arbor (makara) düğümü. 4 adımda öğren, kaydet!\n\n#balıkavı #düğüm #olta #balıkçı #shorts",
+  "tags": [
+    "makara düğümü",
+    "arbor knot",
+    "misina sarma",
+    "makara",
+    "olta düğümü",
+    "balık avı",
+    "balıkçı düğümleri",
+    "shorts"
+  ],
+  "konu": "Makara düğümü (animasyon)"
+}

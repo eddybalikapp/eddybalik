@@ -1,0 +1,42 @@
+{
+  "slug": "2026-12-05-uni-animasyon",
+  "hook_top": "Her işe yarayan düğüm",
+  "hook_big": "UNİ",
+  "label": "Uni düğümü",
+  "steps": [
+    {
+      "title": "Misinayı gözden geçir, ucu yukarı uzat",
+      "scene": "uni_1",
+      "caption": "Ucu ana misinaya paralel tut"
+    },
+    {
+      "title": "Ucu geri çevirip halka yap",
+      "scene": "uni_2",
+      "caption": "Halka ana misinanın yanında dursun"
+    },
+    {
+      "title": "Halkanın içinden iki misinayı 6 tur sar",
+      "scene": "uni_3",
+      "caption": "Turlar düzgün yan yana"
+    },
+    {
+      "title": "Ucu çek, düğümü göze kaydır, kes",
+      "scene": "uni_4",
+      "caption": "Ana misinayı çekerek kaydır"
+    }
+  ],
+  "outro_line": "Kaydet, sahilde lazım olacak",
+  "title": "Uni Düğümü: Adım Adım Animasyon 🎣 #shorts",
+  "description": "İğne, fırdöndü ve yem için çok yönlü uni düğümü. Net animasyonla 4 adımda öğren, kaydet!\n\n#balıkavı #düğüm #olta #balıkçı #shorts",
+  "tags": [
+    "uni düğümü",
+    "uni knot",
+    "iğne bağlama",
+    "olta düğümü",
+    "olta düğümü",
+    "balık avı",
+    "balıkçı düğümleri",
+    "shorts"
+  ],
+  "konu": "Uni düğümü (animasyon)"
+}

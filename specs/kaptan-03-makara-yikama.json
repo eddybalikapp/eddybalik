@@ -1,0 +1,60 @@
+{
+ "slug": "kaptan-03-makara-yikama",
+ "baslik": "Makaran Paslanıyorsa Bu Hatayı Yapma 🎣 #shorts",
+ "etiket": "BU HATAYI YAPIYOR MUSUN?",
+ "secenekler": [
+  "EVET",
+  "HAYIR"
+ ],
+ "cevap": "HATA",
+ "kaynak": "Daiwa 'General Reel Maintenance FAQ's' (daiwa.us): her avdan sonra tatlı suyla hafif püskürterek yıka, yıkamadan önce freni sık (fren pullarına su kaçmasın), sonra freni tamamen gevşet, takımı güneş görmeyen yerde kurut. Texas Parks & Wildlife 'Fishing gear maintenance and repair': tuzlu su takımı aşındırır.",
+ "satirlar": [
+  {
+   "soz": "Avdan dönünce makarayı yıkamadan kaldırıyor musun? Evet mi, hayır mı?",
+   "ikon": "makara"
+  },
+  {
+   "soz": "Hata! Deniz suyunun tuzu makarada kalır ve onu aşındırır.",
+   "ikon": "yanlis",
+   "deger": "TUZ KALIR"
+  },
+  {
+   "soz": "Önce freni sık ki suyu içeri almasın. Sonra tatlı suyu ince ince püskürt.",
+   "ikon": "makara_sik"
+  },
+  {
+   "soz": "Yıkadıktan sonra freni tamamen gevşet, takımı güneş görmeyen yerde kurut.",
+   "ikon": "yazi",
+   "deger": "FRENİ GEVŞET\ngölgede kurut"
+  },
+  {
+   "soz": "Sen avdan sonra makarayı yıkıyor musun: evet mi, hayır mı? Yorumlara yaz!",
+   "ikon": "soru"
+  }
+ ],
+ "ses": "Gemini TTS, voiceName Charon",
+ "yayin_tarihi": "2026-12-14",
+ "sinirlar": [
+  [
+   0.15,
+   3.67
+  ],
+  [
+   4.42,
+   7.71
+  ],
+  [
+   8.4,
+   12.53
+  ],
+  [
+   13.28,
+   17.14
+  ],
+  [
+   17.84,
+   21.52
+  ]
+ ],
+ "ses_dosyasi": "Drive eddy-toplu-2026-12-13.wav (23.50-45.22 sn)"
+}

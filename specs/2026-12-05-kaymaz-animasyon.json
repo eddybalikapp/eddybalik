@@ -1,0 +1,47 @@
+{
+  "slug": "2026-12-05-kaymaz-animasyon",
+  "hook_top": "Suni yem serbest oynasın",
+  "hook_big": "KAYMAZ İLMEK",
+  "label": "Kaymaz ilmek",
+  "steps": [
+    {
+      "title": "Misinada gevşek basit düğüm at",
+      "scene": "kaymaz_1",
+      "caption": "Ucu uzun bırak"
+    },
+    {
+      "title": "Ucu yemin gözünden geçirip düğüme sok",
+      "scene": "kaymaz_2",
+      "caption": "Girdiği yönden düğüme"
+    },
+    {
+      "title": "Ucu ana misinaya birkaç tur sar",
+      "scene": "kaymaz_3",
+      "caption": "Kalın misinada daha az tur"
+    },
+    {
+      "title": "Ucu düğüme girdiği yerden geri geçir",
+      "scene": "kaymaz_4",
+      "caption": "Aynı yoldan geri"
+    },
+    {
+      "title": "Sık: yem halkada serbest kalır",
+      "scene": "kaymaz_5",
+      "caption": "Islat, ucu kes"
+    }
+  ],
+  "outro_line": "Kaydet, sahilde lazım olacak",
+  "title": "Kaymaz İlmek: Suni Yem Serbest Oynasın 🎣 #shorts",
+  "description": "Suni yemin halkada serbest hareket etmesi için kaymaz ilmek (non-slip loop). Adım adım animasyon, kaydet!\n\n#balıkavı #düğüm #olta #balıkçı #shorts",
+  "tags": [
+    "kaymaz ilmek",
+    "non-slip loop",
+    "suni yem bağlama",
+    "halka düğümü",
+    "olta düğümü",
+    "balık avı",
+    "balıkçı düğümleri",
+    "shorts"
+  ],
+  "konu": "Kaymaz ilmek (animasyon)"
+}

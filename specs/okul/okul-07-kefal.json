@@ -1,0 +1,175 @@
+{
+ "slug": "okul-07-kefal",
+ "ders": 7,
+ "ust": "EDDY'NİN BALIK OKULU · KEFAL",
+ "baslik": "Kefal Ekmekle Nasıl Tutulur? 🎣 #shorts",
+ "konu": "Kefal: yaşadığı yer, yemi, ekmekle şamandıralı av",
+ "kaynak": "FishBase 'Mugil cephalus' (kıyı suları, haliç, lagün ve nehirlere girer, genelde 0-10 m; kumlu/çamurlu diplerde sürüler; erginler gündüz beslenir, detritus, mikroalg ve dip canlılarıyla); Fishing Megastore ve Talk Sea Fishing (ekmek en iyi ve en yaygın kefal yemi); Total Fishing ve Sea Angler (hafif şamandıralı takım + yemleme; ekmeği ufalayıp at, fazla yemleme; kefalin gözü keskin, ince misina).",
+ "fotograflar": [
+  "kefal-1.jpg: Roberto Pillon, CC BY 3.0, commons File:Mugil_cephalus_Minorca.jpg",
+  "kefal-2.jpg: alboertoalcala (iNaturalist 454538467), CC BY 4.0, commons File:Mugil_cephalus_Mexico.jpg"
+ ],
+ "satirlar": [
+  {
+   "kim": "palamut",
+   "soz": "Ula Eddy abi, şu kıyıda sürüyle gezen balıklar kim?",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "kefal-2.jpg",
+    "yazi": "KEFAL NASIL TUTULUR?",
+    "kredi": "alboertoalcala (iNaturalist) · CC BY 4.0 · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Onlar kefal, Palamut! Gümüş renkli, uzun gövdeli, sürüyle gezen bir balık.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "kefal-1.jpg",
+    "yazi": "GÜMÜŞ · UZUN GÖVDE",
+    "kredi": "Roberto Pillon · CC BY 3.0 · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Kefal kıyıya yakın sığ sularda yaşar. Haliçlere, lagünlere, hatta nehirlere bile girer.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "kefal-2.jpg",
+    "yazi": "KIYI · HALİÇ · NEHİR",
+    "kredi": "alboertoalcala (iNaturalist) · CC BY 4.0 · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Kumlu ve çamurlu diplerin üstünde sürüyle gezer, gündüz beslenir.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "kefal-1.jpg",
+    "yazi": "KUM · ÇAMUR · GÜNDÜZ",
+    "kredi": "Roberto Pillon · CC BY 3.0 · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Dipteki bitki artıklarını, minik yosunları ve küçük canlıları yer.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "kefal-1.jpg",
+    "yazi": "ARTIK · YOSUN · KÜÇÜK CANLI",
+    "kredi": "Roberto Pillon · CC BY 3.0 · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "palamut",
+   "soz": "Ula, bu kadar yosun yiyen balığı neyle tutacaksun?"
+  },
+  {
+   "kim": "eddy",
+   "soz": "En bilinen yem ekmek! Kefaller ekmeği çok sever.",
+   "gorsel": {
+    "tip": "ekmek",
+    "yazi": "EN İYİ YEM: EKMEK"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "En yaygın teknik hafif şamandıralı takım: küçük bir iğneye ekmek içi tak.",
+   "gorsel": {
+    "tip": "samandira",
+    "mod": "durgun",
+    "yem": "ekmek"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Önce suya ufalanmış ekmek at. Kefaller toplanınca yemini at.",
+   "gorsel": {
+    "tip": "ekmek",
+    "yazi": "ÖNCE EKMEK UFALA"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Ama çok fazla atma! Yoksa kefal senin yemini değil, attığın ekmekleri yer.",
+   "gorsel": {
+    "tip": "ekmek",
+    "uyari": "FAZLA ATMA!"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Kefalin gözü keskindir. İnce misina ve küçük bir şamandıra kullan.",
+   "gorsel": {
+    "tip": "samandira",
+    "mod": "vurus",
+    "yem": "ekmek"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Unutma: yasal av boyunun altındaki balığı hemen denize geri bırak.",
+   "gorsel": {
+    "tip": "yazi",
+    "deger": "KÜÇÜĞÜ\nDENİZE GERİ!"
+   }
+  },
+  {
+   "kim": "palamut",
+   "soz": "Ula ben de ekmeği severum, beni de mi tutacaksun?!"
+  },
+  {
+   "kim": "eddy",
+   "soz": "Sen kefali neyle tutuyorsun: ekmekle mi, hamurla mı? Yorumlara yaz!",
+   "gorsel": {
+    "tip": "soru"
+   }
+  }
+ ],
+ "sinirlar_eddy": [
+  [
+   0.0,
+   4.58
+  ],
+  [
+   5.22,
+   10.36
+  ],
+  [
+   11.27,
+   14.7
+  ],
+  [
+   15.59,
+   19.4
+  ],
+  [
+   20.29,
+   23.47
+  ],
+  [
+   24.06,
+   28.24
+  ],
+  [
+   28.84,
+   32.17
+  ],
+  [
+   32.86,
+   37.04
+  ],
+  [
+   37.71,
+   41.06
+  ],
+  [
+   41.58,
+   45.37
+  ],
+  [
+   46.01,
+   49.61
+  ]
+ ]
+}
