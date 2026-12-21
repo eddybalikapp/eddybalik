@@ -1090,7 +1090,7 @@ $('bookTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{bookTab=b.dat
 
 /* ================= BOYUT ================= */
 function resize(){
- const nd=Math.min(2,window.devicePixelRatio||1);const nb=Math.min(3,nd*1.5);if(nb!==BGS){BGS=nb;BG={}}dpr=nd;
+ const nd=Math.min(2,window.devicePixelRatio||1);const nb=Math.min(2,nd*1.25);if(nb!==BGS){BGS=nb;BG={}}dpr=nd;
  cv.width=W*dpr;cv.height=H*dpr;if(!BG[G.spot])buildBG(G.spot);
  const st=$('stage');const w=st.getBoundingClientRect().width;st.style.fontSize=Math.max(11,w/960*17)+'px';
  $('rot').style.display=innerHeight>innerWidth*1.1?'block':'none';

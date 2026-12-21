@@ -40,6 +40,9 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
             adb shell settings put global hide_error_dialogs 1
+            adb shell settings put system accelerometer_rotation 0
+            adb shell settings put system user_rotation 1
+            sleep 5
             adb install -r cikti/olta-ustasi-deneme.apk
             timeout 900 node test/android.cjs > cikti/android-test.txt 2>&1 || (cat cikti/android-test.txt; timeout 60 adb logcat -d -t 3000 > cikti/logcat.txt; exit 1)
             cat cikti/android-test.txt
