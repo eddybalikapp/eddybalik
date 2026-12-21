@@ -40,3 +40,6 @@
 - Tavsiye: yem nasıl saklanır
 - Tavsiye: av yasakları ve boy sınırları nereden öğrenilir (YALNIZCA resmi kaynaktan doğrula: Tarım ve Orman Bakanlığı)
 - Tavsiye: amatör balıkçı belgesi nedir, nasıl alınır (YALNIZCA resmi kaynaktan doğrula)
+
+## Söz verilen sıradaki bölüm (KURALLAR 2c seri)
+- **Levrek nasıl temizlenir?** — "Kefal Nasıl Temizlenir" (21 Aralık 2026) videosunun bitişinde söz verildi. Bir sonraki üretimde ÖNCELİKLİ; Balık Okulu tarzı, 25-40 sn, gerçek fotoğraflar (levrek-1/2 + temizlik-1), bitiş kartında yeni "SIRADAKİ".

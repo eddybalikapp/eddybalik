@@ -1,0 +1,103 @@
+{
+ "slug": "okul-10-kefal-temizleme",
+ "ders": 10,
+ "ust": "EDDY'NİN BALIK OKULU · KEFAL",
+ "baslik": "Kefal Nasıl Temizlenir? 4 Adım 🎣 #shorts",
+ "konu": "Kefal nasıl temizlenir (iri pul, baş ve iç, siyah zar, yıkama)",
+ "sonraki": "SIRADAKİ: Levrek nasıl temizlenir?",
+ "kaynak": "Clovegarden 'Gray Mullet': kefal (Mugil cephalus) pulları çok iri ve sert, kazınırken etrafa saçılır; karın boşluğundaki siyah zar soyulur. meatsandsausages.com 'Cleaning Fish': pullar kuyruktan başa kazınır, poşet içinde kazınabilir; baş kesilir, iç organlar çıkarılır, siyah karın zarı ve omurga boyundaki kan çizgisi temizlenir. Leiths: pul poşet içinde kazınır, soğuk suyla yıkanır, kurulanır.",
+ "fotograflar": [
+  "kefal-1.jpg: Roberto Pillon, CC BY 3.0, commons File:Mugil_cephalus_Minorca.jpg",
+  "kefal-2.jpg: alboertoalcala (iNaturalist 454538467), CC BY 4.0, commons File:Mugil_cephalus_Mexico.jpg",
+  "temizlik-1.jpg: Wilfredor, CC0, commons File:Gutting_fish_in_Isla_Margarita.JPG"
+ ],
+ "satirlar": [
+  {
+   "kim": "eddy",
+   "soz": "Kefalin karnındaki siyah zarı unutma! Dört adımda temizle, kaydet!",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "kefal-1.jpg",
+    "yazi": "KEFAL NASIL TEMİZLENİR?",
+    "kredi": "Roberto Pillon · CC BY 3.0 · Wikimedia Commons",
+    "sigdir": true
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Bir: pulları iri ve serttir. Kuyruktan başa doğru, poşetin içinde kazı ki etrafa saçılmasın.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "kefal-2.jpg",
+    "yazi": "1 · İRİ PULLARI KAZI",
+    "kredi": "alboertoalcala · CC BY 4.0 · Wikimedia Commons",
+    "sigdir": true
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "İki: başı ayır, karnı yar ve içini çıkar.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "temizlik-1.jpg",
+    "yazi": "2 · BAŞI AYIR · İÇİNİ ÇIKAR",
+    "kredi": "Wilfredor · CC0 · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Üç: karındaki siyah zarı ve omurga boyundaki kanı bıçağın ucuyla kazı.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "kefal-1.jpg",
+    "yazi": "3 · SİYAH ZARI KAZI",
+    "kredi": "Roberto Pillon · CC BY 3.0 · Wikimedia Commons",
+    "sigdir": true
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Dört: bol soğuk suyla yıka ve kurula.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "kefal-2.jpg",
+    "yazi": "4 · YIKA · KURULA",
+    "kredi": "alboertoalcala · CC BY 4.0 · Wikimedia Commons",
+    "sigdir": true
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Sen kefali tavada mı yaparsın, buğulamada mı? Yorumlara yaz!",
+   "gorsel": {
+    "tip": "soru"
+   }
+  }
+ ],
+ "sinirlar_eddy": [
+  [
+   0.0,
+   4.12
+  ],
+  [
+   4.58,
+   10.33
+  ],
+  [
+   10.97,
+   14.23
+  ],
+  [
+   14.84,
+   19.03
+  ],
+  [
+   19.69,
+   21.96
+  ],
+  [
+   22.74,
+   25.71
+  ]
+ ]
+}
