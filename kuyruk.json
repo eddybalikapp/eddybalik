@@ -380,6 +380,43 @@
     "Küçükçekmece balıkçı",
     "balıkçı malzemeleri"
    ]
+  },
+  {
+   "tarih": "2026-12-28",
+   "onay": "Claude 22 Aralık 2026 (Erdinç kanal yönetimini tamamen Claude'a bıraktı; 'bana sorma, direkt uygula'). Kefal Nasıl Temizlenir (21 Aralık) videosunun bitişinde verilen 'SIRADAKİ: Levrek nasıl temizlenir?' sözü.",
+   "konu": "Levrek nasıl temizlenir (Balık Temizleme serisi 3. bölüm; İstavrit 14 Aralık, Kefal 21 Aralık)",
+   "seri": "Nasıl Temizlenir?",
+   "format": "Eddy'nin Balık Okulu (tools/make_okul.py), KURALLAR 0b: 20-28 sn, döngü, yorum_secenekleri",
+   "yorum_secenekleri": [
+    "IZGARA",
+    "BUĞULAMA"
+   ],
+   "sonraki": "SIRADAKİ: Çipura nasıl temizlenir?",
+   "title": "Levrek Nasıl Temizlenir? 4 Adım 🎣 #shorts",
+   "kaynak": "yemek.com/levrek-nasil-temizlenir (pullar önce; boyun altından yarılır, iki yüzgeç arasından açılır; ortadaki kan ve yağ alınır; bol suyla yıkanır; kulak kısmında iğne gibi keskin bir uç var, dikkat). Üretimde ikinci bir kaynakla doğrula.",
+   "satirlar_taslak": [
+    "Levreğin kulağında iğne gibi bir uç var, dikkat! Dört adımda temizle, kaydet!",
+    "Bir: pulları kuyruktan başa doğru, poşetin içinde kazı.",
+    "İki: karnı boyun altından aç, iki yüzgecin arasından ilerle.",
+    "Üç: ortadaki kanı ve yağı bıçağın ucuyla çıkar.",
+    "Dört: bol soğuk suyla yıka. Levreği ızgara mı yaparsın, buğulama mı? Yorumlara 1 ya da 2 yaz!"
+   ],
+   "fotograf_notu": "KURALLAR 2c + 0b: ilk karede levrek fotoğrafı (mümkünse temizlenmiş/tezgâhta), her adımda farklı fotoğraf; Wikimedia Commons CC0/PD/CC BY; kredileri açıklamadaki yer tutucuya yaz.",
+   "description": "🔔 Abone olup destekleyin! Yeni balıkçılık ipuçları ve düğüm videoları: @eddybalik\n📱 Eddy Balık uygulamasını dene (tahmin ve av günlüğü): https://www.eddybalik.com\n🧪 Eddy Balık Android uygulamasının test kullanıcısı ol, Google Play'e çıkmasına destek ol: https://play.google.com/apps/testing/com.eddybalik.gunluk\n\nLevreğin solungaç kapağında iğne gibi keskin bir uç var, eline batmasın! Pulları kuyruktan başa kazı, karnı boyun altından aç, ortadaki kan ve yağı çıkar, bol suyla yıka. Kaydet!\n\n🎣 Sen levreği nasıl pişiriyorsun? Yorumlara 1 ya da 2 yaz: 1 = IZGARA, 2 = BUĞULAMA\n\n#balıkavı #levrek #balıktemizleme #balıkçılık #shorts\n\nKaynak: yemek.com, \"Levrek Nasıl Temizlenir?\" (pul, karın, kan-yağ temizliği; kulak kısmındaki keskin uç uyarısı).\n📷 Fotoğraflar (Wikimedia Commons): <üretimde eklenecek>\n\n🎣 Bu video Tonguç Balıkçılık iş birliğiyle hazırlanmıştır. #reklam #işbirliği #sponsor\nAv malzemeleri: LRF, kamış, makine, yem, misina, iğne\n🌐 https://www.tongucbalikcilik.com/?utm_source=youtube&utm_medium=shorts&utm_campaign=eddybalik\n📞 0533 725 29 26\n📍 Cumhuriyet Mah., Aşık Veysel Cd. No:51/A, 34290 Küçükçekmece / İstanbul",
+   "tags": [
+    "Eddy Balık",
+    "balık avı",
+    "balıkçı",
+    "balıkçılık",
+    "shorts",
+    "levrek nasıl temizlenir",
+    "levrek",
+    "balık temizleme",
+    "balık nasıl temizlenir",
+    "Tonguç Balıkçılık",
+    "Küçükçekmece balıkçı",
+    "balıkçı malzemeleri"
+   ]
   }
  ]
 }

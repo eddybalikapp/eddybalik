@@ -382,10 +382,18 @@ if __name__ == "__main__":
     T, t = [], 0.15
     for i, du in enumerate(durs):
         T.append((t, du)); t += du + (0.9 if i == 0 else 0.25)  # kancadan sonra düşünme molası (geri sayım)
-    END = spec.get("bitis_sn", 3.4); ses_son = t; total = t + END
+    END = spec.get("bitis_sn", 1.8); ses_son = t; total = t + END  # BÜYÜME DÜZENİ 22.12.2026: kısa bitiş + döngü
+    ilk = {}; DONGU = 0.35
     print(f"toplam {total:.1f} sn")
 
     def frame(tt):
+        img = frame0(tt)
+        if tt > total - DONGU:  # döngü: son anda ilk kareye karış
+            if "img" not in ilk: ilk["img"] = frame0(0.15)
+            img = Image.blend(img, ilk["img"], ease((tt - (total - DONGU)) / DONGU))
+        return img
+
+    def frame0(tt):
         img, d = arka(tt)
         cur = None; ac = 0.0
         for i, (st, du) in enumerate(T):
@@ -404,7 +412,13 @@ if __name__ == "__main__":
             sponsor_card(img, d, 1370)
             return img
         # etiket
-        kutu_yazi(d, 540, 110, spec.get("etiket", "DOĞRU MU, YANLIŞ MI?"), F(54), WHITE, INK)
+        ys = spec.get("yorum_secenekleri")
+        if ys and cur is not None and cur >= len(S) - 1:  # BÜYÜME DÜZENİ: son satırda kolay yorum sorusu (1 / 2)
+            txt = f"YORUMA YAZ: 1 = {ys[0]} · 2 = {ys[1]}"; fs = 54
+            while fs > 30 and d.textlength(txt, font=F(fs)) > 900: fs -= 2
+            kutu_yazi(d, 540, 110, txt, F(fs), WHITE, RED)
+        else:
+            kutu_yazi(d, 540, 110, spec.get("etiket", "DOĞRU MU, YANLIŞ MI?"), F(54), WHITE, INK)
         sponsor_pill(d, 168)
         s = S[cur] if cur is not None else S[0]; st, du = T[cur] if cur is not None else T[0]
         k = (tt - st) / max(du, 0.1)

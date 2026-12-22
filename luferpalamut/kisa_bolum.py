@@ -22,7 +22,8 @@ rng = np.random.default_rng(7)
 FK.BUB = [(rng.uniform(0, W), rng.uniform(0, H), rng.uniform(4, 11), rng.uniform(30, 80)) for _ in range(26)]
 FK.WEEDS = [(x, rng.uniform(160, 320), rng.uniform(0, 6)) for x in (40, 130, 960, 1050)]
 ENC = ["-c:v", "libx264", "-crf", "21", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(FPS)]
-TITLE, END = 1.0, 3.8  # KURALLAR 2: başlık kartı en fazla 1 sn
+TITLE, END = 0.0, 1.8  # BÜYÜME DÜZENİ 22.12.2026: başlık kartı yok (ilk kare olayın kendisi), kısa bitiş + döngü
+DONGU = 0.35
 
 
 def ease(x): return FK.ease(x)
@@ -273,8 +274,25 @@ def make_frame(ep, T, total, end_at, Z):
             d.rounded_rectangle([W / 2 - 380, 1240, W / 2 + 380, 1350], 34, fill=(220, 40, 40), outline=(20, 20, 30), width=6)
             FK.outline_text(d, W / 2, 1262, "ABONE OL  @luferpalamut", FK.F(52, "Black"), (255, 255, 255), 0)
             FK.outline_text(d, W / 2, 1420, "Tonguç Balıkçılık iş birliğiyle", FK.F(38, "Bold"), (230, 245, 255), 4)
+        # BÜYÜME DÜZENİ: son replikten itibaren üstte kolay yorum sorusu (çocuk videosunda JSON'a yorum_secenekleri konmaz)
+        ys = ep.get("yorum_secenekleri")
+        if ys and T and t >= T[-1][0] and t <= end_at:
+            txt = f"YORUMA YAZ: 1 = {ys[0]} · 2 = {ys[1]}"; fs = 52
+            while fs > 30 and d.textlength(txt, font=FK.F(fs, "Black")) > 920: fs -= 2
+            tw = d.textlength(txt, font=FK.F(fs, "Black"))
+            d.rounded_rectangle([W / 2 - tw / 2 - 30, 70, W / 2 + tw / 2 + 30, 70 + fs + 40], 28, fill=(220, 40, 40), outline=(20, 20, 30), width=5)
+            FK.outline_text(d, W / 2, 88, txt, FK.F(fs, "Black"), (255, 255, 255), 0)
         return img
-    return frame
+
+    ilk = {}
+
+    def dongulu(t):  # döngü: son anda ilk kareye karış (başa sarınca kesinti olmaz)
+        img = frame(t)
+        if t > total - DONGU:
+            if "img" not in ilk: ilk["img"] = frame(0.05)
+            img = Image.blend(img.convert("RGB"), ilk["img"].convert("RGB"), ease((t - (total - DONGU)) / DONGU))
+        return img
+    return dongulu
 
 
 if __name__ == "__main__":

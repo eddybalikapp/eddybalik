@@ -12,6 +12,15 @@ Amaç: YouTube'un "birbirine çok benzeyen, seri üretilmiş içerik" (spam) kur
 - Gününde yüklenemeyen video için aynı gün ikinci video yüklenmez, sayı telafi edilmez.
 - **Çocuk videosunu doğru işaretle:** yüklemeden önce videonun asıl hedefi çocuk mu diye bak. Çocuk şarkısı, sayı/renk öğretme, başlık ya da açıklamada "çocuklar için", doğrudan çocuklara seslenen anlatım → made_for_kids "true" (7. bölümdeki "false" geçersiz). Genel aile/yetişkin mizahı, tarif → "false". Kararsız kalırsan "true". Seçilen değer ve nedeni bildirimde yazılır. "true" olan videoda yorumlar kapalıdır: yorum sorusu konmaz; sponsor bloğundaki reklam beyanı kalır, test daveti ve "Abone ol" satırı konmaz.
 
+## 0b. BÜYÜME DÜZENİ (22 Aralık 2026; Erdinç kanal yönetimini tamamen Claude'a bıraktı) — 2. bölümdeki başlık kartı ve bitiş kurallarıyla çelişirse BU BÖLÜM geçerlidir
+Veri (rapor/istatistik.json): videolar ~1.000-1.300 izlenmede duruyor, 25 videoda toplam 2 yorum, kanal ~10 abone. YouTube videoları ilk test kitlesine gösterip genişletmiyor; sebep düşük izlenme oranı ve etkileşim. Benzer büyük kanal (Fikri Kereviz, aile animasyonu, ~2,2 milyon abone) tanıdık karakterler ve sürekli seriyle büyüyor. Bu yüzden:
+- **Başlık kartı yok:** ilk kare doğrudan olayın kendisi (luferpalamut/kisa_bolum.py'de TITLE = 0). Bölüm adı ekrana kart olarak gelmez, başlıkta ve açıklamada durur.
+- **Kısa bitiş + döngü:** bitiş kartı 1,8 sn (önceden 3,8); son 0,35 sn'de video ilk kareye karışır (motor otomatik yapar). Son replik ilk repliğe bağlanacak şekilde yazılır (2. bölümdeki döngü kuralı).
+- **Kolay yorum (1 / 2):** made_for_kids "false" olacak her konuşmalı bölümün JSON'una `"yorum_secenekleri": ["<A>", "<B>"]` eklenir (her biri en fazla 12 harf, bitis.soru ile aynı iki seçenek). Motor son replikten itibaren üstte "YORUMA YAZ: 1 = A · 2 = B" şeridi gösterir. Açıklamadaki soru numaralı yazılır: "💬 Yorumlara 1 ya da 2 yaz: 1 = A, 2 = B". Çocuk videosunda (made_for_kids "true", yorumlar kapalı) bu alan KONMAZ.
+- **Tanıdık karakter + seri:** her fıkranın başlığında ya da ilk repliğinde kadrodan tanınan bir karakter adı geçer (Tosun Dayı, Kalkan Dede, Karabatak Kemal…). Tarifler "Sakın Bizi Yemeyun!" serisi olarak sürer (kanalın en istikrarlı türü, 1.065-1.171 izlenme).
+- **Değişmeyenler:** GÜVENLİ DÜZEN (Pzt/Çar/Cmt, haftada 3), çocuk işareti kuralı, sponsor bloğu ve reklam beyanı, test daveti, Karadeniz ağzı.
+- **Ölçüm:** 3 Ocak 2027 haftalık raporunda 28 Aralık'tan itibaren bu düzenle yayınlanan bölümler, 14-21 Aralık bölümleriyle karşılaştırılır (izlenme, yorum).
+
 ## 1. Genel
 - Erdinç'e soru sorma; görevler o izlemezken çalışır.
 - Şirket (SOCRadar) hesabı ve oguz.turker@socradar.io ile ilgili hiçbir connector kullanılmaz. Kullanılanlar: Zapier (YouTube bağlantısı `020a0baa-b39e-8d72-b12f-51b3871a1dbc` = Lüfer Palamut; Google AI Studio; Google Drive eddybalikapp@gmail.com), Claude'un Google Drive connector'ı (10 Aralık 2026'dan beri erdincoguzturker@gmail.com; "Lüfer Palamut sesler" klasörü bu hesapla paylaşıldı), vidIQ (yalnızca şarkı müziği), GitHub deposu eddybalikapp/eddybalik.
@@ -21,7 +30,7 @@ Amaç: YouTube'un "birbirine çok benzeyen, seri üretilmiş içerik" (spam) kur
 ## 2. İzlenme kuralları (9 Aralık 2026)
 - **YALNIZCA SHORTS (Erdinç 10 Aralık 2026):** Shorts videoları çok daha fazla izleniyor; bundan sonra kanala yalnızca dikey Shorts yüklenir: 1080x1920, en fazla 35 sn, başlık " #shorts" ile biter. Yatay/uzun bölüm (macera.py, seslendir.py, `bolumler/`) üretilmez ve yüklenmez; şarkıda fikra.py'nin yatay çıktısı yalnızca kisa_kes.py'ye ara dosyadır, kendisi yüklenmez. Hazır ya da kuyruktaki bir video bu şartlara uymuyorsa yüklenmez, bildirimde belirtilir.
 Kanal verisi: soru/çatışma başlıkları ~1.200-1.400 izlenme; saf bilgi videosu 663; kanal tanıtımı 11.
-- **İlk replik = en heyecanlı an.** Ortam kurma, karakter tanıtma, selamlaşma yok. Panik, şaşkınlık ya da soruyla aç ("Uy anam, kanca geliyor!", "Bu canavar da ne?!"). Başlık kartı en fazla 1 sn. Şarkı nakaratla açılır.
+- **İlk replik = en heyecanlı an.** Ortam kurma, karakter tanıtma, selamlaşma yok. Panik, şaşkınlık ya da soruyla aç ("Uy anam, kanca geliyor!", "Bu canavar da ne?!"). Başlık kartı yok (0b). Şarkı nakaratla açılır.
 - **Kısa:** 20-30 saniye, 6-7 kısa replik. Son sahne ilk sahneye bağlanacak şekilde yazılır (döngü hissi).
 - **Soru iki seçenekli:** `bitis.soru` ve açıklamadaki yorum sorusu iki şıklı ("Lüfer mi 🐟 Palamut mu 🐟?", "Kaçmalı mı, saklanmalı mı?"). Açık uçlu "Yorumlara yaz" sorusu yok.
 - **Başlık:** en fazla 40 karakter + " #shorts"; merak uyandıran olay ya da soru. "| Lüfer ile Palamut" ve "Karadeniz Fıkrası Tadında Çizgi Film" ekleri YOK. yuklenenler.json'daki hiçbir başlıkla aynı olmaz.

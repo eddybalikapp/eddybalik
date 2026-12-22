@@ -505,6 +505,16 @@ def bol(src, sozler, out_prefix, sinirlar=None):
     return out
 
 
+DONGU = 0.35
+
+
+def sigdir(d, txt, fs, maxw):
+    """Yazı maxw'ye sığana kadar puntoyu küçült (sigdir.fs'e yazar)."""
+    while fs > 28 and d.textlength(txt, font=F(fs)) > maxw - 50: fs -= 2
+    sigdir.fs = fs
+    return txt
+
+
 def main():
     a = sys.argv; spec = json.load(open(a[1], encoding="utf-8")); OUT = a[2]
     KARE = "--kare" in a; os.makedirs(f"{OUT}/ses", exist_ok=True)
@@ -530,12 +540,20 @@ def main():
     for i, du in enumerate(durs):
         T.append((t, du)); nxt = S[i + 1]["kim"] if i + 1 < len(S) else None
         t += du + (0.45 if nxt and nxt != S[i]["kim"] else 0.3)
-    ses_son = t + 0.2; END = 4.5; total = ses_son + END
+    ses_son = t + 0.2; END = spec.get("bitis_sn", 1.8); total = ses_son + END  # BÜYÜME DÜZENİ 22.12.2026: kısa bitiş + döngü
+    ilk = {}
     print(f"toplam {total:.1f} sn")
     if total > 179: print("UYARI: 3 dakikayı geçiyor!")
     starts = [st for st, _ in T]
 
     def frame(tt):
+        img = frame0(tt)
+        if tt > total - DONGU:  # döngü: son anda ilk kareye karış (izleyici başa sarınca kesinti olmaz)
+            if "img" not in ilk: ilk["img"] = frame0(0.3)
+            img = Image.blend(img, ilk["img"], ease((tt - (total - DONGU)) / DONGU))
+        return img
+
+    def frame0(tt):
         img, d = arka(tt)
         i = max(0, int(np.searchsorted(starts, tt, side="right")) - 1); st, du = T[i]
         ac = 0.0
@@ -556,7 +574,11 @@ def main():
             d.text((540, 1255), "www.eddybalik.com", font=F(60), fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=INK)
             MK.sponsor_card(img, d, 1400)
             return img
-        MK.kutu_yazi(d, 540, 64, spec.get("ust", f"EDDY'NİN BALIK OKULU · DERS {spec.get('ders', 1)}"), F(46), WHITE, INK, pad=22, r=24)
+        ys = spec.get("yorum_secenekleri")
+        if ys and tt >= 2.0:  # BÜYÜME DÜZENİ: üst şeritte kolay yorum sorusu (1 / 2)
+            MK.kutu_yazi(d, 540, 64, sigdir(d, f"YORUMA YAZ: 1 = {ys[0]} · 2 = {ys[1]}", 46, 940), F(sigdir.fs), WHITE, RED, pad=22, r=24)
+        else:
+            MK.kutu_yazi(d, 540, 64, spec.get("ust", f"EDDY'NİN BALIK OKULU · DERS {spec.get('ders', 1)}"), F(46), WHITE, INK, pad=22, r=24)
         MK.sponsor_pill(d, 118)
         # kart
         g = S[i]["_g"]; gs = i
