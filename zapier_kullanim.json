@@ -391,6 +391,22 @@
    "grup": "lp_yukleme",
    "islem": "youtube_upload",
    "adet": 1
+  },
+  {
+   "tarih": "2026-12-23",
+   "kanal": "luferpalamut",
+   "gorev": "sohbet: hatalı videoyu silme (Erdinç onayıyla)",
+   "grup": "yedek",
+   "islem": "youtube_silme",
+   "adet": 1
+  },
+  {
+   "tarih": "2026-12-23",
+   "kanal": "luferpalamut",
+   "gorev": "sohbet: hatalı videoyu silme (Erdinç onayıyla)",
+   "grup": "yedek",
+   "islem": "youtube_okuma",
+   "adet": 2
   }
  ]
 }
