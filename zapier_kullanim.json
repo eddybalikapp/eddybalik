@@ -367,6 +367,30 @@
    "grup": "lp_yukleme",
    "islem": "youtube_upload",
    "adet": 1
+  },
+  {
+   "tarih": "2026-12-23",
+   "kanal": "luferpalamut",
+   "gorev": "sohbet: hatalı video kontrolü",
+   "islem": "youtube_okuma",
+   "adet": 4,
+   "grup": "yedek"
+  },
+  {
+   "tarih": "2026-12-23",
+   "kanal": "luferpalamut",
+   "gorev": "sohbet: hatalı videoyu gizleme",
+   "islem": "youtube_guncelleme",
+   "adet": 1,
+   "grup": "yedek"
+  },
+  {
+   "tarih": "2026-12-23",
+   "kanal": "luferpalamut",
+   "gorev": "günlük yükleme (sohbetten)",
+   "grup": "lp_yukleme",
+   "islem": "youtube_upload",
+   "adet": 1
   }
  ]
 }
