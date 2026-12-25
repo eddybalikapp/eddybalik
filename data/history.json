@@ -1699,7 +1699,7 @@
 "home": "Everton",
 "away": "Sunderland",
 "pick": "1",
-"over25": 0.3615,
+"over25": 0.3616,
 "btts": 0.4218,
 "confidence": 32
 },
@@ -1723,7 +1723,7 @@
 "home": "Ipswich",
 "away": "Brentford",
 "pick": "2",
-"over25": 0.5607,
+"over25": 0.5606,
 "btts": 0.564,
 "confidence": 48
 },
@@ -1748,7 +1748,7 @@
 "away": "Liverpool",
 "pick": "1",
 "over25": 0.3501,
-"btts": 0.4215,
+"btts": 0.4216,
 "confidence": 25
 },
 "E0-2026-12-26-Newcastle-Man_City": {
@@ -1771,7 +1771,7 @@
 "home": "Coventry",
 "away": "Chelsea",
 "pick": "2",
-"over25": 0.626,
+"over25": 0.6259,
 "btts": 0.6445,
 "confidence": 29
 },
@@ -1784,7 +1784,7 @@
 "away": "Nott'm Forest",
 "pick": "1",
 "over25": 0.5326,
-"btts": 0.5727,
+"btts": 0.5726,
 "confidence": 27
 },
 "E0-2026-12-27-Crystal_Palace-Arsenal": {
@@ -1796,7 +1796,7 @@
 "away": "Arsenal",
 "pick": "2",
 "over25": 0.5329,
-"btts": 0.5166,
+"btts": 0.5167,
 "confidence": 58
 }
 }
