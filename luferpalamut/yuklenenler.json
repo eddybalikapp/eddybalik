@@ -1,243 +1,251 @@
 {
- "not": "Lüfer Palamut yüklemeleri. tur: fikra | sarki | bolum. video_id null olanlar ayrı zamanlanmış görevlerle yükleniyor (planlanan tarih).",
- "bolumler": [
-  {
-   "tarih": "2026-12-05",
-   "baslik": "Balıkçının Çizmesi",
-   "tur": "fikra",
-   "dosya": "fikra-01-cizme.mp4",
-   "video_id": "BX8cK74Hp1U"
-  },
-  {
-   "tarih": "2026-12-05",
-   "baslik": "Denizin Sesi Yarışması",
-   "tur": "fikra",
-   "dosya": "fikra-02-denizin-sesi.mp4",
-   "video_id": "uO0eUVm2ljI"
-  },
-  {
-   "tarih": "2026-12-06",
-   "baslik": "Balığı Tam Kıyıda Kaçırmak",
-   "tur": "bolum",
-   "dosya": "lufer-palamut-bolum-1-karadeniz2.mp4",
-   "video_id": "poBhFeXCBKQ",
-   "not": "2026-12-07 koyu Karadeniz şiveli Gemini sesli sürüm. Önceki yüklemeler (YShNRbxNLw4 sessiz, vufdNrLR90w hafif şive) silindi."
-  },
-  {
-   "tarih": "2026-12-06",
-   "baslik": "Parlayan Her Şey Altın Değil",
-   "tur": "fikra",
-   "dosya": "fikra-03-parlak-sey.mp4",
-   "video_id": null
-  },
-  {
-   "tarih": "2026-12-07",
-   "baslik": "Lüfer mi, Palamut mu?",
-   "tur": "bolum",
-   "dosya": "lufer-palamut-bolum-2-karadeniz.mp4",
-   "video_id": "57b_R2PAfs0",
-   "not": "Karadeniz ağzıyla Gemini sesli sürüm (balon_degistir.py + seslendir_parca.py). Sessiz sürüm hiç yüklenmedi."
-  },
-  {
-   "tarih": "2026-12-07",
-   "baslik": "Temiz Deniz Şarkısı",
-   "tur": "sarki",
-   "dosya": "sarki-01-temiz-deniz.mp4",
-   "video_id": "08V7QS2h4Dc",
-   "not": "17 Aralık 2026: çocuklara özel (made for kids) yapıldı."
-  },
-  {
-   "tarih": "2026-12-07",
-   "baslik": "Haftada 2 Kez Balık",
-   "tur": "bolum",
-   "dosya": "lufer-palamut-bolum-3-karadeniz.mp4",
-   "video_id": "ZcAY5e3XSo0",
-   "not": "Karadeniz ağzıyla Gemini sesli sürüm (balon_degistir.py + seslendir_parca.py). Sessiz sürüm hiç yüklenmedi."
-  },
-  {
-   "tarih": "2026-12-07",
-   "baslik": "Aşçı Martı'nın Izgara Balığı",
-   "tur": "bolum",
-   "dosya": "lufer-palamut-bolum-4-karadeniz.mp4",
-   "video_id": "btvmnI1p15Q",
-   "not": "Karadeniz ağzıyla Gemini sesli sürüm (balon_degistir.py + seslendir_parca.py). Sessiz sürüm hiç yüklenmedi."
-  },
-  {
-   "tarih": "2026-12-09",
-   "baslik": "Hamsiler Kardeş",
-   "tur": "sarki",
-   "dosya": "sarki-02-hamsiler-kardes.mp4",
-   "video_id": "sp17w-AEG3g",
-   "not": "17 Aralık 2026: çocuklara özel (made for kids) yapıldı."
-  },
-  {
-   "tarih": "2026-12-06",
-   "baslik": "Hamsi'ye Sürpriz Parti",
-   "tur": "fikra",
-   "dosya": "fikra-04-surpriz-parti.mp4",
-   "video_id": null,
-   "not": "Zapier YouTube yüklemesi throttled (2026-12-06); video main dalında hazır, elle veya sonraki görevle yüklenmeli"
-  },
-  {
-   "tarih": "2026-12-08",
-   "baslik": "Tosun Dayı Geliyor! 🐟😱 | Lüfer ile Palamut #shorts",
-   "tur": "kisa",
-   "dosya": "kisa-tosun-dayi.mp4",
-   "video_id": "YrISGivIa0Y"
-  },
-  {
-   "tarih": "2026-12-08",
-   "baslik": "Palamut Kaşığı Küpe Sandı! 😄🐟 | Lüfer ile Palamut #shorts",
-   "tur": "kisa",
-   "dosya": "kisa-cizme-kasik.mp4",
-   "video_id": "BWVxWGeI7Fs"
-  },
-  {
-   "tarih": "2026-12-08",
-   "baslik": "Lüfer ile Palamut'a Hoş Geldunuz! Kanal Tanıtımı",
-   "tur": "tanitim",
-   "dosya": "videos/lufer-palamut/tanitim-01-kanal-dikey.mp4",
-   "video_id": "kCAf-MBUKSk"
-  },
-  {
-   "tarih": "2026-12-09",
-   "baslik": "Yengeç Yaşar'ın Yol Tarifi 🦀🧭 | Lüfer ile Palamut #shorts",
-   "tur": "fikra",
-   "dosya": "videos/lufer-palamut/fikra-06-yol-tarifi-dikey.mp4",
-   "video_id": "sGV6rZju96g",
-   "not": "Çarşamba şarkı günüydü; vidIQ kredisi 2 (<25) olduğu için aile hikâyesi yapıldı."
-  },
-  {
-   "tarih": "2026-12-09",
-   "baslik": "Karabatak Poşete Takıldı! 😱 #shorts",
-   "tur": "fikra",
-   "dosya": "videos/lufer-palamut/fikra-07-karabatak-poset-dikey.mp4",
-   "video_id": "kcKVdhzIQOI",
-   "not": "Toplu üretim; aslında 2026-12-14 (Pazartesi) için hazırlanmıştı, Erdinç'in isteğiyle erken yüklendi."
-  },
-  {
-   "tarih": "2026-12-09",
-   "baslik": "Palamut Tarifi? Sakın Bizi Yemeyun! 🍳 #shorts",
-   "tur": "tarif",
-   "dosya": "videos/lufer-palamut/tarif-01-firinda-palamut-dikey.mp4",
-   "video_id": "gObJ1DDKUvI",
-   "not": "Toplu üretim; aslında 2026-12-15 (Salı) için hazırlanmıştı, Erdinç'in isteğiyle erken yüklendi."
-  },
-  {
-   "tarih": "2026-12-09",
-   "baslik": "Hamsi mi, İstavrit mi? 🐟 #shorts",
-   "tur": "bilgi",
-   "dosya": "videos/lufer-palamut/bilgi-01-hamsi-istavrit-dikey.mp4",
-   "video_id": "4s3ctx3Wxhc",
-   "not": "Toplu üretim; aslında 2026-12-17 (Perşembe) için hazırlanmıştı, Erdinç'in isteğiyle erken yüklendi."
-  },
-  {
-   "tarih": "2026-12-09",
-   "baslik": "Barbun Bey'in Aynası Kayboldu! 🪞 #shorts",
-   "tur": "fikra",
-   "dosya": "videos/lufer-palamut/fikra-08-barbun-aynasi-dikey.mp4",
-   "video_id": "qd-HU4YCzgs",
-   "not": "Toplu üretim; aslında 2026-12-18 (Cuma) için hazırlanmıştı, Erdinç'in isteğiyle erken yüklendi."
-  },
-  {
-   "tarih": "2026-12-10",
-   "baslik": "Kalkan mı, Barbun mu? 🐠 #shorts",
-   "tur": "bilgi",
-   "dosya": "videos/lufer-palamut/bilgi-02-kalkan-barbun-dikey.mp4",
-   "video_id": "JdGEjlbCucU",
-   "not": "Günlük görev (Perşembe), yeni üretim; 3 Zapier işlemi."
-  },
-  {
-   "tarih": "2026-12-11",
-   "baslik": "Makaran Hep Dolaşıyorsa Bunu İzle 🎣 #shorts",
-   "tur": "okul",
-   "dosya": "videos/lufer-palamut/okul-01-takim-ve-misina-dikey.mp4",
-   "video_id": "amVmpel1XmM",
-   "not": "Eddy'nin Balık Okulu (tools/make_okul.py, specs/okul/); Erdinç'in isteğiyle Lüfer Palamut kanalında, 80-100 sn."
-  },
-  {
-   "tarih": "2026-12-11",
-   "baslik": "Düğümün Kopmasın: 3 Temel Düğüm 🎣 #shorts",
-   "tur": "okul",
-   "dosya": "videos/lufer-palamut/okul-02-dugumler-dikey.mp4",
-   "video_id": "XuFXIWAgg8A",
-   "not": "Eddy'nin Balık Okulu (tools/make_okul.py, specs/okul/); Erdinç'in isteğiyle Lüfer Palamut kanalında, 80-100 sn."
-  },
-  {
-   "tarih": "2026-12-11",
-   "baslik": "Yemli Avda Balık Kaçırma: 3 Sır 🎣 #shorts",
-   "tur": "okul",
-   "dosya": "videos/lufer-palamut/okul-03-yemli-av-dikey.mp4",
-   "video_id": "JPLKbnK5Lr8",
-   "not": "Eddy'nin Balık Okulu (tools/make_okul.py, specs/okul/); Erdinç'in isteğiyle Lüfer Palamut kanalında, 80-100 sn."
-  },
-  {
-   "tarih": "2026-12-11",
-   "baslik": "Düdük Çaldı, Kim Batayr?! 😱 #shorts",
-   "tur": "fikra",
-   "dosya": "fikra-09-mutur-duduk-dikey.mp4",
-   "video_id": "rPeC1alXGmw"
-  },
-  {
-   "tarih": "2026-12-12",
-   "baslik": "Kalkan Dede'nin Gözleri Kaydı! 😱 #shorts",
-   "tur": "fikra",
-   "dosya": "videos/lufer-palamut/fikra-10-kalkan-gozleri-dikey.mp4",
-   "video_id": "mqleHLdvf5E",
-   "not": "Cumartesi; sıra şarkıdaydı ama vidIQ kredisi 2 (<25) olduğu için fıkra yapıldı. Yeni üretim, 3 Zapier işlemi."
-  },
-  {
-   "tarih": "2026-12-13",
-   "baslik": "Palamut Altın Buldu! ✨🐟 #shorts",
-   "tur": "kisa",
-   "dosya": "kisa-parlak-altin.mp4",
-   "video_id": "RHMbss8dP_c"
-  },
-  {
-   "tarih": "2026-12-14",
-   "baslik": "Tosun Dayı Mağaraya Sıkıştı! 😱 #shorts",
-   "tur": "fikra",
-   "dosya": "fikra-11-tosun-sikisti-dikey.mp4",
-   "video_id": "kZjOB9s4x_M"
-  },
-  {
-   "tarih": "2026-12-15",
-   "baslik": "Hamsi Tava Tarifi? Sakın Bizi Yemeyun! 🍳 #shorts",
-   "tur": "tarif",
-   "dosya": "tarif-02-hamsi-tava-dikey.mp4",
-   "video_id": "GSm8BVMUTOw"
-  },
-  {
-   "tarih": "2026-12-16",
-   "baslik": "Yeni Yıl Erken mi Geldi?! 🎁 #shorts",
-   "tur": "fikra",
-   "dosya": "videos/lufer-palamut/fikra-13-yeni-yil-erken-dikey.mp4",
-   "video_id": "NhlkHAfe9S8",
-   "not": "Çarşamba, yılbaşı gündemi. Yeni üretim, 3 Zapier işlemi (yedek aşımı Erdinç onayıyla)."
-  },
-  {
-   "tarih": "2026-12-19",
-   "baslik": "Bu Mağara Konuşuyor! 😱 #shorts",
-   "tur": "fikra",
-   "dosya": "videos/lufer-palamut/fikra-14-konusan-magara-dikey.mp4",
-   "video_id": "hfiPn8Z5eS0",
-   "not": "Cumartesi; hazır videodan (Pazar toplu üretimi), 1 Zapier işlemi. made_for_kids false (genel aile mizahı)."
-  },
-  {
-   "tarih": "2026-12-21",
-   "baslik": "İstavrit'in Gözlüğü Nerede?! 🤓 #shorts",
-   "tur": "fikra",
-   "dosya": "videos/lufer-palamut/fikra-12-istavrit-gozlugu-dikey.mp4",
-   "video_id": "QtWK6IqUHfE",
-   "not": "Pazartesi; hazır videodan (Pazar toplu üretimi), 1 Zapier işlemi. made_for_kids false (genel aile mizahı)."
-  },
-  {
-   "tarih": "2026-12-23",
-   "baslik": "Ton Balığı mı, Yunus mu? 🐬 #shorts",
-   "tur": "bilgi",
-   "dosya": "videos/lufer-palamut/bilgi-03-ton-yunus-dikey.mp4",
-   "video_id": "EF2Ra-MzsFo",
-   "not": "Sohbetten, Erdinç'in isteğiyle akşam görevi yerine öğlen yüklendi. 22 Aralık'taki 3D yapay zekâ videosu lElqn-5j9pM Erdinç onayıyla silindi."
-  }
- ]
+  "not": "Lüfer Palamut yüklemeleri. tur: fikra | sarki | bolum. video_id null olanlar ayrı zamanlanmış görevlerle yükleniyor (planlanan tarih).",
+  "bolumler": [
+    {
+      "tarih": "2026-12-05",
+      "baslik": "Balıkçının Çizmesi",
+      "tur": "fikra",
+      "dosya": "fikra-01-cizme.mp4",
+      "video_id": "BX8cK74Hp1U"
+    },
+    {
+      "tarih": "2026-12-05",
+      "baslik": "Denizin Sesi Yarışması",
+      "tur": "fikra",
+      "dosya": "fikra-02-denizin-sesi.mp4",
+      "video_id": "uO0eUVm2ljI"
+    },
+    {
+      "tarih": "2026-12-06",
+      "baslik": "Balığı Tam Kıyıda Kaçırmak",
+      "tur": "bolum",
+      "dosya": "lufer-palamut-bolum-1-karadeniz2.mp4",
+      "video_id": "poBhFeXCBKQ",
+      "not": "2026-12-07 koyu Karadeniz şiveli Gemini sesli sürüm. Önceki yüklemeler (YShNRbxNLw4 sessiz, vufdNrLR90w hafif şive) silindi."
+    },
+    {
+      "tarih": "2026-12-06",
+      "baslik": "Parlayan Her Şey Altın Değil",
+      "tur": "fikra",
+      "dosya": "fikra-03-parlak-sey.mp4",
+      "video_id": null
+    },
+    {
+      "tarih": "2026-12-07",
+      "baslik": "Lüfer mi, Palamut mu?",
+      "tur": "bolum",
+      "dosya": "lufer-palamut-bolum-2-karadeniz.mp4",
+      "video_id": "57b_R2PAfs0",
+      "not": "Karadeniz ağzıyla Gemini sesli sürüm (balon_degistir.py + seslendir_parca.py). Sessiz sürüm hiç yüklenmedi."
+    },
+    {
+      "tarih": "2026-12-07",
+      "baslik": "Temiz Deniz Şarkısı",
+      "tur": "sarki",
+      "dosya": "sarki-01-temiz-deniz.mp4",
+      "video_id": "08V7QS2h4Dc",
+      "not": "17 Aralık 2026: çocuklara özel (made for kids) yapıldı."
+    },
+    {
+      "tarih": "2026-12-07",
+      "baslik": "Haftada 2 Kez Balık",
+      "tur": "bolum",
+      "dosya": "lufer-palamut-bolum-3-karadeniz.mp4",
+      "video_id": "ZcAY5e3XSo0",
+      "not": "Karadeniz ağzıyla Gemini sesli sürüm (balon_degistir.py + seslendir_parca.py). Sessiz sürüm hiç yüklenmedi."
+    },
+    {
+      "tarih": "2026-12-07",
+      "baslik": "Aşçı Martı'nın Izgara Balığı",
+      "tur": "bolum",
+      "dosya": "lufer-palamut-bolum-4-karadeniz.mp4",
+      "video_id": "btvmnI1p15Q",
+      "not": "Karadeniz ağzıyla Gemini sesli sürüm (balon_degistir.py + seslendir_parca.py). Sessiz sürüm hiç yüklenmedi."
+    },
+    {
+      "tarih": "2026-12-09",
+      "baslik": "Hamsiler Kardeş",
+      "tur": "sarki",
+      "dosya": "sarki-02-hamsiler-kardes.mp4",
+      "video_id": "sp17w-AEG3g",
+      "not": "17 Aralık 2026: çocuklara özel (made for kids) yapıldı."
+    },
+    {
+      "tarih": "2026-12-06",
+      "baslik": "Hamsi'ye Sürpriz Parti",
+      "tur": "fikra",
+      "dosya": "fikra-04-surpriz-parti.mp4",
+      "video_id": null,
+      "not": "Zapier YouTube yüklemesi throttled (2026-12-06); video main dalında hazır, elle veya sonraki görevle yüklenmeli"
+    },
+    {
+      "tarih": "2026-12-08",
+      "baslik": "Tosun Dayı Geliyor! 🐟😱 | Lüfer ile Palamut #shorts",
+      "tur": "kisa",
+      "dosya": "kisa-tosun-dayi.mp4",
+      "video_id": "YrISGivIa0Y"
+    },
+    {
+      "tarih": "2026-12-08",
+      "baslik": "Palamut Kaşığı Küpe Sandı! 😄🐟 | Lüfer ile Palamut #shorts",
+      "tur": "kisa",
+      "dosya": "kisa-cizme-kasik.mp4",
+      "video_id": "BWVxWGeI7Fs"
+    },
+    {
+      "tarih": "2026-12-08",
+      "baslik": "Lüfer ile Palamut'a Hoş Geldunuz! Kanal Tanıtımı",
+      "tur": "tanitim",
+      "dosya": "videos/lufer-palamut/tanitim-01-kanal-dikey.mp4",
+      "video_id": "kCAf-MBUKSk"
+    },
+    {
+      "tarih": "2026-12-09",
+      "baslik": "Yengeç Yaşar'ın Yol Tarifi 🦀🧭 | Lüfer ile Palamut #shorts",
+      "tur": "fikra",
+      "dosya": "videos/lufer-palamut/fikra-06-yol-tarifi-dikey.mp4",
+      "video_id": "sGV6rZju96g",
+      "not": "Çarşamba şarkı günüydü; vidIQ kredisi 2 (<25) olduğu için aile hikâyesi yapıldı."
+    },
+    {
+      "tarih": "2026-12-09",
+      "baslik": "Karabatak Poşete Takıldı! 😱 #shorts",
+      "tur": "fikra",
+      "dosya": "videos/lufer-palamut/fikra-07-karabatak-poset-dikey.mp4",
+      "video_id": "kcKVdhzIQOI",
+      "not": "Toplu üretim; aslında 2026-12-14 (Pazartesi) için hazırlanmıştı, Erdinç'in isteğiyle erken yüklendi."
+    },
+    {
+      "tarih": "2026-12-09",
+      "baslik": "Palamut Tarifi? Sakın Bizi Yemeyun! 🍳 #shorts",
+      "tur": "tarif",
+      "dosya": "videos/lufer-palamut/tarif-01-firinda-palamut-dikey.mp4",
+      "video_id": "gObJ1DDKUvI",
+      "not": "Toplu üretim; aslında 2026-12-15 (Salı) için hazırlanmıştı, Erdinç'in isteğiyle erken yüklendi."
+    },
+    {
+      "tarih": "2026-12-09",
+      "baslik": "Hamsi mi, İstavrit mi? 🐟 #shorts",
+      "tur": "bilgi",
+      "dosya": "videos/lufer-palamut/bilgi-01-hamsi-istavrit-dikey.mp4",
+      "video_id": "4s3ctx3Wxhc",
+      "not": "Toplu üretim; aslında 2026-12-17 (Perşembe) için hazırlanmıştı, Erdinç'in isteğiyle erken yüklendi."
+    },
+    {
+      "tarih": "2026-12-09",
+      "baslik": "Barbun Bey'in Aynası Kayboldu! 🪞 #shorts",
+      "tur": "fikra",
+      "dosya": "videos/lufer-palamut/fikra-08-barbun-aynasi-dikey.mp4",
+      "video_id": "qd-HU4YCzgs",
+      "not": "Toplu üretim; aslında 2026-12-18 (Cuma) için hazırlanmıştı, Erdinç'in isteğiyle erken yüklendi."
+    },
+    {
+      "tarih": "2026-12-10",
+      "baslik": "Kalkan mı, Barbun mu? 🐠 #shorts",
+      "tur": "bilgi",
+      "dosya": "videos/lufer-palamut/bilgi-02-kalkan-barbun-dikey.mp4",
+      "video_id": "JdGEjlbCucU",
+      "not": "Günlük görev (Perşembe), yeni üretim; 3 Zapier işlemi."
+    },
+    {
+      "tarih": "2026-12-11",
+      "baslik": "Makaran Hep Dolaşıyorsa Bunu İzle 🎣 #shorts",
+      "tur": "okul",
+      "dosya": "videos/lufer-palamut/okul-01-takim-ve-misina-dikey.mp4",
+      "video_id": "amVmpel1XmM",
+      "not": "Eddy'nin Balık Okulu (tools/make_okul.py, specs/okul/); Erdinç'in isteğiyle Lüfer Palamut kanalında, 80-100 sn."
+    },
+    {
+      "tarih": "2026-12-11",
+      "baslik": "Düğümün Kopmasın: 3 Temel Düğüm 🎣 #shorts",
+      "tur": "okul",
+      "dosya": "videos/lufer-palamut/okul-02-dugumler-dikey.mp4",
+      "video_id": "XuFXIWAgg8A",
+      "not": "Eddy'nin Balık Okulu (tools/make_okul.py, specs/okul/); Erdinç'in isteğiyle Lüfer Palamut kanalında, 80-100 sn."
+    },
+    {
+      "tarih": "2026-12-11",
+      "baslik": "Yemli Avda Balık Kaçırma: 3 Sır 🎣 #shorts",
+      "tur": "okul",
+      "dosya": "videos/lufer-palamut/okul-03-yemli-av-dikey.mp4",
+      "video_id": "JPLKbnK5Lr8",
+      "not": "Eddy'nin Balık Okulu (tools/make_okul.py, specs/okul/); Erdinç'in isteğiyle Lüfer Palamut kanalında, 80-100 sn."
+    },
+    {
+      "tarih": "2026-12-11",
+      "baslik": "Düdük Çaldı, Kim Batayr?! 😱 #shorts",
+      "tur": "fikra",
+      "dosya": "fikra-09-mutur-duduk-dikey.mp4",
+      "video_id": "rPeC1alXGmw"
+    },
+    {
+      "tarih": "2026-12-12",
+      "baslik": "Kalkan Dede'nin Gözleri Kaydı! 😱 #shorts",
+      "tur": "fikra",
+      "dosya": "videos/lufer-palamut/fikra-10-kalkan-gozleri-dikey.mp4",
+      "video_id": "mqleHLdvf5E",
+      "not": "Cumartesi; sıra şarkıdaydı ama vidIQ kredisi 2 (<25) olduğu için fıkra yapıldı. Yeni üretim, 3 Zapier işlemi."
+    },
+    {
+      "tarih": "2026-12-13",
+      "baslik": "Palamut Altın Buldu! ✨🐟 #shorts",
+      "tur": "kisa",
+      "dosya": "kisa-parlak-altin.mp4",
+      "video_id": "RHMbss8dP_c"
+    },
+    {
+      "tarih": "2026-12-14",
+      "baslik": "Tosun Dayı Mağaraya Sıkıştı! 😱 #shorts",
+      "tur": "fikra",
+      "dosya": "fikra-11-tosun-sikisti-dikey.mp4",
+      "video_id": "kZjOB9s4x_M"
+    },
+    {
+      "tarih": "2026-12-15",
+      "baslik": "Hamsi Tava Tarifi? Sakın Bizi Yemeyun! 🍳 #shorts",
+      "tur": "tarif",
+      "dosya": "tarif-02-hamsi-tava-dikey.mp4",
+      "video_id": "GSm8BVMUTOw"
+    },
+    {
+      "tarih": "2026-12-16",
+      "baslik": "Yeni Yıl Erken mi Geldi?! 🎁 #shorts",
+      "tur": "fikra",
+      "dosya": "videos/lufer-palamut/fikra-13-yeni-yil-erken-dikey.mp4",
+      "video_id": "NhlkHAfe9S8",
+      "not": "Çarşamba, yılbaşı gündemi. Yeni üretim, 3 Zapier işlemi (yedek aşımı Erdinç onayıyla)."
+    },
+    {
+      "tarih": "2026-12-19",
+      "baslik": "Bu Mağara Konuşuyor! 😱 #shorts",
+      "tur": "fikra",
+      "dosya": "videos/lufer-palamut/fikra-14-konusan-magara-dikey.mp4",
+      "video_id": "hfiPn8Z5eS0",
+      "not": "Cumartesi; hazır videodan (Pazar toplu üretimi), 1 Zapier işlemi. made_for_kids false (genel aile mizahı)."
+    },
+    {
+      "tarih": "2026-12-21",
+      "baslik": "İstavrit'in Gözlüğü Nerede?! 🤓 #shorts",
+      "tur": "fikra",
+      "dosya": "videos/lufer-palamut/fikra-12-istavrit-gozlugu-dikey.mp4",
+      "video_id": "QtWK6IqUHfE",
+      "not": "Pazartesi; hazır videodan (Pazar toplu üretimi), 1 Zapier işlemi. made_for_kids false (genel aile mizahı)."
+    },
+    {
+      "tarih": "2026-12-23",
+      "baslik": "Ton Balığı mı, Yunus mu? 🐬 #shorts",
+      "tur": "bilgi",
+      "dosya": "videos/lufer-palamut/bilgi-03-ton-yunus-dikey.mp4",
+      "video_id": "EF2Ra-MzsFo",
+      "not": "Sohbetten, Erdinç'in isteğiyle akşam görevi yerine öğlen yüklendi. 22 Aralık'taki 3D yapay zekâ videosu lElqn-5j9pM Erdinç onayıyla silindi."
+    },
+    {
+      "tarih": "2026-12-26",
+      "baslik": "Karabatak Kemal Hediye Getirdi?! 🎁 #shorts",
+      "tur": "fikra",
+      "dosya": "videos/lufer-palamut/fikra-15-karabatak-hediye-dikey.mp4",
+      "video_id": "IJKi5eu5RDw",
+      "not": "Cumartesi; hazır videodan (Pazar toplu üretimi), 1 Zapier işlemi. made_for_kids false (genel aile mizahı, yılbaşı gündemi)."
+    }
+  ]
 }
