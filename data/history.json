@@ -1711,8 +1711,8 @@
 "home": "Fulham",
 "away": "Brighton",
 "pick": "2",
-"over25": 0.3183,
-"btts": 0.3964,
+"over25": 0.3184,
+"btts": 0.3965,
 "confidence": 23
 },
 "E0-2026-12-26-Ipswich-Brentford": {
@@ -1723,7 +1723,7 @@
 "home": "Ipswich",
 "away": "Brentford",
 "pick": "2",
-"over25": 0.5606,
+"over25": 0.5605,
 "btts": 0.564,
 "confidence": 48
 },
@@ -1747,8 +1747,8 @@
 "home": "Hull",
 "away": "Liverpool",
 "pick": "1",
-"over25": 0.3501,
-"btts": 0.4216,
+"over25": 0.3502,
+"btts": 0.4217,
 "confidence": 25
 },
 "E0-2026-12-26-Newcastle-Man_City": {
@@ -1759,7 +1759,7 @@
 "home": "Newcastle",
 "away": "Man City",
 "pick": "2",
-"over25": 0.537,
+"over25": 0.5369,
 "btts": 0.5869,
 "confidence": 9
 },
@@ -1771,8 +1771,8 @@
 "home": "Coventry",
 "away": "Chelsea",
 "pick": "2",
-"over25": 0.6259,
-"btts": 0.6445,
+"over25": 0.6258,
+"btts": 0.6444,
 "confidence": 29
 },
 "E0-2026-12-27-Man_United-Nott'm_Forest": {
@@ -1795,7 +1795,7 @@
 "home": "Crystal Palace",
 "away": "Arsenal",
 "pick": "2",
-"over25": 0.5329,
+"over25": 0.5328,
 "btts": 0.5167,
 "confidence": 58
 }
