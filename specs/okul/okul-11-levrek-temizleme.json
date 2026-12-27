@@ -1,0 +1,99 @@
+{
+ "slug": "okul-11-levrek-temizleme",
+ "ders": 11,
+ "ust": "EDDY'NİN BALIK OKULU · LEVREK",
+ "baslik": "Levrek Nasıl Temizlenir? 4 Adım 🎣 #shorts",
+ "konu": "Levrek nasıl temizlenir (Balık Temizleme serisi 3. bölüm; İstavrit 14 Aralık, Kefal 21 Aralık)",
+ "sonraki": "SIRADAKİ: Çipura nasıl temizlenir?",
+ "yorum_secenekleri": [
+  "IZGARA",
+  "BUĞULAMA"
+ ],
+ "kaynak": "yemek.com 'Levrek Nasıl Temizlenir?': pullar temizlenir; boyun altından yarılıp iki yüzgecin arasından açılır; ortadaki yağ ve kan tabakaları dikkatlice alınır; temiz suyla yıkanır; 'levreğin kulak kısmında iğne gibi keskin bir kısım bulunur', el batmasın. The Fish Society 'Sea Bass': levreğin dikenleri ve 'jilet gibi keskin solungaç kapakları' var. meatsandsausages.com 'Cleaning Fish' (genel): pullar kuyruktan başa doğru kazınır, saçılmasın diye poşet içinde kazınabilir.",
+ "fotograflar": [
+  "levrek-1.jpg: Roberto Pillon, CC BY, commons File:Dicentrarchus_labrax_Minorca.jpg (FishBase'de aynı seri CC-BY)",
+  "levrek-2.jpg: daczison (iNaturalist 316467200), CC BY 4.0, commons File:Dicentrarchus_labrax_316467200.jpg",
+  "temizlik-1.jpg: Wilfredor, CC0, commons File:Gutting_fish_in_Isla_Margarita.JPG"
+ ],
+ "satirlar": [
+  {
+   "kim": "eddy",
+   "soz": "Levreğin kulağı iğne gibi keskin, dikkat! Dört adımda temizle, kaydet!",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "levrek-1.jpg",
+    "yazi": "LEVREK NASIL TEMİZLENİR?",
+    "kredi": "Roberto Pillon · CC BY · Wikimedia Commons",
+    "sigdir": true
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Bir: pulları kuyruktan başa doğru, poşetin içinde kazı.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "levrek-2.jpg",
+    "yazi": "1 · PULLARI KAZI",
+    "kredi": "daczison (iNaturalist 316467200) · CC BY 4.0 · Wikimedia Commons",
+    "sigdir": true
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "İki: karnı boyun altından yar, iki yüzgecin arasından ilerle.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "temizlik-1.jpg",
+    "yazi": "2 · KARNI AÇ",
+    "kredi": "Wilfredor · CC0 · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Üç: ortadaki kanı ve yağı dikkatlice çıkar.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "levrek-1.jpg",
+    "yazi": "3 · KANI VE YAĞI AL",
+    "kredi": "Roberto Pillon · CC BY · Wikimedia Commons",
+    "sigdir": true
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Dört: temiz suyla iyice yıka. Levreği ızgara mı yaparsın, buğulama mı? Yorumlara 1 ya da 2 yaz!",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "levrek-2.jpg",
+    "yazi": "4 · BOL SUYLA YIKA",
+    "kredi": "daczison (iNaturalist 316467200) · CC BY 4.0 · Wikimedia Commons",
+    "sigdir": true
+   }
+  }
+ ],
+ "sinirlar_eddy": [
+  [
+   0.09,
+   4.76
+  ],
+  [
+   5.19,
+   8.58
+  ],
+  [
+   8.93,
+   12.96
+  ],
+  [
+   13.35,
+   16.14
+  ],
+  [
+   16.53,
+   23.33
+  ]
+ ],
+ "ses": "Gemini TTS, voiceName Charon",
+ "yayin_tarihi": "2026-12-28",
+ "ses_dosyasi": "Drive eddy-toplu-2026-12-27.wav (24.40-47.73 sn)"
+}

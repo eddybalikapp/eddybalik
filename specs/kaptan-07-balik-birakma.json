@@ -1,0 +1,80 @@
+{
+ "slug": "kaptan-07-balik-birakma",
+ "baslik": "Balık Nasıl Geri Bırakılır? 🎣 #shorts",
+ "etiket": "BU HATAYI YAPIYOR MUSUN?",
+ "secenekler": [
+  "EVET",
+  "HAYIR"
+ ],
+ "cevap": "HATA",
+ "yorum_secenekleri": [
+  "EVET",
+  "HAYIR"
+ ],
+ "konu": "Balık nasıl geri bırakılır (küçük balığı doğru bırakmak; 25 Aralık istavrit boyu videosunun devamı)",
+ "kaynak": "Virginia DWR 'Grab a Big Net and Keep Your Hands Wet: Catch-and-Release Best Practices' (dwr.virginia.gov): balığı asla kuru elle tutma; fotoğrafı kısa tut, balığı hemen suya döndür; iğne çok derindeyse misinayı iğne gözüne olabildiğince yakın kes; elini solungaçlardan uzak tut; balığı ileri doğru hafifçe hareket ettir, hazır olunca elinden yüzüp gider. PIRSA (Güney Avustralya hükümeti) 'Handling and releasing your catch': koruyucu sümüksü tabakayı korumak için ıslak elle ya da eldivenle tut; sudan dışarıda kalma süresini en aza indir; bırakılacaksa iğneyi mümkünse suyun içinde çıkar; solungaçlara dokunma. (Taslaktaki '60 sn' ve 'göz' bilgisi ikinci kaynakla doğrulanamadığı için çıkarıldı.)",
+ "fotograflar": [
+  "mirmir-2.jpg: Julien Renoult, CC BY 4.0, commons File:Lithognathus_mormyrus_144320294.jpg (iNaturalist 144320294)",
+  "cipura-2.jpg: Roberto Pillon, CC BY 3.0, commons File:Sparus_aurata_Sardegna.jpg",
+  "mirmir-1.jpg: Roberto Pillon, CC BY, commons File:Lithognathus_mormyrus_2.jpg"
+ ],
+ "satirlar": [
+  {
+   "soz": "Küçük balığı kuru elle mi tutuyorsun? Evet mi, hayır mı?",
+   "foto": "mirmir-2.jpg"
+  },
+  {
+   "soz": "Hata! Kuru el balığın kaygan koruyucu tabakasını bozar. Elini ıslat.",
+   "ikon": "yanlis",
+   "deger": "ELİNİ ISLAT"
+  },
+  {
+   "soz": "İğneyi mümkünse suyun içinde çıkar, balığı havada az tut.",
+   "foto": "cipura-2.jpg",
+   "deger": "İĞNE\nsuda çıksın"
+  },
+  {
+   "soz": "İğneyi yutmuşsa zorla çekme, misinayı iğneye en yakın yerden kes.",
+   "ikon": "yazi",
+   "deger": "YUTTUYSA\nmisinayı kes"
+  },
+  {
+   "soz": "Solungaçlarına dokunmadan yavaşça suya bırak. Kaydet!",
+   "foto": "mirmir-1.jpg",
+   "deger": "SOLUNGAÇ\ndokunma"
+  },
+  {
+   "soz": "Sen elini ıslatıyor musun? Yorumlara 1 ya da 2 yaz!",
+   "ikon": "soru"
+  }
+ ],
+ "ses": "Gemini TTS, voiceName Charon",
+ "yayin_tarihi": "2026-12-27",
+ "sinirlar": [
+  [
+   0.0,
+   3.31
+  ],
+  [
+   3.66,
+   8.2
+  ],
+  [
+   8.65,
+   12.25
+  ],
+  [
+   12.6,
+   16.9
+  ],
+  [
+   17.15,
+   20.82
+  ],
+  [
+   21.26,
+   24.24
+  ]
+ ],
+ "ses_dosyasi": "Drive eddy-toplu-2026-12-27.wav (0.00-24.40 sn)"
+}

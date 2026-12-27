@@ -42,4 +42,5 @@
 - Tavsiye: amatör balıkçı belgesi nedir, nasıl alınır (YALNIZCA resmi kaynaktan doğrula)
 
 ## Söz verilen sıradaki bölüm (KURALLAR 2c seri)
-- **Levrek nasıl temizlenir?** — "Kefal Nasıl Temizlenir" (21 Aralık 2026) videosunun bitişinde söz verildi. Bir sonraki üretimde ÖNCELİKLİ; Balık Okulu tarzı, 25-40 sn, gerçek fotoğraflar (levrek-1/2 + temizlik-1), bitiş kartında yeni "SIRADAKİ".
+- ~~Levrek nasıl temizlenir?~~ — üretildi (28 Aralık 2026 yayını).
+- **Çipura nasıl temizlenir?** — "Levrek Nasıl Temizlenir" (28 Aralık 2026) bitişinde söz verildi; kuyruk.json 'taslaklar' 3 Ocak 2027.
