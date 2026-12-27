@@ -410,6 +410,11 @@ if __name__ == "__main__":
             kutu_yazi(d, 540, 1135, "Eddy Balık uygulamasını dene", F(50, "ExtraBold"), INK, YEL)
             d.text((540, 1232), "www.eddybalik.com", font=F(60), fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=INK)
             sponsor_card(img, d, 1370)
+            ys = spec.get("yorum_secenekleri")
+            if ys:  # 27.12: kolay yorum sorusu bitiş kartında da dursun
+                txt = f"YORUMA YAZ: 1 = {ys[0]} · 2 = {ys[1]}"; fs = 54
+                while fs > 30 and d.textlength(txt, font=F(fs)) > 900: fs -= 2
+                kutu_yazi(d, 540, 110, txt, F(fs), WHITE, RED)
             return img
         # etiket
         ys = spec.get("yorum_secenekleri")

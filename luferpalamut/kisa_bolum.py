@@ -276,7 +276,7 @@ def make_frame(ep, T, total, end_at, Z):
             FK.outline_text(d, W / 2, 1420, "Tonguç Balıkçılık iş birliğiyle", FK.F(38, "Bold"), (230, 245, 255), 4)
         # BÜYÜME DÜZENİ: son replikten itibaren üstte kolay yorum sorusu (çocuk videosunda JSON'a yorum_secenekleri konmaz)
         ys = ep.get("yorum_secenekleri")
-        if ys and T and t >= T[-1][0] and t <= end_at:
+        if ys and T and t >= T[-1][0]:  # son replik + bitiş kartı (27.12: soru son karede de dursun)
             txt = f"YORUMA YAZ: 1 = {ys[0]} · 2 = {ys[1]}"; fs = 52
             while fs > 30 and d.textlength(txt, font=FK.F(fs, "Black")) > 920: fs -= 2
             tw = d.textlength(txt, font=FK.F(fs, "Black"))

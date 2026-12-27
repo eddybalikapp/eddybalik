@@ -573,6 +573,9 @@ def main():
             MK.kutu_yazi(d, 540, 1160, "Eddy Balık uygulamasını dene", F(50, "ExtraBold"), INK, YEL)
             d.text((540, 1255), "www.eddybalik.com", font=F(60), fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=INK)
             MK.sponsor_card(img, d, 1400)
+            ys = spec.get("yorum_secenekleri")
+            if ys:  # 27.12: kolay yorum sorusu bitiş kartında da dursun
+                MK.kutu_yazi(d, 540, 64, sigdir(d, f"YORUMA YAZ: 1 = {ys[0]} · 2 = {ys[1]}", 46, 940), F(sigdir.fs), WHITE, RED, pad=22, r=24)
             return img
         ys = spec.get("yorum_secenekleri")
         if ys and tt >= 2.0:  # BÜYÜME DÜZENİ: üst şeritte kolay yorum sorusu (1 / 2)
