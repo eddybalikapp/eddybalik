@@ -95,6 +95,7 @@ Tags: Eddy Balık, balık avı, balıkçı, balıkçılık, shorts + konuya öze
 - Kilit varsa görev bitirir; yoksa işe başlamadan commit+push eder (push başarılı olmadan yükleme yok). Kayıtlar her yüklemeden hemen sonra güncellenip push edilir.
 
 ## 6. Bildirim
+**Dil (Erdinç 27 Aralık 2026):** bildirim, kapanış özeti ve Erdinç'e yazılan her mesaj TÜRKÇE yazılır; İngilizce yazılmaz.
 Görev sonunda PushNotification (`<routine_summary>`; ilk cümle en önemli bilgi): başlık, durum (yayınlandı / bekliyor / hata) ve varsa `https://www.youtube.com/shorts/VIDEO_ID`. Kilit yüzünden hiçbir şey yapılmadıysa bildirim gönderme.
 
 ## 7. Eddy'nin Balık Okulu (Erdinç 11 Aralık 2026)
