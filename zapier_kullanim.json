@@ -423,6 +423,14 @@
    "grup": "eb_toplu",
    "islem": "gemini_tts + drive_upload",
    "adet": 2
+  },
+  {
+   "tarih": "2026-12-27",
+   "kanal": "eddybalik",
+   "gorev": "toplu üretim ek: olta çeşitleri (Erdinç sohbette istedi)",
+   "grup": "eb_toplu",
+   "islem": "gemini_tts + drive_upload",
+   "adet": 2
   }
  ]
 }

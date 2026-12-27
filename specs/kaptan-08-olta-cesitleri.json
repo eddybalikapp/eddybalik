@@ -1,0 +1,81 @@
+{
+ "slug": "kaptan-08-olta-cesitleri",
+ "baslik": "Olta Çeşitleri: Hangi Balığa Hangisi? 🎣 #shorts",
+ "etiket": "DOĞRU MU, YANLIŞ MI?",
+ "secenekler": [
+  "DOĞRU",
+  "YANLIŞ"
+ ],
+ "cevap": "YANLIŞ",
+ "yorum_secenekleri": [
+  "ÇAPARİ",
+  "SPİN"
+ ],
+ "konu": "Olta çeşitleri: çapari (istavrit), spin (levrek), dip takımı (mırmır) — Erdinç 27 Aralık 2026'da istedi, fren videosunun yerine",
+ "kaynak": "Çapari: Öztekin vd. (Dergipark) ve YÖK tezi 'Amatör olta balıkçılığında çapari ve LRF av etkinliği' (bir misinada çok sayıda küçük iğne, ucunda kurşun; istavritin en yaygın takımı); FishBase 'Trachurus mediterraneus'. Spin: British Sea Fishing 'Bass' (levrekte suni yem avcılığı), FishBase 'Dicentrarchus labrax' (erginler küçük balıklarla beslenir). Dip takımı: FishBase 'Lithognathus mormyrus' ve SANBI (mırmır kumlu/çamurlu dipte aktif yem arar; kurt, yumuşakça, küçük kabuklu). Kaynaklar specs/okul/okul-04, 05, 06 ile aynı.",
+ "fotograflar": [
+  "istavrit-1.jpg: Foundling, CC BY 3.0, commons File:Trachurus_mediterraneus_2.jpg",
+  "levrek-1.jpg: Roberto Pillon, CC BY, commons File:Dicentrarchus_labrax_Minorca.jpg (FishBase'de aynı seri CC-BY)",
+  "mirmir-1.jpg: Roberto Pillon, CC BY, commons File:Lithognathus_mormyrus_2.jpg",
+  "istavrit-3.jpg: Donald Davesne, CC BY 4.0, commons File:Trachurus_mediterraneus_267143416.jpg"
+ ],
+ "satirlar": [
+  {
+   "soz": "Her balık aynı oltayla tutulur mu? Doğru mu, yanlış mı?",
+   "foto": "istavrit-3.jpg"
+  },
+  {
+   "soz": "Yanlış! Olta balığa göre seçilir.",
+   "ikon": "yanlis",
+   "deger": "BALIĞA GÖRE\nolta seç"
+  },
+  {
+   "soz": "Çapari: bir misinada birçok küçük iğne. İstavrit için birebir.",
+   "foto": "istavrit-1.jpg",
+   "deger": "ÇAPARİ\nistavrit"
+  },
+  {
+   "soz": "Spin: balığa benzeyen suni yemi at, sararak getir. Levrek sever.",
+   "foto": "levrek-1.jpg",
+   "deger": "SPİN\nlevrek"
+  },
+  {
+   "soz": "Dip takımı: kurşun yemi dibe oturtur, mırmır gibi dip balığına. Kaydet!",
+   "foto": "mirmir-1.jpg",
+   "deger": "DİP TAKIMI\nmırmır"
+  },
+  {
+   "soz": "Sen hangisiyle başladın, çapari mi, spin mi? Yorumlara 1 ya da 2 yaz!",
+   "ikon": "soru"
+  }
+ ],
+ "ses": "Gemini TTS, voiceName Charon",
+ "yayin_tarihi": "2027-01-01",
+ "sinirlar": [
+  [
+   0.0,
+   3.11
+  ],
+  [
+   3.86,
+   6.2
+  ],
+  [
+   7.05,
+   11.2
+  ],
+  [
+   11.79,
+   16.49
+  ],
+  [
+   17.34,
+   22.4
+  ],
+  [
+   22.93,
+   27.29
+  ]
+ ],
+ "ses_dosyasi": "Drive eddy-olta-cesitleri-2027-01-01.wav (0.00-27.29 sn)"
+}
