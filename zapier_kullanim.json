@@ -462,6 +462,14 @@
    "grup": "yedek",
    "islem": "youtube_upload",
    "adet": 1
+  },
+  {
+   "tarih": "2026-12-28",
+   "kanal": "luferpalamut",
+   "gorev": "günlük Pzt fıkra, Erdinç sohbette tekrar denemeyi istedi (429 hata)",
+   "grup": "yedek",
+   "islem": "youtube_upload",
+   "adet": 1
   }
  ]
 }
