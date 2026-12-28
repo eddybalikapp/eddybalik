@@ -1771,8 +1771,8 @@
 "home": "Coventry",
 "away": "Chelsea",
 "pick": "2",
-"over25": 0.6257,
-"btts": 0.6444,
+"over25": 0.6256,
+"btts": 0.6443,
 "confidence": 29
 },
 "E0-2026-12-27-Man_United-Nott'm_Forest": {
@@ -1784,7 +1784,7 @@
 "away": "Nott'm Forest",
 "pick": "1",
 "over25": 0.5325,
-"btts": 0.5726,
+"btts": 0.5725,
 "confidence": 27
 },
 "E0-2026-12-27-Crystal_Palace-Arsenal": {
@@ -1796,7 +1796,7 @@
 "away": "Arsenal",
 "pick": "2",
 "over25": 0.5327,
-"btts": 0.5168,
+"btts": 0.5169,
 "confidence": 57
 }
 }
