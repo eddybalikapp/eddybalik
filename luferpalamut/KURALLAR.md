@@ -98,25 +98,26 @@ Av malzemeleri: LRF, kamış, makine, yem, misina, iğne
 - `rapor/istatistik.json` "anlik": haftalık raporun izlenme anlıkları.
 - Kilitler `kilit/` altında: günlük ve Cumartesi `<T>.txt`, Pazar kesiti `kesit-<T>.txt`, toplu üretim `toplu-<T>.txt` (T = İstanbul tarihi). Kilit varsa görev bitirir; yoksa işe başlamadan commit+push eder.
 
-## 9. Zapier kotası, AYLIK PLAN ve hatalar
-- Ücretsiz plan: ayda 100 işlem, iki kanal paylaşır. Erdinç ücretli plana geçmek istemiyor (13 Aralık 2026): videolar aşağıdaki AYLIK PLANA göre yapılır, kota aşılmaz.
-- **Kota takibi (Erdinç 11 Aralık 2026):** iki kanalın BÜTÜN görevleri ve sohbet oturumları, yaptıkları her Zapier çağrısını (başarılı ya da hatalı) `videolar` dalının kökündeki `zapier_kullanim.json` 'kayitlar' listesine `{tarih (İstanbul), kanal ("luferpalamut"/"eddybalik"), gorev, islem (ör. "gemini_tts", "drive_upload", "youtube_upload", "youtube_okuma"), adet}` olarak ekler ve kendi commit'iyle push eder.
-- **AYLIK PLAN (Erdinç 13 Aralık 2026).** Bütçe (ayda en fazla işlem; ayrıntı `zapier_ay.py` içinde):
+## 9. Zapier kotası, DÖNEM PLANI ve hatalar
+- **Gerçek durum (28 Aralık 2026'da Zapier hesabından okundu):** Zapier kullanımı takvim ayının 1'inde değil, her ayın **16'sında** (İstanbul ~02:00) sıfırlanır. 16 Aralık 2026 - 15 Ocak 2027 Pro deneme dönemi (sınır 1000; MCP çağrıları 5 Ocak'a kadar 0 işlem). **16 Ocak 2027'den itibaren ücretsiz plan: dönem başına 100 işlem, MCP çağrısı başına 1.** Erdinç ücretli plana geçmek istemiyor: videolar aşağıdaki plana göre yapılır, kota aşılmaz.
+- Zapier'i kullanan otomasyonlar: Lüfer Palamut (seslendirme, Drive, YouTube yükleme, haftalık rapor), Eddy Balık (Pazar toplu seslendirme + Drive, haftalık rapor; yükleme Metricool), Footy Riddle FC (Sal/Per/Cmt YouTube yüklemesi, 1 çağrı; bu dosyaya yazmaz, payı `zapier_ay.py` takvimden hesaplar). Yapay Spor Zapier kullanmaz (Windsor). "Haftalık Kanal Raporu" Zapier akışı çalışma başına ~9 işlem harcadığı için 28 Aralık 2026'da kapatıldı (iki kanalın haftalık rapor görevleri aynı işi yapıyor).
+- **Kota takibi (Erdinç 11 Aralık 2026):** iki kanalın BÜTÜN görevleri ve sohbet oturumları, yaptıkları her Zapier çağrısını (başarılı ya da hatalı) `videolar` dalının kökündeki `zapier_kullanim.json` 'kayitlar' listesine `{tarih (İstanbul), kanal ("luferpalamut"/"eddybalik"/"footyriddle"), gorev, islem (ör. "gemini_tts", "drive_upload", "youtube_upload", "youtube_okuma"), adet}` olarak ekler ve kendi commit'iyle push eder.
+- **DÖNEM PLANI (16 Ocak 2027'den itibaren ücretsiz dönem başına, 100 işlem; ayrıntı `zapier_ay.py`).** Deneme döneminde (15 Ocak'a kadar) grup bütçeleri uygulanmaz, yalnızca 850 tavanı vardır.
 
 | Grup | Ne | Bütçe |
 |---|---|---|
-| lp_toplu | Lüfer Palamut Pazar toplu üretim: Pzt-Cmt 6 bölüm tek seslendirmede (2 çağrı/hafta) | 12 |
-| lp_yukleme | Lüfer Palamut hazır video yükleme, Pzt-Cmt günde 1 | 30 |
-| lp_kesit | Lüfer Palamut Pazar kesiti | 5 |
+| lp_yukleme | Lüfer Palamut hazır video yükleme (Pzt/Çar/Cmt, 1 çağrı) | 14 |
+| lp_toplu | Lüfer Palamut Pazar toplu üretim (2 çağrı/hafta) | 10 |
 | lp_rapor | Lüfer Palamut haftalık rapor (1 çağrı) | 5 |
-| eb_toplu | Eddy Balık Pazar toplu üretim (2 çağrı/hafta; yükleme Metricool, Zapier'siz) | 12 |
-| eb_rapor | Eddy Balık haftalık rapor (en fazla 2 çağrı) | 10 |
-| yedek | hazır video yoksa tekli üretim, şarkı, sohbetle istenen özel işler, 429 yedeği | 26 |
+| eb_toplu | Eddy Balık Pazar toplu üretim (2 çağrı/hafta; yükleme Metricool, Zapier'siz) | 10 |
+| eb_rapor | Eddy Balık haftalık rapor (haftada 1 çağrı; 2. çağrı yedekten) | 5 |
+| fr_yukleme | Footy Riddle FC yüklemesi (Sal/Per/Cmt, 1 çağrı) | 14 |
+| yedek | hazır video yoksa tekli üretim, şarkı, sohbetle istenen özel işler, 429 yedeği | 27 |
 
-- **ÇAĞRIDAN ÖNCE KONTROL (zorunlu):** her Zapier çağrısından önce depo kökünde `python3 zapier_ay.py <grup> <adet>` çalıştır. `IZIN_YOK` çıkarsa o çağrıyı YAPMA. Kurallar: grup bütçesi dolarsa fazlası 'yedek'ten düşer; ay toplamı 85'i geçecekse yeni üretim (seslendirme/Drive) yok; 95'i geçecekse yükleme de yok (hazır video bekler, ay başında yüklenir). Kayıtta 'grup' alanı yazmak serbesttir; yazılmazsa görev adından anlaşılır ("toplu", "rapor", "kesit" kelimeleri ve youtube_upload).
+Toplam 85; 15 işlem güvenlik payı.
+- **ÇAĞRIDAN ÖNCE KONTROL (zorunlu):** her Zapier çağrısından önce depo kökünde `python3 zapier_ay.py <grup> <adet>` çalıştır. `IZIN_YOK` çıkarsa o çağrıyı YAPMA. Kurallar: grup bütçesi dolarsa fazlası 'yedek'ten düşer; dönem toplamı 85'i geçecekse yeni üretim (seslendirme/Drive) yok; 95'i geçecekse yükleme de yok (hazır video bekler, yeni dönemde (16'sında) yüklenir). Kayıtta 'grup' alanı yazmak serbesttir; yazılmazsa görev adından anlaşılır ("toplu", "rapor", "kesit" kelimeleri ve youtube_upload).
 - **Hazır video yoksa:** günlük/Cumartesi görevi tekli üretimi (3 işlem) yalnızca `python3 zapier_ay.py yedek 3` IZIN_VAR derse yapar; yoksa o gün video yüklemez, "aylık plan: bugün yeni üretim yok" diye bildirir. Eddy Balık kuyruk boşsa üretimi (2 işlem) aynı şekilde `yedek 2` ile sorar.
 - **Sohbet işleri:** Erdinç'in sohbette istediği ek videolar (Balık Okulu, ders vb.) 'yedek'ten düşer; yedek yetmiyorsa iş yapılmadan önce Erdinç'e kalan bütçe söylenir.
-- Not: Zapier fiyat sayfasına göre (13 Aralık 2026) MCP çağrıları 5 Ocak 2027'ye kadar 0 işlem sayılıyor, sonra çağrı başına 1. Plan bundan bağımsız uygulanır. Aralık 2026'nın 1-9 günleri kayıtlı değil.
 - Tipik maliyet: hazır video yükleme 1; tek bölüm üretim + yükleme 3; şarkı 4; toplu üretim 2 (+1 yedek Gemini).
 - "throttled" ya da başka hata: TEKRAR DENEME. Üretilmiş video varsa commit et ve `kisalar/kuyruk.json`'a `{dosya, video_url, baslik, aciklama, tags, category_id, video_id: null}` olarak ekle (Pazar kesiti yükler); bildir ve bitir.
 

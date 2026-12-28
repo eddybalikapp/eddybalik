@@ -1,38 +1,72 @@
 #!/usr/bin/env python3
-"""Zapier aylık bütçe kontrolü (Erdinç 13 Aralık 2026).
+"""Zapier dönem bütçesi kontrolü (Erdinç 13 Aralık 2026; 28 Aralık 2026'da Zapier'in gerçek
+fatura dönemine göre yenilendi).
 Kullanım: python3 zapier_ay.py [<grup> <adet>]
-Ayın kayıtlı toplamını, grup harcamalarını ve kalan bütçeyi yazar.
-<grup> <adet> verilirse son satır IZIN_VAR ya da IZIN_YOK olur (çağrı yapmadan önce sor)."""
+Dönemin kayıtlı toplamını, grup harcamalarını ve kalan bütçeyi yazar.
+<grup> <adet> verilirse son satır IZIN_VAR ya da IZIN_YOK olur (çağrı yapmadan önce sor).
+
+ZAPIER HESABININ GERÇEK DURUMU (28 Aralık 2026'da Zapier'den okundu):
+- Kullanım her ayın 16'sında (İstanbul, ~02:00) sıfırlanır; takvim ayının 1'inde DEĞİL.
+- 16 Aralık 2026 - 15 Ocak 2027: Pro deneme dönemi, sınır 1000 işlem. MCP çağrıları
+  5 Ocak 2027'ye kadar 0 işlem, sonra çağrı başına 1.
+- 16 Ocak 2027'den itibaren: ücretsiz plan, dönem başına 100 işlem, MCP çağrısı başına 1.
+- Footy Riddle FC görevi (Sal/Per/Cmt, çağrı başına 1 yükleme) bu dosyaya yazmaz; payı
+  takvimden hesaplanıp toplama eklenir.
+- "Haftalık Kanal Raporu" Zapier akışı (çalışma başına ~9 işlem) 28 Aralık 2026'da kapatıldı."""
 import json, sys, datetime, zoneinfo, os
 KOK = os.path.dirname(os.path.abspath(__file__))
-BUTCE = {  # ayda en fazla işlem (toplam 100)
-    "lp_toplu": 12,    # Lüfer Palamut Pazar toplu üretim (4-5 Pazar x 2, +yedek)
-    "lp_yukleme": 30,  # Lüfer Palamut hazır video yüklemeleri (Pzt-Cmt, günde 1)
-    "lp_kesit": 5,     # Lüfer Palamut Pazar kesiti
-    "lp_rapor": 5,     # Lüfer Palamut haftalık rapor
-    "eb_toplu": 12,    # Eddy Balık Pazar toplu üretim
-    "eb_rapor": 10,    # Eddy Balık haftalık rapor (haftada en fazla 2)
-    "yedek": 26,       # hazır video yoksa tekli üretim, şarkı, sohbetle istenen işler, 429 yedeği
-}
+IST = zoneinfo.ZoneInfo("Europe/Istanbul")
+SIFIR_GUN = 16                       # dönem her ayın 16'sında başlar
+DENEME_BITIS = datetime.date(2027, 1, 16)
+BUTCE = {  # ücretsiz dönemde en fazla işlem (toplam 100)
+    "lp_yukleme": 14,  # Lüfer Palamut hazır video yükleme (Pzt/Çar/Cmt, haftada 3)
+    "lp_toplu": 10,    # Lüfer Palamut Pazar toplu üretim (2 çağrı/hafta)
+    "lp_rapor": 5,     # Lüfer Palamut haftalık rapor (1 çağrı/hafta)
+    "lp_kesit": 0,     # Pazar kesiti görevi yok; olursa 'yedek'ten düşer
+    "eb_toplu": 10,    # Eddy Balık Pazar toplu üretim (2 çağrı/hafta)
+    "eb_rapor": 5,     # Eddy Balık haftalık rapor (haftada 1 çağrı; 2. çağrı yedekten)
+    "fr_yukleme": 14,  # Footy Riddle FC yüklemeleri (Sal/Per/Cmt) - takvimden sayılır
+    "yedek": 27,       # hazır video yoksa tekli üretim, şarkı, sohbet işleri, 429 yedeği
+}                      # toplam 85; 15 işlem güvenlik payı
 def grup(k):
     g, kanal = k.get("gorev", "").lower(), k.get("kanal")
     if "grup" in k: return k["grup"]
+    if kanal == "footyriddle": return "fr_yukleme"
     p = "lp_" if kanal == "luferpalamut" else "eb_"
     if "rapor" in g: return p + "rapor"
     if "toplu" in g: return p + "toplu"
     if kanal == "luferpalamut" and "kesit" in g: return "lp_kesit"
     if kanal == "luferpalamut" and k.get("islem") == "youtube_upload": return "lp_yukleme"
     return "yedek"
-ay = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Istanbul")).strftime("%Y-%m")
-kay = [k for k in json.load(open(os.path.join(KOK, "zapier_kullanim.json")))["kayitlar"] if k["tarih"].startswith(ay)]
+simdi = datetime.datetime.now(IST) if not os.environ.get("ZT") else datetime.datetime.fromisoformat(os.environ["ZT"]).replace(tzinfo=IST)
+bugun = simdi.date()
+if bugun.day >= SIFIR_GUN: bas = bugun.replace(day=SIFIR_GUN)
+else:
+    onceki = bugun.replace(day=1) - datetime.timedelta(days=1)
+    bas = onceki.replace(day=SIFIR_GUN)
+son = (bas.replace(day=28) + datetime.timedelta(days=10)).replace(day=SIFIR_GUN - 1)
+deneme = bas < DENEME_BITIS
+SINIR = 1000 if deneme else 100
+kay = [k for k in json.load(open(os.path.join(KOK, "zapier_kullanim.json")))["kayitlar"]
+       if bas.isoformat() <= k["tarih"] <= bugun.isoformat()]
 har = {g: 0 for g in BUTCE}
 for k in kay: har[grup(k)] = har.get(grup(k), 0) + k["adet"]
+# Footy Riddle: dosyaya yazmaz; dönemdeki Sal/Per/Cmt sayısı (bugünkü 20:37 çalışması geçtiyse dahil)
+fr, d = 0, bas
+while d <= bugun:
+    if d.weekday() in (1, 3, 5) and (d < bugun or simdi.hour >= 21): fr += 1
+    d += datetime.timedelta(days=1)
+if not any(grup(k) == "fr_yukleme" for k in kay): har["fr_yukleme"] = fr
 top = sum(har.values())
-print(f"{ay} toplam {top}/100 (kayıtlı)")
+print(f"Zapier dönemi {bas} → {son} ({'deneme, sınır 1000' if deneme else 'ücretsiz, sınır 100'}): toplam {top}/{SINIR} (kayıtlı + Footy Riddle tahmini)")
 for g in BUTCE: print(f"  {g}: {har[g]}/{BUTCE[g]}")
 if len(sys.argv) == 3:
     g, n = sys.argv[1], int(sys.argv[2])
-    ok_grup = har[g] + n <= BUTCE[g] or (har["yedek"] + n <= BUTCE["yedek"])
-    sinir = 95 if g.endswith("yukleme") or g.endswith("kesit") else 85
-    ok = ok_grup and top + n <= sinir
-    print("IZIN_VAR" if ok else f"IZIN_YOK (grup {har[g]}/{BUTCE[g]}, toplam {top}+{n} > {sinir} ya da yedek dolu)")
+    if deneme:  # deneme döneminde 1000'lik sınır var; grup bütçeleri uygulanmaz
+        ok = top + n <= 850
+        print("IZIN_VAR" if ok else f"IZIN_YOK (deneme dönemi toplam {top}+{n} > 850)")
+    else:
+        ok_grup = har.get(g, 0) + n <= BUTCE.get(g, 0) or (har["yedek"] + n <= BUTCE["yedek"])
+        sinir = 95 if g.endswith("yukleme") or g.endswith("kesit") else 85
+        ok = ok_grup and top + n <= sinir
+        print("IZIN_VAR" if ok else f"IZIN_YOK (grup {har.get(g,0)}/{BUTCE.get(g,0)}, toplam {top}+{n} > {sinir} ya da yedek dolu)")
