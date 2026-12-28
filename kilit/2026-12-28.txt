@@ -1,0 +1,2 @@
+2026-12-28 günlük Shorts kilidi (2026-12-28T19:12:26+03:00)
+YÜKLENMEDİ: kuyruk.json 'bekleyenler' boş (28 Aralık levrek ve 1 Ocak balık bırakma videoları Erdinç isteğiyle 27 Aralık'ta yayınlandı). Yeni üretim yapılmadı: Aralık Zapier toplamı 89/100 > 85 (zapier_ay.py yedek 2 → IZIN_YOK). Yeniden denemek için bu dosyayı silin.
