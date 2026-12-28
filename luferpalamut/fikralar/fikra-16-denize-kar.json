@@ -1,0 +1,72 @@
+{
+ "slug": "fikra-16-denize-kar",
+ "baslik": "Denize Kar Yağıyor?!",
+ "not": "Sohbette Erdinç'in isteğiyle üretildi 2026-12-28 (Pazartesi fıkra; gündem: kış/kar, yılbaşı yaklaşıyor). Ders: korkmadan önce bak ve sor. Açılış: karakter adı + somut şaşkınlık. Döngü: son replikte gökten yine bir şey yağar (yıldız/havai fişek).",
+ "satirlar": [
+  {
+   "kim": "hamsi",
+   "soz": "Kalkan Dede, kaç! Gökten beyaz taşlar yağayi!"
+  },
+  {
+   "kim": "palamut",
+   "soz": "Taş değil, şeker! Hayde, yılbaşına saklayalum!"
+  },
+  {
+   "kim": "lufer",
+   "soz": "Ula Palamut, elunde hiçbir şey kalmadi ki!"
+  },
+  {
+   "kim": "kalkan",
+   "soz": "Kar tanesidur uşaklar. Denize düşünce erir, su olur.",
+   "olay": "kalkan_gir"
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Gök bize su mu yollayi? Zaten denizdeyuk!"
+  },
+  {
+   "kim": "kalkan",
+   "soz": "Korkmadan önce bakacaksun. Bilmediğun şeyi sor!"
+  },
+  {
+   "kim": "hamsi",
+   "soz": "Sordum! Uy anam, şimdi de gökten yıldız yağayi!"
+  }
+ ],
+ "kart_kadro": [
+  [
+   "hamsi",
+   300,
+   950,
+   0.85,
+   1
+  ],
+  [
+   "palamut",
+   790,
+   1150,
+   0.8,
+   -1
+  ],
+  [
+   "kalkan",
+   540,
+   1640,
+   0.85,
+   1
+  ]
+ ],
+ "bitis": {
+  "ust": "Korkmadan önce",
+  "alt": "bak ve sor uşağum!",
+  "kim": "kalkan",
+  "soru": "Sen hangisini seversun: kar mi, yaz mi?"
+ },
+ "yorum_secenekleri": [
+  "Kar",
+  "Yaz"
+ ],
+ "alt_baslik": "Lüfer ile Palamut",
+ "bicim": "dikey kısa (kisa_bolum.py)",
+ "kar": true
+}

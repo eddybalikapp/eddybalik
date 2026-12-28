@@ -232,6 +232,12 @@ def make_frame(ep, T, total, end_at, Z):
 
     def frame(t):
         img, d = FK.scene_bg(t)
+        if ep.get("kar"):  # isteğe bağlı: yüzeyden suya düşüp eriyen kar taneleri (JSON "kar": true)
+            for j in range(46):
+                hiz = 120 + (j * 37) % 90; y = 30 + ((t * hiz + j * 211) % 820)
+                x = (j * 233 + 40 * math.sin(t * 1.3 + j)) % W
+                a = max(0.0, 1 - y / 850); r = 6 + (j % 4) * 3 * a
+                if a > 0.05: d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, int(230 * a)))
         cur = None; talk = None; ac = 0.0
         for i, (st, du) in enumerate(T):
             if st <= t < st + du + 0.45: cur = i
