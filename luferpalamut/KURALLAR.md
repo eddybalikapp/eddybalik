@@ -23,6 +23,29 @@ Veri (rapor/istatistik.json): videolar ~1.000-1.300 izlenmede duruyor, 25 videod
 - **Değişmeyenler:** GÜVENLİ DÜZEN (Pzt/Çar/Cmt, haftada 3), çocuk işareti kuralı, sponsor bloğu ve reklam beyanı, test daveti, Karadeniz ağzı.
 - **Ölçüm:** 3 Ocak 2027 haftalık raporunda 28 Aralık'tan itibaren bu düzenle yayınlanan bölümler, 14-21 Aralık bölümleriyle karşılaştırılır (izlenme, yorum).
 
+## 0c. HİKÂYE ANLATIMI (Erdinç 29 Aralık 2026: "bundan sonraki tüm paylaşımlar hikaye anlatımı şeklinde olsun") — üstteki ve alttaki bütün format, kanca ve senaryo kurallarıyla çelişirse BU BÖLÜM geçerlidir; süre, yayın günü, doğruluk, sponsor, test daveti ve çocuk işareti kuralları AYNEN kalır
+29 Aralık 2026'dan sonra ÜRETİLEN her video baştan sona TEK BİR HİKÂYEDİR; ders, liste ya da "bir, iki, üç" diye madde okuma yok. Bilgi, hikâyenin dönüm noktasıdır.
+- **İskelet (5 vuruş):** (1) OLAYIN İÇİNDEN başla: ilk cümle en garip ya da en gergin an, en fazla 8 kelime. (2) Kim ne istiyor, kaybederse ne olur. (3) Terslik: işler bozulur, hata yapılır. (4) Dönüm noktası: videonun asıl bilgisi burada, sorunu çözen şey olarak gelir. (5) Sonuç + iki seçenekli soru; son cümle ilk cümleye bağlanır (döngü).
+- **Bağlaç testi:** cümleler arasına "ama", "bu yüzden", "derken" konabilmeli; yalnızca "ve sonra" konabiliyorsa hikâye değil listedir, yeniden yaz.
+- **Merak açık kalsın:** ilk cümlede açılan sorunun cevabı videonun son üçte birinden önce verilmez. Olay ve sonuç aldatıcı olmaz: başlıkta ve kancada söz verilen şey videoda mutlaka çıkar.
+- **Hikâye türleri dönüşümlü (art arda aynısı olmaz, GÜVENLİ DÜZEN):** "Tehlike" (kanca, ağ, gölge → kurnaz kaçış); "Yanlış anlama" (biri bir şeyi yanlış duyar, herkes panikler, gerçek komik çıkar); "İddia/yarış" (iki balık böbürlenir, olay ikisini de şaşırtır); "Sır" (bir karakter bir şey saklar, sonunda ortaya çıkar); "Yardım" (biri zorda, beklenmedik karakter kurtarır).
+- **DÜRÜSTLÜK:** karakterler ve olaylar kurgu, bilgi ve tarif gerçektir (kaynaklı). Gerçek kişi ya da gerçek olay hikâyeye karıştırılmaz.
+
+**Fikir ve başlık yöntemi (Erdinç'in 29 Aralık 2026'da verdiği video, youtu.be/o9IYtIk_5e8; bir YouTuber'ın kendi deneyimi, garanti değil):**
+- **Fikri veriden seç:** konu seçmeden önce benzer kanallarda, o kanalın kendi normalinin kat kat üstünde izlenmiş videolara bak (WebSearch; varsa ücretsiz Windsor verisi). Aynı fikir birden fazla videoda tutmuşsa güçlü adaydır. vidIQ kredisi satın alınmaz.
+- **Duyguyu yaz:** spec'e `"duygu"` alanı eklenir: izleyici başlığı görünce ne hisseder (merak / korku / şaşkınlık / kaçırmama). Tek kelimeyle yazılamıyorsa konu zayıftır, değiştir.
+- **Önce başlık + ilk kare, sonra senaryo.** Somut ve doğru bir rakam ya da ayrıntı genel sözden iyidir; rakam uydurulmaz.
+- **Duyguyu al, videoyu kopyalama:** başkasının başlığı, senaryosu, görseli aynen ya da kelime değiştirerek alınmaz.
+- **Tutanın üstüne git:** kanalın kendi ortalamasını en az 2 kat geçen videonun konusu, sonraki 2 hafta içinde yepyeni bir hikâyeyle sürdürülür (devam ya da aynı konunun başka yüzü). Konu aynı kalabilir; şablon, senaryo ve ilk kare aynı olamaz. Kanalın ana konusu değişmez.
+- **Ölçüm:** haftalık raporda hikâyeli videolar öncekilerle karşılaştırılır (izlenme, ort. izleme %, yorum); video sayısı azsa sonucun kesin olmadığı yazılır.
+
+**Bu kanala özel:**
+- Fıkra: espri 5. vuruştadır; ondan önce gerçek bir terslik olur. Peş peşe şaka değil, tek olay.
+- Tarif ("Sakın Bizi Yemeyun!"): 3 adım balıkların kaçış hikâyesinin içinde söylenir, adım atlanmaz, "ocağı büyükler yaksın" uyarısı kalır; adımlar açıklamada yazılı durur.
+- "X mi, Y mi?": iki balığın bilgisi bir iddia ya da yarış olayının içinde çıkar; peş peşe bilgi okuma yok.
+- Şarkı (yalnızca Erdinç isterse): sözler baştan sona tek hikâye anlatır; nakaratla açılır. Şarkı fıkra değildir, ayrı tür kalır.
+- 20-30 sn, 6-7 replik ve Karadeniz ağzı aynen.
+
 ## 1. Genel
 - Erdinç'e soru sorma; görevler o izlemezken çalışır.
 - Şirket (SOCRadar) hesabı ve oguz.turker@socradar.io ile ilgili hiçbir connector kullanılmaz. Kullanılanlar: Zapier (YouTube bağlantısı `020a0baa-b39e-8d72-b12f-51b3871a1dbc` = Lüfer Palamut; Google AI Studio; Google Drive eddybalikapp@gmail.com), Claude'un Google Drive connector'ı (10 Aralık 2026'dan beri erdincoguzturker@gmail.com; "Lüfer Palamut sesler" klasörü bu hesapla paylaşıldı), vidIQ (yalnızca şarkı müziği), GitHub deposu eddybalikapp/eddybalik.
