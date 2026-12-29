@@ -112,6 +112,16 @@ Tags: Eddy Balık, balık avı, balıkçı, balıkçılık, shorts + konuya öze
 - Hata alırsan tekrar deneme; bildir.
 - ~10 dakika sonra `getScheduledPosts` (brandId 8492043, timezone Europe/Istanbul) ile durum: PUBLISHED ise providers[].id = YouTube video ID.
 
+## 4b. Instagram Reels: @eddy.balik (Erdinç 29 Aralık 2026: "eddybalık kanalının instagramında da paylaşım yap")
+Hesap 29 Aralık 2026'da Metricool'a bağlandı (blogId "8492043", networksData.instagramData "eddy.balik").
+- **Ne zaman:** yalnızca CUMA günü, o gün YouTube'a yüklenen Eddy Balık videosunun aynısı. İlk Reels: 1 Ocak 2027. Neden haftada 1: Metricool ücretsiz planı takvim ayında 20 yayın ve her sosyal ağ ayrı sayılır (YouTube ayda en çok 14 + Instagram en çok 5 = 19). Bu sınır aşılmaz; ücretli plan alınmaz. YouTube her zaman önceliklidir.
+- **Sıra:** önce YouTube gönderisi (4) oluşturulur; başarılıysa Instagram için AYRI bir gönderi oluşturulur. Görev metnindeki "tam 1 gönderi" YouTube içindir; Cuma günü buna ek tam 1 Instagram gönderisi yapılır. YouTube hata verdiyse Instagram'a da gönderilmez.
+- **createScheduledPost:** blogId "8492043", date = şimdi + 10 dakika (çağrıdan hemen önce hesapla), info: `{autoPublish true, draft false, providers [{"network":"instagram"}], media [YouTube ile aynı mp4 url], text <Instagram metni>, publicationDate {dateTime, timezone "Europe/Istanbul"}, instagramData {type "REEL", showReelOnFeed true}, descendants [], firstCommentText "", hasNotReadNotes false, mediaAltText [], shortener false}`.
+- **Instagram metni (YouTube açıklaması kopyalanmaz, en fazla ~900 karakter):** 1. satır hikâyenin merak cümlesi; 1-2 cümle özet + varsa adımlar; "💬 Yorumlara 1 ya da 2 yaz: 1 = A, 2 = B"; "👉 Yeni balık hikâyeleri için takip et: @eddy.balik"; "📱 Av günlüğü ve tahmin: www.eddybalik.com"; "🧪 Android test kullanıcısı ol: play.google.com/apps/testing/com.eddybalik.gunluk"; "🎣 Tonguç Balıkçılık iş birliğiyle hazırlanmıştır. #reklam #işbirliği"; fotoğraf kredileri; en fazla 5 etiket toplamda (#reklam ve #işbirliği dahil). "Abone ol", "#shorts" ve "bağlantı profilde" yazılmaz.
+- **Kontrol:** ~10-15 dakika sonra getScheduledPosts ile durum. Hata olursa tekrar DENEME, bildir.
+- **Kayıt:** gecmis.json'daki o videonun kaydına `instagram: {metricool_id, durum}` eklenir. Kayıtta 'instagram' zaten varsa ikinci kez paylaşılmaz.
+- **Bildirim:** "Instagram'da da paylaşıldı / paylaşılamadı (neden)" eklenir.
+
 ## 5. Kayıtlar ve kilitler
 - Shorts: `kuyruk.json` ('bekleyenler', 'atlananlar'), `gecmis.json` 'yuklenenler' `{tarih, konu, baslik, metricool_id, video_id, yol: "metricool"}`, kilit `kilit/<T>.txt`. 30 günden eski shorts/*.mp4 silinir (kuyrukta bekleyenlere dokunulmaz).
 - Tanıtım: `tanitim/gecmis.json` 'tanitimlar' `{tarih, ozellik, baslik, dosya, spec, metricool_id, video_id}`, kilit `tanitim/kilit/<T>.txt`. Video `shorts/`, spec `specs/` altında; 10 Aralık 2026'dan itibaren tanıtım da yeni tarzda (KURALLAR 2b, `tools/make_kaptan.py`); normalde Pazar toplu üretimi hazırlar, hazır kayıt yoksa tanıtım görevi kendisi üretir (2 Zapier çağrısı).
