@@ -26,6 +26,25 @@ Veri (1-21 Aralık, Windsor): gerçek fotoğraflı tür/temizleme videoları ~1.
 - **Ölçüm:** 4 Ocak 2027 haftalık raporunda 28 Aralık'tan itibaren bu düzenle yayınlanan videolar, 11-21 Aralık videolarıyla karşılaştırılır (izlenme, engaged, ort. izleme %, beğeni, yorum, abone). Ortalama izleme %70'in, yorum 1.000 izlenmede 3'ün üstüne çıkmadıysa kanca ve soru biçimi değiştirilir.
 - **Eski videoların başlıkları:** 22 Aralık 2026'da 12 eski Shorts'un başlığı arama ifadesiyle başlayacak şekilde değiştirildi (eski/yeni liste: rapor/baslik-degisiklik-2026-12-22.json). Yeni videolar bu başlıklarla aynı olmaz.
 
+## 0d. İZLENME ORANI VE BEĞENİ (Erdinç 31 Aralık 2026: "izlenme oranlarını artıracak fikirler üret, beğeni sayısını artırmak için ne gerekiyorsa yap") — 0c ile birlikte uygulanır; çelişirse kanca ve çağrı konusunda BU BÖLÜM geçerlidir
+Veri (Windsor, 31 Aralık 2026; 12-27 Aralık Shorts'ları): izlenme hepsinde ~1.000-1.270 (YouTube'un ilk test kitlesi, genişleme yok). Ort. izlenme %: İstavrit Nasıl Temizlenir %87 (en iyi; ilk cümle somut kazanç: "dört adımda tertemiz yap"), İstavrit Boyu %67 (ilk cümle iki şıklı soru + 3-2-1 + cevap damgası), Balık Bırakma ve Misina %57, Olta Çeşitleri %55, Makara %51, Kefal ve Levrek temizleme %43 (ilk cümle uyarı: "siyah zarı unutma", "kulağı keskin"), 12 Aralık partisi %34-39. Beğeni: 1.000 izlenmede 1-7 (≈%0,1-0,6), yorum 0-1, 22 Aralık'tan beri yeni video başına 0 abone. Video sayısı az; aşağıdakiler kesin kural değil, ölçülecek deneydir.
+
+**İzlenme oranı:**
+- **Kanca = kazanç ya da iki şıklı soru, uyarı değil.** İlk cümle (≤8 kelime, 0c'nin "olayın içinden" kuralıyla birlikte) izleyiciye videonun sonunda ne kazanacağını söyler ya da iki şıklı bir soru sorar ("İstavritin yasal boyu: 12 mi, 13 mü?"). Olumsuz uyarıyla ("…unutma!", "dikkat!") açılmaz; uyarı varsa dönüm noktasına konur.
+- **İlk cümlede çağrı yok:** "Kaydet", "abone ol", "beğen" ilk cümlede söylenmez (kancanın ilk 2 saniyesini harcar). Bütün çağrılar sondaki tek ana toplanır (aşağıda).
+- **Cevap sona saklanır:** başlıkta ve ilk karede sorulan şeyin cevabı son üçte birde verilir (0c). Adımlı konularda ilk cümlede "<n>. adımı çoğu kişi atlıyor" gibi doğru bir merak noktası açılabilir; o adım mutlaka videoda çıkar.
+- **Her 2-3 saniyede görsel değişim:** aynı fotoğraf art arda iki satırda kullanılmaz; her adımın kendi fotoğrafı ya da kendi kart yazısı olur. Bir satır 4,5 saniyeyi geçmez; geçiyorsa ikiye bölünür.
+- **Tutan tür ve format önce:** haftalık 3 videonun en az 1'i ilk saniyede iki şıklı sorulu (make_kaptan.py düğme + 3-2-1 + damga ya da make_okul.py'de aynı soru), en az 1'i "Nasıl Temizlenir?" serisi. İstavrit gibi çok aranan türler öne alınır.
+- **Döngü:** son cümle ilk cümlenin sorusuna bağlanır (0b). Son satırdan sonra sessizlik ya da uzun bitiş yok (1,8 sn).
+
+**Beğeni:**
+- **Tek çağrı anı, değer verildiği yerde:** asıl bilginin verildiği satırda (varsayılan: sondan bir önceki satır; gerekirse spec'te `"begeni_satir": <satır no, 0'dan>`) motor 2,6 sn "👍 İşine yaradıysa BEĞEN" etiketi gösterir (tools/make_kaptan.py `begeni_pill`, make_okul.py'de de var; spec'e ayrıca bir şey yazmak gerekmez, kapatmak için `"begeni": false`). Bitiş kartı "Beğen ve abone ol!" der.
+- **Seste tek kısa cümle:** son satır "İşine yaradıysa beğen, yorumlara 1 ya da 2 yaz!" kalıbıyla biter (0b'deki "yorumlara 1 ya da 2 yaz" ile birleşik; ayrı satır açılmaz, 360 harf sınırı aynen). "Kaydet" artık seste söylenmez, açıklamada kalır.
+- **Dilenme yok:** "lütfen", "beğenmeyi unutmayın" gibi uzun ya da tekrarlanan çağrı yok; video başına bir sözlü + bir görsel çağrı ve bitiş kartı. Beğeni karşılığında çekiliş, hediye ya da yanıltıcı vaat yok (YouTube kuralı).
+- **Sabitlenmiş yorum:** kanal adına herkese açık yorum olduğu için yine Erdinç sohbette açıkça onaylamadan yazılmaz.
+
+**Ölçüm (haftalık rapor görevi):** 31 Aralık'tan sonra yayınlanan ilk 6 Shorts, 12-27 Aralık'taki 12 Shorts ile karşılaştırılır: ort. izlenme %, 1.000 izlenmede beğeni (taban ≈3), izlenme. 6 videoda beğeni oranı artmamış ve izlenme oranı düşmüşse sözlü çağrı kaldırılır (görsel etiket kalır) ve bu bölüme not düşülür.
+
 ## 0c. HİKÂYE ANLATIMI (Erdinç 29 Aralık 2026: "bundan sonraki tüm paylaşımlar hikaye anlatımı şeklinde olsun") — üstteki ve alttaki bütün format, kanca ve senaryo kurallarıyla çelişirse BU BÖLÜM geçerlidir; süre, yayın günü, doğruluk, sponsor, test daveti ve çocuk işareti kuralları AYNEN kalır
 29 Aralık 2026'dan sonra ÜRETİLEN her video baştan sona TEK BİR HİKÂYEDİR; ders, liste ya da "bir, iki, üç" diye madde okuma yok. Bilgi, hikâyenin dönüm noktasıdır.
 - **İskelet (5 vuruş):** (1) OLAYIN İÇİNDEN başla: ilk cümle en garip ya da en gergin an, en fazla 8 kelime. (2) Kim ne istiyor, kaybederse ne olur. (3) Terslik: işler bozulur, hata yapılır. (4) Dönüm noktası: videonun asıl bilgisi burada, sorunu çözen şey olarak gelir. (5) Sonuç + iki seçenekli soru; son cümle ilk cümleye bağlanır (döngü).

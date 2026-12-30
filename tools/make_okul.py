@@ -567,9 +567,9 @@ def main():
             kadro.ciz(d, "palamut", 800, 700, 0.9, tt, -1, acik=0.2 + 0.2 * math.sin(tt * 7))
             if spec.get("sonraki"):  # seri: sıradaki bölüm + abone çağrısı (KURALLAR 2c)
                 MK.kutu_yazi(d, 540, 930, spec["sonraki"], F(50, "ExtraBold"), INK, WHITE)
-                MK.kutu_yazi(d, 540, 1040, "Kaçırmamak için ABONE OL!", F(62), WHITE, RED)
+                MK.kutu_yazi(d, 540, 1040, "Beğen, kaçırmamak için ABONE OL!", F(58), WHITE, RED)
             else:
-                MK.kutu_yazi(d, 540, 1040, "Abone olup destekleyin!", F(62), WHITE, RED)
+                MK.kutu_yazi(d, 540, 1040, "Beğen ve abone ol!", F(62), WHITE, RED)
             MK.kutu_yazi(d, 540, 1160, "Eddy Balık uygulamasını dene", F(50, "ExtraBold"), INK, YEL)
             d.text((540, 1255), "www.eddybalik.com", font=F(60), fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=INK)
             MK.sponsor_card(img, d, 1400)
@@ -596,6 +596,7 @@ def main():
         MK.balikci(d, 265, 1590 + 5 * math.sin(tt * 2), 0.56, tt, ac if konusan == "eddy" else 0.0, goz)
         bob = 14 * math.sin(tt * 2.2)
         kadro.ciz(d, "palamut", 800 + 20 * math.sin(tt * .9), 1690 + bob, 1.05, tt, -1, acik=ac if konusan == "palamut" else 0.0)
+        d = MK.begeni_pill(img, d, 540, CY + 120, MK.begeni_k(spec, T, tt, max(1, len(S) - 2)), tt)  # 31.12: beğeni hatırlatması
         return img
 
     if KARE:

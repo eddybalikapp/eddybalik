@@ -202,6 +202,36 @@ def sponsor_card(img, d, y):
     d.text((x, y + 184), f"{SP['tel']} · {SP['yer']}", font=F(29, "SemiBold"), fill=(60, 70, 85))
 
 
+
+def begeni_pill(img, d, cx, y, k, tt):
+    """31.12.2026 (Erdinç): beğeni hatırlatması. Bilginin verildiği anda kısa süre beliren 'İşine yaradıysa BEĞEN' etiketi.
+    k: 0..1 görünürlük (giriş/çıkış). Başparmak çizimle yapılır (fontta emoji yok)."""
+    if k <= 0: return d
+    sc = pop(min(1.0, k * 1.6)) if k < 1 else 1.0 + 0.04 * math.sin(tt * 9)
+    f = F(int(54 * sc)); txt = "İşine yaradıysa BEĞEN"
+    tw = d.textlength(txt, font=f); ih = int(86 * sc); w = tw + ih + 70
+    lay = Image.new("RGBA", (int(w) + 20, ih + 50), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+    ld.rounded_rectangle([6, 6, w + 6, ih + 38], (ih + 32) // 2, fill=(*WHITE, 255), outline=(*RED, 255), width=7)
+    # başparmak: avuç + parmak
+    bx, by, u = 36, 22, ih / 86
+    ld.rounded_rectangle([bx, by + 34 * u, bx + 18 * u, by + 78 * u], int(5 * u), fill=RED)
+    ld.rounded_rectangle([bx + 24 * u, by + 30 * u, bx + 70 * u, by + 78 * u], int(12 * u), fill=RED)
+    ld.rounded_rectangle([bx + 30 * u, by + 2 * u, bx + 50 * u, by + 44 * u], int(10 * u), fill=RED)
+    ld.text((bx + ih + 14, (ih + 44) / 2), txt, font=f, fill=(*INK, 255), anchor="lm")
+    a = int(255 * min(1.0, k)); lay.putalpha(lay.getchannel("A").point(lambda v: min(v, a)))
+    img.paste(lay, (int(cx - lay.width / 2), int(y - lay.height / 2)), lay)
+    return ImageDraw.Draw(img)
+
+
+def begeni_k(spec, T, tt, varsayilan):
+    """Beğeni etiketinin görünürlüğü: spec 'begeni' false ise hiç; 'begeni_satir' (yoksa varsayılan) satırının başından 0,4 sn sonra 2,6 sn."""
+    if spec.get("begeni") is False or not T: return 0.0
+    i = spec.get("begeni_satir", varsayilan); i = max(0, min(len(T) - 1, i))
+    t0 = T[i][0] + 0.4; t1 = t0 + 2.6
+    if tt < t0 or tt > t1: return 0.0
+    return min(1.0, (tt - t0) / 0.3, (t1 - tt) / 0.3)
+
+
 # ---------- ikonlar ----------
 def makara(d, x, y, r, aci, sik=False):
     d.ellipse([x - r, y - r, x + r, y + r], fill=(70, 80, 95), outline=INK, width=8)
@@ -406,7 +436,7 @@ if __name__ == "__main__":
             k = ease((tt - ses_son) / 0.4)
             ov = Image.new("RGBA", (W, H), (*SEA2, int(225 * k))); img.paste(ov, (0, 0), ov); d = ImageDraw.Draw(img)
             balikci(d, 540, 520, 0.68, tt, 0.15 + 0.15 * math.sin(tt * 8))
-            kutu_yazi(d, 540, 1010, "Abone olup destekleyin!", F(62), WHITE, RED)
+            kutu_yazi(d, 540, 1010, "Beğen ve abone ol!", F(62), WHITE, RED)
             kutu_yazi(d, 540, 1135, "Eddy Balık uygulamasını dene", F(50, "ExtraBold"), INK, YEL)
             d.text((540, 1232), "www.eddybalik.com", font=F(60), fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=INK)
             sponsor_card(img, d, 1370)
@@ -454,6 +484,7 @@ if __name__ == "__main__":
         # maskot sol alt
         goz = 0.1 if (tt % 3.3) < 0.12 else 1.0
         balikci(d, 290, 1400 + 6 * math.sin(tt * 2), 0.9, tt, ac, goz)
+        d = begeni_pill(img, d, 540, 610, begeni_k(spec, T, tt, max(2, len(S) - 2)), tt)  # 31.12: beğeni hatırlatması
         return img
 
     if KARE:
