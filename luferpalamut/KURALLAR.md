@@ -6,7 +6,7 @@ Kanal: @luferpalamut, kanal ID `UCsm4IKpqwT506A5nnq-dHuw`. Ailelere yönelik, Ka
 
 ## 0. GÜVENLİ DÜZEN (Erdinç 17 Aralık 2026'da onayladı) — bu dosyadaki ve görevlerdeki eski kurallarla çelişirse BU BÖLÜM geçerlidir
 Amaç: YouTube'un "birbirine çok benzeyen, seri üretilmiş içerik" (spam) kuralına takılmamak. Az ama farklı video.
-- **Yayın günleri:** yalnızca Pazartesi, Çarşamba, Cumartesi; günde 1, haftada en fazla 3 video. Pazar kesiti DURDURULDU. 3. bölümdeki tür tablosu yerine: Pazartesi = aile hikâyesi (fıkra); Çarşamba = sırayla tarif ya da "X mi, Y mi?" (son Çarşamba hangisi yapıldıysa diğeri); Cumartesi = aile hikâyesi (fıkra).
+- **Yayın günleri:** yalnızca Pazartesi, Çarşamba, Cumartesi; günde 1, haftada en fazla 3 video. Pazar kesiti DURDURULDU. 3. bölümdeki tür tablosu yerine: Pazartesi, Çarşamba, Cumartesi = BALIK FIKRA SAATİ (bkz. 0d; 31 Aralık 2026'dan beri tarif ve "X mi, Y mi?" üretilmez).
 - **Aynı şablonu tekrarlama:** üretmeden önce son 3 videoya bak; açılış, hikâye/format yapısı, sahne düzeni ve (varsa) müzik bunlardan en az ikisinde son videodan belirgin farklı olsun. Yalnızca konu ya da isim değiştirilmiş aynı video üretilmez ve yüklenmez.
 - **Açıklama:** özet ve soru her videoda o videoya özel yeniden yazılır; kalıp cümle kopyalanmaz. Yalnızca reklam beyanı/sponsor bloğu ve test daveti sabit kalır.
 - Gününde yüklenemeyen video için aynı gün ikinci video yüklenmez, sayı telafi edilmez.
@@ -22,6 +22,15 @@ Veri (rapor/istatistik.json): videolar ~1.000-1.300 izlenmede duruyor, 25 videod
 - **Sabitlenmiş yorum:** kanal adına yorum yazmak herkese açık paylaşım sayılır; Erdinç sohbette açıkça onaylamadan yapılmaz.
 - **Değişmeyenler:** GÜVENLİ DÜZEN (Pzt/Çar/Cmt, haftada 3), çocuk işareti kuralı, sponsor bloğu ve reklam beyanı, test daveti, Karadeniz ağzı.
 - **Ölçüm:** 3 Ocak 2027 haftalık raporunda 28 Aralık'tan itibaren bu düzenle yayınlanan bölümler, 14-21 Aralık bölümleriyle karşılaştırılır (izlenme, yorum).
+
+## 0d. BALIK FIKRA SAATİ (Erdinç 31 Aralık 2026: "Tarif yerine hergün farklı bir balık Karadeniz fıkrası anlatsın, topluca gülsünler") — tür ve format konusunda üstteki ve alttaki bütün kurallarla çelişirse BU BÖLÜM geçerlidir
+- **Tür:** her yayın gününün (Pzt/Çar/Cmt) videosu bu formattır. Tarif ("Sakın Bizi Yemeyun!") ve "X mi, Y mi?" artık üretilmez; yuklenenler.json'da tur "fikra". Yayın günleri, haftada en fazla 3 video, süre (20-30 sn, ≤35 sn), sponsor bloğu, test daveti, çocuk işareti ve Zapier kuralları AYNEN kalır.
+- **Her gün farklı anlatıcı:** fıkrayı kadrodan tek bir balık anlatır (lufer, palamut, hamsi, istavrit, ton, kalkan, mezgit, mutur, barbun, yengec, karabatak). Anlatıcı son 4 videonun hiçbirinin anlatıcısı olmaz; spec'e `"anlatan": "<kod>"` yazılır. Anlatıcının adı başlıkta ya da ilk repliğde geçer (0b'deki tanıdık karakter kuralı).
+- **Akış (0c'deki 5 vuruşla birleşir):** (1) Anlatıcı fıkraya olayın en garip anından girer, en fazla 8 kelime ("Dinleyun uşaklar, Tosun Dayı asansöre sıkışmış!"). (2-4) Fıkra tek bir olay olarak anlatılır; bir-iki dinleyen araya kısa tepkiyle girer ("Eee, sonra?", "Hadi ya!"), merak son espriye kadar açık kalır. (5) Son espri (punchline) net ve kısadır; ARDINDAN dinleyenler topluca güler: son 1-2 replik kahkaha + kısa Karadeniz tepkisidir ("Ha ha ha! Uy anam, gülmekten pullarum döküldi!"). Gülme repliği ile ilk replik birbirine bağlanır (döngü: ör. gülen balık "Bir daha anlat!" der).
+- **Kadro:** anlatıcı + 2-3 dinleyen (en fazla 4 konuşan). Dinleyenler her gün aynı üçlü olmaz.
+- **Fıkra:** Karadeniz fıkrası tadında, balık dünyasına uyarlanmış, aile dostu. Yalnızca konu ya da isim değiştirilmiş eski bir LP fıkrası tekrar edilmez (yuklenenler.json ve fikralar/ okunur). Bilinen bir Temel fıkrası birebir kopyalanmaz: esprinin mantığı balıklara göre yeniden kurulur. Gerçek kişi, siyaset, kavga, bir bölgeyle ya da grupla alay yok.
+- **Yorum:** made_for_kids "false" olan videoda `yorum_secenekleri` iki seçenekli kalır (ör. "Güldüm" / "Bir daha"; ya da fıkraya özel iki şık).
+- **Bilinen sınır:** motor her replikte tek konuşan çizer; "hep birlikte" gülme, arka arkaya 2 kısa kahkaha repliğiyle (farklı balıklar) yazılır.
 
 ## 0c. HİKÂYE ANLATIMI (Erdinç 29 Aralık 2026: "bundan sonraki tüm paylaşımlar hikaye anlatımı şeklinde olsun") — üstteki ve alttaki bütün format, kanca ve senaryo kurallarıyla çelişirse BU BÖLÜM geçerlidir; süre, yayın günü, doğruluk, sponsor, test daveti ve çocuk işareti kuralları AYNEN kalır
 29 Aralık 2026'dan sonra ÜRETİLEN her video baştan sona TEK BİR HİKÂYEDİR; ders, liste ya da "bir, iki, üç" diye madde okuma yok. Bilgi, hikâyenin dönüm noktasıdır.
