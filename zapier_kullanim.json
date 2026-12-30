@@ -478,6 +478,22 @@
    "grup": "lp_yukleme",
    "islem": "youtube_upload",
    "adet": 1
+  },
+  {
+   "tarih": "2026-12-30",
+   "kanal": "luferpalamut",
+   "gorev": "günlük Çar tarif tekli üretim (hazır video yok)",
+   "grup": "yedek",
+   "islem": "gemini_tts",
+   "adet": 1
+  },
+  {
+   "tarih": "2026-12-30",
+   "kanal": "luferpalamut",
+   "gorev": "günlük Çar tarif tekli üretim (hazır video yok)",
+   "grup": "yedek",
+   "islem": "drive_upload",
+   "adet": 1
   }
  ]
 }

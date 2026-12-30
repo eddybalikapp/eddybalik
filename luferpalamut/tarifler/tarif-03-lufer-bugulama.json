@@ -1,0 +1,74 @@
+{
+ "slug": "tarif-03-lufer-bugulama",
+ "baslik": "Lüfer Buğulama",
+ "not": "Tekli üretim 2026-12-30 (Çarşamba; son Çarşamba X mi Y mi olduğu için tarif). Hikâye türü: Sır/Tehlike — Lüfer en iyi saklanma yerinin tencere olduğunu sanar; tarifin 3. adımı (kısık ateşte ~30 dk) ona kaçma fırsatı verir. Gündem: yılbaşı sofrası. Tarif: yemek.com Balık Buğulama (çupra; sayfaya göre lüfer de olur): tencere dibine patates ve soğan halkaları, üstüne balık, domates/biber/limon, suyla açılmış salça+sarımsak+baharat, yağlı kağıtla kapatıp kısık ateşte yaklaşık 30 dk. Döngü: son replik 'Kalkan Dede, tencere' ile ilk repliğe bağlanır.",
+ "duygu": "korku",
+ "satirlar": [
+  {
+   "kim": "lufer",
+   "soz": "Kalkan Dede tencere aldı! Sakın bizi yemeyun!"
+  },
+  {
+   "kim": "palamut",
+   "soz": "Yılbaşına lüfer buğulama yapacakmiş, uşağum!",
+   "olay": "palamut_gir"
+  },
+  {
+   "kim": "kalkan",
+   "soz": "Bir: tencere dibine patates, soğan diz.",
+   "olay": "kalkan_gir"
+  },
+  {
+   "kim": "lufer",
+   "soz": "En iyi saklanma yeri tencere! Girdum!"
+  },
+  {
+   "kim": "kalkan",
+   "soz": "İki: balık, domates, limon, salça. Ula, balık kendi geldi!"
+  },
+  {
+   "kim": "kalkan",
+   "soz": "Üç: ocağı büyükler yaksın! Kısık ateşte otuz dakika."
+  },
+  {
+   "kim": "lufer",
+   "soz": "Otuz dakika mi? Kalkan Dede, tencere senun olsun!",
+   "olay": "lufer_cik"
+  }
+ ],
+ "kart_kadro": [
+  [
+   "lufer",
+   300,
+   950,
+   0.85,
+   1
+  ],
+  [
+   "palamut",
+   790,
+   1150,
+   0.8,
+   -1
+  ],
+  [
+   "kalkan",
+   540,
+   1640,
+   0.85,
+   1
+  ]
+ ],
+ "bitis": {
+  "ust": "Ocağı, tencereyi",
+  "alt": "büyükler yaksın!",
+  "kim": "kalkan",
+  "soru": "Lüfer buğulama mi, ızgara mi?"
+ },
+ "yorum_secenekleri": [
+  "Buğulama",
+  "Izgara"
+ ],
+ "alt_baslik": "Lüfer ile Palamut",
+ "bicim": "dikey kısa (kisa_bolum.py)"
+}
