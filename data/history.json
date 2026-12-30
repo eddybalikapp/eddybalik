@@ -1847,8 +1847,8 @@
 "home": "Hull",
 "away": "Leeds",
 "pick": "1",
-"over25": 0.2769,
-"btts": 0.3615,
+"over25": 0.277,
+"btts": 0.3616,
 "confidence": 21
 },
 "E0-2026-12-29-Tottenham-Brighton": {
@@ -1860,7 +1860,7 @@
 "away": "Brighton",
 "pick": "2",
 "over25": 0.3203,
-"btts": 0.4034,
+"btts": 0.4035,
 "confidence": 20
 },
 "E0-2026-12-29-Everton-Man_City": {
@@ -1883,8 +1883,8 @@
 "home": "Coventry",
 "away": "Brentford",
 "pick": "2",
-"over25": 0.5393,
-"btts": 0.5421,
+"over25": 0.5392,
+"btts": 0.5422,
 "confidence": 50
 },
 "E0-2026-12-30-Crystal_Palace-Bournemouth": {
@@ -1895,7 +1895,7 @@
 "home": "Crystal Palace",
 "away": "Bournemouth",
 "pick": "2",
-"over25": 0.5495,
+"over25": 0.5494,
 "btts": 0.5982,
 "confidence": 9
 },
@@ -1908,7 +1908,7 @@
 "away": "Arsenal",
 "pick": "2",
 "over25": 0.359,
-"btts": 0.4017,
+"btts": 0.4018,
 "confidence": 42
 },
 "E0-2026-12-30-Man_United-Sunderland": {
@@ -1944,7 +1944,7 @@
 "away": "Liverpool",
 "pick": "1",
 "over25": 0.5395,
-"btts": 0.5751,
+"btts": 0.575,
 "confidence": 31
 },
 "E0-2026-12-30-Ipswich-Chelsea": {
@@ -1956,7 +1956,7 @@
 "away": "Chelsea",
 "pick": "2",
 "over25": 0.613,
-"btts": 0.6332,
+"btts": 0.6331,
 "confidence": 31
 }
 }
