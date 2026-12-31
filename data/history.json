@@ -1849,7 +1849,11 @@
 "pick": "1",
 "over25": 0.277,
 "btts": 0.3616,
-"confidence": 21
+"confidence": 21,
+"result": "0-5",
+"hit1x2": false,
+"hitOU": false,
+"hitBTTS": true
 },
 "E0-2026-12-29-Tottenham-Brighton": {
 "league": "E0",
@@ -1861,7 +1865,11 @@
 "pick": "2",
 "over25": 0.3203,
 "btts": 0.4035,
-"confidence": 20
+"confidence": 20,
+"result": "1-1",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": false
 },
 "E0-2026-12-29-Everton-Man_City": {
 "league": "E0",
@@ -1873,7 +1881,11 @@
 "pick": "2",
 "over25": 0.4859,
 "btts": 0.5321,
-"confidence": 30
+"confidence": 30,
+"result": "0-0",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": false
 },
 "E0-2026-12-30-Coventry-Brentford": {
 "league": "E0",
@@ -1885,7 +1897,11 @@
 "pick": "2",
 "over25": 0.5392,
 "btts": 0.5422,
-"confidence": 50
+"confidence": 50,
+"result": "1-3",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": true
 },
 "E0-2026-12-30-Crystal_Palace-Bournemouth": {
 "league": "E0",
@@ -1897,7 +1913,11 @@
 "pick": "2",
 "over25": 0.5494,
 "btts": 0.5982,
-"confidence": 9
+"confidence": 9,
+"result": "0-2",
+"hit1x2": true,
+"hitOU": false,
+"hitBTTS": false
 },
 "E0-2026-12-30-Fulham-Arsenal": {
 "league": "E0",
@@ -1909,7 +1929,11 @@
 "pick": "2",
 "over25": 0.359,
 "btts": 0.4018,
-"confidence": 42
+"confidence": 42,
+"result": "1-2",
+"hit1x2": true,
+"hitOU": false,
+"hitBTTS": false
 },
 "E0-2026-12-30-Man_United-Sunderland": {
 "league": "E0",
@@ -1921,7 +1945,11 @@
 "pick": "1",
 "over25": 0.5096,
 "btts": 0.5375,
-"confidence": 40
+"confidence": 40,
+"result": "2-0",
+"hit1x2": true,
+"hitOU": false,
+"hitBTTS": false
 },
 "E0-2026-12-30-Newcastle-Nott'm_Forest": {
 "league": "E0",
@@ -1933,7 +1961,11 @@
 "pick": "1",
 "over25": 0.4481,
 "btts": 0.4917,
-"confidence": 36
+"confidence": 36,
+"result": "2-2",
+"hit1x2": false,
+"hitOU": false,
+"hitBTTS": false
 },
 "E0-2026-12-30-Aston_Villa-Liverpool": {
 "league": "E0",
@@ -1945,7 +1977,11 @@
 "pick": "1",
 "over25": 0.5395,
 "btts": 0.575,
-"confidence": 31
+"confidence": 31,
+"result": "2-5",
+"hit1x2": false,
+"hitOU": true,
+"hitBTTS": true
 },
 "E0-2026-12-30-Ipswich-Chelsea": {
 "league": "E0",
@@ -1957,6 +1993,10 @@
 "pick": "2",
 "over25": 0.613,
 "btts": 0.6331,
-"confidence": 31
+"confidence": 31,
+"result": "0-4",
+"hit1x2": true,
+"hitOU": true,
+"hitBTTS": false
 }
 }
