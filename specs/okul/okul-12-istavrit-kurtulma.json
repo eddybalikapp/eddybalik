@@ -25,7 +25,7 @@
    "gorsel": {
     "tip": "foto",
     "dosya": "istavrit-1.jpg",
-    "yazi": "ASIL MI, YAVAŞ MI?",
+    "yazi": "ASILAYIM MI, YAVAŞ MI?",
     "kredi": "Foundling · CC BY 3.0 · Wikimedia Commons",
     "sigdir": true
    }
@@ -82,5 +82,31 @@
  ],
  "ses": "Gemini TTS, voiceName Charon",
  "ses_dosyasi": "Drive okul-12-istavrit-kurtulma-eddy.wav",
- "yayin_tarihi": "2027-01-01"
+ "yayin_tarihi": "2027-01-01",
+ "sinirlar_eddy": [
+  [
+   0.05,
+   2.38
+  ],
+  [
+   2.93,
+   6.13
+  ],
+  [
+   6.84,
+   9.7
+  ],
+  [
+   10.38,
+   13.96
+  ],
+  [
+   14.51,
+   17.81
+  ],
+  [
+   18.51,
+   22.25
+  ]
+ ]
 }
