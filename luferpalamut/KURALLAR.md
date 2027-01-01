@@ -132,7 +132,7 @@ Av malzemeleri: LRF, kamış, makine, yem, misina, iğne
 
 ## 9. Zapier kotası, DÖNEM PLANI ve hatalar
 - **Gerçek durum (28 Aralık 2026'da Zapier hesabından okundu):** Zapier kullanımı takvim ayının 1'inde değil, her ayın **16'sında** (İstanbul ~02:00) sıfırlanır. 16 Aralık 2026 - 15 Ocak 2027 Pro deneme dönemi (sınır 1000; MCP çağrıları 5 Ocak'a kadar 0 işlem). **16 Ocak 2027'den itibaren ücretsiz plan: dönem başına 100 işlem, MCP çağrısı başına 1.** Erdinç ücretli plana geçmek istemiyor: videolar aşağıdaki plana göre yapılır, kota aşılmaz.
-- Zapier'i kullanan otomasyonlar: Lüfer Palamut (seslendirme, Drive, YouTube yükleme, haftalık rapor), Eddy Balık (Pazar toplu seslendirme + Drive, haftalık rapor; yükleme Metricool), Footy Riddle FC (Sal/Per/Cmt YouTube yüklemesi, 1 çağrı; bu dosyaya yazmaz, payı `zapier_ay.py` takvimden hesaplar). Yapay Spor Zapier kullanmaz (Windsor). "Haftalık Kanal Raporu" Zapier akışı çalışma başına ~9 işlem harcadığı için 28 Aralık 2026'da kapatıldı (iki kanalın haftalık rapor görevleri aynı işi yapıyor).
+- Zapier'i kullanan otomasyonlar: Lüfer Palamut (seslendirme, Drive, YouTube yükleme, haftalık rapor), Eddy Balık (Pazar toplu seslendirme + Drive, haftalık rapor; yükleme Metricool), Footy Riddle FC (Sal/Per/Cmt YouTube yüklemesi, 1 çağrı; bu dosyaya yazmaz, payı `zapier_ay.py` takvimden hesaplar). Yapay Spor (1 Ocak 2027'den beri her gün 21:47, 1 YouTube yüklemesi; bu dosyaya yazmaz, payını `zapier_ay.py` takvimden hesaplar). "Haftalık Kanal Raporu" Zapier akışı çalışma başına ~9 işlem harcadığı için 28 Aralık 2026'da kapatıldı (iki kanalın haftalık rapor görevleri aynı işi yapıyor).
 - **Kota takibi (Erdinç 11 Aralık 2026):** iki kanalın BÜTÜN görevleri ve sohbet oturumları, yaptıkları her Zapier çağrısını (başarılı ya da hatalı) `videolar` dalının kökündeki `zapier_kullanim.json` 'kayitlar' listesine `{tarih (İstanbul), kanal ("luferpalamut"/"eddybalik"/"footyriddle"), gorev, islem (ör. "gemini_tts", "drive_upload", "youtube_upload", "youtube_okuma"), adet}` olarak ekler ve kendi commit'iyle push eder.
 - **DÖNEM PLANI (16 Ocak 2027'den itibaren ücretsiz dönem başına, 100 işlem; ayrıntı `zapier_ay.py`).** Deneme döneminde (15 Ocak'a kadar) grup bütçeleri uygulanmaz, yalnızca 850 tavanı vardır.
 
@@ -144,10 +144,11 @@ Av malzemeleri: LRF, kamış, makine, yem, misina, iğne
 | eb_toplu | Eddy Balık Pazar toplu üretim (2 çağrı/hafta; yükleme Metricool, Zapier'siz) | 10 |
 | eb_rapor | Eddy Balık haftalık rapor (haftada 1 çağrı; 2. çağrı yedekten) | 5 |
 | fr_yukleme | Footy Riddle FC yüklemesi (Sal/Per/Cmt, 1 çağrı) | 14 |
-| yedek | hazır video yoksa tekli üretim, şarkı, sohbetle istenen özel işler, 429 yedeği | 27 |
+| ys_yukleme | Yapay Spor günlük yükleme (her gün, 1 çağrı) | 31 |
+| yedek | hazır video yoksa tekli üretim, şarkı, sohbetle istenen özel işler, 429 yedeği | 7 |
 
-Toplam 85; 15 işlem güvenlik payı.
-- **ÇAĞRIDAN ÖNCE KONTROL (zorunlu):** her Zapier çağrısından önce depo kökünde `python3 zapier_ay.py <grup> <adet>` çalıştır. `IZIN_YOK` çıkarsa o çağrıyı YAPMA. Kurallar: grup bütçesi dolarsa fazlası 'yedek'ten düşer; dönem toplamı 85'i geçecekse yeni üretim (seslendirme/Drive) yok; 95'i geçecekse yükleme de yok (hazır video bekler, yeni dönemde (16'sında) yüklenir). Kayıtta 'grup' alanı yazmak serbesttir; yazılmazsa görev adından anlaşılır ("toplu", "rapor", "kesit" kelimeleri ve youtube_upload).
+Toplam 96; 4 işlem güvenlik payı. (Erdinç 1 Ocak 2027: yedek 27'den 7'ye indi, Yapay Spor eklendi. Düzenli videoların sayısı değişmez; yalnızca ek işler azalır.)
+- **ÇAĞRIDAN ÖNCE KONTROL (zorunlu):** her Zapier çağrısından önce depo kökünde `python3 zapier_ay.py <grup> <adet>` çalıştır. `IZIN_YOK` çıkarsa o çağrıyı YAPMA. Kurallar: grup bütçesi dolarsa fazlası 'yedek'ten düşer; dönem toplamı 90'ı geçecekse yeni üretim (seslendirme/Drive) yok; 98'i geçecekse yükleme de yok (hazır video bekler, yeni dönemde (16'sında) yüklenir). Kayıtta 'grup' alanı yazmak serbesttir; yazılmazsa görev adından anlaşılır ("toplu", "rapor", "kesit" kelimeleri ve youtube_upload).
 - **Hazır video yoksa:** günlük/Cumartesi görevi tekli üretimi (3 işlem) yalnızca `python3 zapier_ay.py yedek 3` IZIN_VAR derse yapar; yoksa o gün video yüklemez, "aylık plan: bugün yeni üretim yok" diye bildirir. Eddy Balık kuyruk boşsa üretimi (2 işlem) aynı şekilde `yedek 2` ile sorar.
 - **Sohbet işleri:** Erdinç'in sohbette istediği ek videolar (Balık Okulu, ders vb.) 'yedek'ten düşer; yedek yetmiyorsa iş yapılmadan önce Erdinç'e kalan bütçe söylenir.
 - Tipik maliyet: hazır video yükleme 1; tek bölüm üretim + yükleme 3; şarkı 4; toplu üretim 2 (+1 yedek Gemini).

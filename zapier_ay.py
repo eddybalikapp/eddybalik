@@ -12,6 +12,9 @@ ZAPIER HESABININ GERÇEK DURUMU (28 Aralık 2026'da Zapier'den okundu):
 - 16 Ocak 2027'den itibaren: ücretsiz plan, dönem başına 100 işlem, MCP çağrısı başına 1.
 - Footy Riddle FC görevi (Sal/Per/Cmt, çağrı başına 1 yükleme) bu dosyaya yazmaz; payı
   takvimden hesaplanıp toplama eklenir.
+- Yapay Spor görevi 1 Ocak 2027'den beri her gün 21:47'de Zapier'le 1 yükleme yapar; o da bu
+  dosyaya yazmaz, payı takvimden hesaplanır. Yer açmak için yedek 27'den 7'ye indi
+  (Erdinç 1 Ocak 2027).
 - "Haftalık Kanal Raporu" Zapier akışı (çalışma başına ~9 işlem) 28 Aralık 2026'da kapatıldı."""
 import json, sys, datetime, zoneinfo, os
 KOK = os.path.dirname(os.path.abspath(__file__))
@@ -26,12 +29,15 @@ BUTCE = {  # ücretsiz dönemde en fazla işlem (toplam 100)
     "eb_toplu": 10,    # Eddy Balık Pazar toplu üretim (2 çağrı/hafta)
     "eb_rapor": 5,     # Eddy Balık haftalık rapor (haftada 1 çağrı; 2. çağrı yedekten)
     "fr_yukleme": 14,  # Footy Riddle FC yüklemeleri (Sal/Per/Cmt) - takvimden sayılır
-    "yedek": 27,       # hazır video yoksa tekli üretim, şarkı, sohbet işleri, 429 yedeği
-}                      # toplam 85; 15 işlem güvenlik payı
+    "ys_yukleme": 31,  # Yapay Spor günlük yükleme (her gün) - takvimden sayılır
+    "yedek": 7,        # hazır video yoksa tekli üretim, şarkı, sohbet işleri, 429 yedeği
+}                      # toplam 96; 4 işlem güvenlik payı
+YS_BAS = datetime.date(2027, 1, 1)   # Yapay Spor'un Zapier'e geçtiği gün
 def grup(k):
     g, kanal = k.get("gorev", "").lower(), k.get("kanal")
     if "grup" in k: return k["grup"]
     if kanal == "footyriddle": return "fr_yukleme"
+    if kanal == "yapayspor": return "ys_yukleme"
     p = "lp_" if kanal == "luferpalamut" else "eb_"
     if "rapor" in g: return p + "rapor"
     if "toplu" in g: return p + "toplu"
@@ -57,8 +63,15 @@ while d <= bugun:
     if d.weekday() in (1, 3, 5) and (d < bugun or simdi.hour >= 21): fr += 1
     d += datetime.timedelta(days=1)
 if not any(grup(k) == "fr_yukleme" for k in kay): har["fr_yukleme"] = fr
+# Yapay Spor: dosyaya yazmaz; dönemde geçen her gün 1 yükleme (bugünkü 21:47 çalışması 23'ten sonra dahil)
+ys, d = 0, max(bas, YS_BAS)
+while d <= bugun:
+    if d < bugun or simdi.hour >= 23: ys += 1
+    d += datetime.timedelta(days=1)
+if not any(grup(k) == "ys_yukleme" for k in kay): har["ys_yukleme"] = ys
 top = sum(har.values())
-print(f"Zapier dönemi {bas} → {son} ({'deneme, sınır 1000' if deneme else 'ücretsiz, sınır 100'}): toplam {top}/{SINIR} (kayıtlı + Footy Riddle tahmini)")
+print(f"Zapier dönemi {bas} → {son} ({'deneme, sınır 1000' if deneme else 'ücretsiz, sınır 100'}): toplam {top}/{SINIR} (kayıtlı + Footy Riddle ve Yapay Spor tahmini)")
+print(f"Yapay Spor hariç toplam: {top - har['ys_yukleme']} (Eddy Balık günlük görevindeki 60 sınırı için buna bak)")
 for g in BUTCE: print(f"  {g}: {har[g]}/{BUTCE[g]}")
 if len(sys.argv) == 3:
     g, n = sys.argv[1], int(sys.argv[2])
@@ -67,6 +80,6 @@ if len(sys.argv) == 3:
         print("IZIN_VAR" if ok else f"IZIN_YOK (deneme dönemi toplam {top}+{n} > 850)")
     else:
         ok_grup = har.get(g, 0) + n <= BUTCE.get(g, 0) or (har["yedek"] + n <= BUTCE["yedek"])
-        sinir = 95 if g.endswith("yukleme") or g.endswith("kesit") else 85
+        sinir = 98 if g.endswith("yukleme") or g.endswith("kesit") else 90
         ok = ok_grup and top + n <= sinir
         print("IZIN_VAR" if ok else f"IZIN_YOK (grup {har.get(g,0)}/{BUTCE.get(g,0)}, toplam {top}+{n} > {sinir} ya da yedek dolu)")
