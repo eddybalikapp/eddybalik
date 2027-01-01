@@ -502,6 +502,22 @@
    "grup": "yedek",
    "islem": "youtube_upload",
    "adet": 1
+  },
+  {
+   "tarih": "2027-01-01",
+   "kanal": "eddybalik",
+   "gorev": "günlük Shorts tekli üretim (kuyruk boş)",
+   "grup": "yedek",
+   "islem": "gemini_tts",
+   "adet": 1
+  },
+  {
+   "tarih": "2027-01-01",
+   "kanal": "eddybalik",
+   "gorev": "günlük Shorts tekli üretim (kuyruk boş)",
+   "grup": "yedek",
+   "islem": "drive_upload",
+   "adet": 1
   }
  ]
 }

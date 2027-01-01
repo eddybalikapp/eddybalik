@@ -1,0 +1,86 @@
+{
+ "slug": "okul-12-istavrit-kurtulma",
+ "ders": 12,
+ "ust": "EDDY'NİN BALIK HİKÂYELERİ",
+ "baslik": "İstavrit Neden Oltadan Kurtulur? 🎣 #shorts",
+ "konu": "İstavrit neden oltadan kurtulur (sert asılma ve misinanın boşalması; sabit gerginlik)",
+ "seri": "… Neden …?",
+ "hikaye_turu": "Kaçan balık",
+ "duygu": "kaçırmama",
+ "sonraki": "SIRADAKİ: Çipura nasıl temizlenir?",
+ "yorum_secenekleri": [
+  "ASILMAK",
+  "YAVAŞ"
+ ],
+ "kaynak": "demonsunglasses.com 'Complete Guide to Horse Mackerel Fishing': istavritte abartılı tasma yapma; kamışı yumuşakça kaldır, gerginliği hep koru, düzgün sar. Salt Water Sportsman '10 Ways to Lose a Fish' (saltwatersportsman.com): misina boşalırsa balık iğneyi atma fırsatı bulur; kamışı sertçe çekmek yarardan çok zarar verebilir.",
+ "fotograflar": [
+  "istavrit-1.jpg: Foundling, CC BY 3.0, commons File:Trachurus_mediterraneus_2.jpg",
+  "istavrit-2.jpg: Foundling, CC BY 3.0, commons File:Jurel_blanco_o_mediterráneo_(Trachurus_mediterraneus).jpeg",
+  "istavrit-3.jpg: Donald Davesne, CC BY 4.0, commons File:Trachurus_mediterraneus_267143416.jpg"
+ ],
+ "satirlar": [
+  {
+   "kim": "eddy",
+   "soz": "İstavrit kaçıyor! Asılayım mı, yavaş mı çekeyim?",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "istavrit-1.jpg",
+    "yazi": "ASIL MI, YAVAŞ MI?",
+    "kredi": "Foundling · CC BY 3.0 · Wikimedia Commons",
+    "sigdir": true
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Palamut sert asıldı, ama misina bir an boşaldı. Balık gitti!",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "istavrit-3.jpg",
+    "yazi": "MİSİNA BOŞALDI, KAÇTI!",
+    "kredi": "Donald Davesne · CC BY 4.0 · Wikimedia Commons"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Kova boş, hava kararıyor. Derken son bir vuruş!",
+   "gorsel": {
+    "tip": "capari",
+    "mod": "gece",
+    "yazi": "SON VURUŞ!"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Bu sefer asılmadım: kamışı yumuşakça kaldırdım, hep aynı hızda sardım.",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "istavrit-2.jpg",
+    "yazi": "YUMUŞAK KALDIR, SABİT SAR",
+    "kredi": "Foundling · CC BY 3.0 · Wikimedia Commons",
+    "sigdir": true
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Misina hiç boşalmadı, balık iğneyi atamadı. İstavrit kovada!",
+   "gorsel": {
+    "tip": "yazi",
+    "deger": "MİSİNA\nHEP GERGİN"
+   }
+  },
+  {
+   "kim": "eddy",
+   "soz": "Asılmak mı, yavaş mı? İşine yaradıysa beğen, yorumlara 1 ya da 2 yaz!",
+   "gorsel": {
+    "tip": "foto",
+    "dosya": "istavrit-1.jpg",
+    "yazi": "SEN HANGİSİSİN?",
+    "kredi": "Foundling · CC BY 3.0 · Wikimedia Commons",
+    "sigdir": true
+   }
+  }
+ ],
+ "ses": "Gemini TTS, voiceName Charon",
+ "ses_dosyasi": "Drive okul-12-istavrit-kurtulma-eddy.wav",
+ "yayin_tarihi": "2027-01-01"
+}
