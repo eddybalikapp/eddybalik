@@ -2008,7 +2008,7 @@
 "away": "Everton",
 "pick": "1",
 "over25": 0.3783,
-"btts": 0.3884,
+"btts": 0.3885,
 "confidence": 54
 },
 "E0-2027-01-02-Brighton-Man_United": {
@@ -2019,7 +2019,7 @@
 "home": "Brighton",
 "away": "Man United",
 "pick": "1",
-"over25": 0.569,
+"over25": 0.5689,
 "btts": 0.4983,
 "confidence": 74
 },
@@ -2031,8 +2031,8 @@
 "home": "Arsenal",
 "away": "Ipswich",
 "pick": "1",
-"over25": 0.6424,
-"btts": 0.3442,
+"over25": 0.6423,
+"btts": 0.3443,
 "confidence": 100
 },
 "E0-2027-01-02-Brentford-Crystal_Palace": {
@@ -2043,7 +2043,7 @@
 "home": "Brentford",
 "away": "Crystal Palace",
 "pick": "1",
-"over25": 0.6368,
+"over25": 0.6367,
 "btts": 0.5223,
 "confidence": 84
 },
@@ -2055,7 +2055,7 @@
 "home": "Liverpool",
 "away": "Coventry",
 "pick": "1",
-"over25": 0.6845,
+"over25": 0.6844,
 "btts": 0.4759,
 "confidence": 100
 },
@@ -2079,8 +2079,8 @@
 "home": "Sunderland",
 "away": "Hull",
 "pick": "X",
-"over25": 0.3016,
-"btts": 0.4013,
+"over25": 0.3017,
+"btts": 0.4014,
 "confidence": 6
 },
 "E0-2027-01-02-Bournemouth-Aston_Villa": {
@@ -2092,7 +2092,7 @@
 "away": "Aston Villa",
 "pick": "1",
 "over25": 0.5584,
-"btts": 0.5982,
+"btts": 0.5981,
 "confidence": 25
 },
 "E0-2027-01-03-Chelsea-Newcastle": {
@@ -2103,8 +2103,8 @@
 "home": "Chelsea",
 "away": "Newcastle",
 "pick": "1",
-"over25": 0.6366,
-"btts": 0.6413,
+"over25": 0.6365,
+"btts": 0.6412,
 "confidence": 41
 },
 "E0-2027-01-03-Man_City-Tottenham": {
@@ -2128,7 +2128,7 @@
 "away": "Ath Madrid",
 "pick": "2",
 "over25": 0.4989,
-"btts": 0.543,
+"btts": 0.5429,
 "confidence": 29
 },
 "SP1-2027-01-02-Levante-Valencia": {
@@ -2140,7 +2140,7 @@
 "away": "Valencia",
 "pick": "1",
 "over25": 0.4465,
-"btts": 0.508,
+"btts": 0.5079,
 "confidence": 21
 },
 "SP1-2027-01-02-Sociedad-Osasuna": {
@@ -2151,7 +2151,7 @@
 "home": "Sociedad",
 "away": "Osasuna",
 "pick": "1",
-"over25": 0.6109,
+"over25": 0.6108,
 "btts": 0.585,
 "confidence": 57
 },
@@ -2163,7 +2163,7 @@
 "home": "Espanol",
 "away": "Barcelona",
 "pick": "2",
-"over25": 0.567,
+"over25": 0.5669,
 "btts": 0.528,
 "confidence": 64
 },
@@ -2177,7 +2177,7 @@
 "pick": "1",
 "over25": 0.5759,
 "btts": 0.5614,
-"confidence": 55
+"confidence": 54
 },
 "SP1-2027-01-03-Real_Madrid-Getafe": {
 "league": "SP1",
@@ -2188,7 +2188,7 @@
 "away": "Getafe",
 "pick": "1",
 "over25": 0.4617,
-"btts": 0.25,
+"btts": 0.2502,
 "confidence": 100
 },
 "SP1-2027-01-03-Malaga-Elche": {
@@ -2211,8 +2211,8 @@
 "home": "Santander",
 "away": "Ath Bilbao",
 "pick": "2",
-"over25": 0.5963,
-"btts": 0.628,
+"over25": 0.5961,
+"btts": 0.6279,
 "confidence": 19
 },
 "SP1-2027-01-03-Celta-La_Coruna": {
@@ -2223,8 +2223,8 @@
 "home": "Celta",
 "away": "La Coruna",
 "pick": "1",
-"over25": 0.3333,
-"btts": 0.3923,
+"over25": 0.3334,
+"btts": 0.3924,
 "confidence": 34
 },
 "SP1-2027-01-04-Betis-Alaves": {
@@ -2235,7 +2235,7 @@
 "home": "Betis",
 "away": "Alaves",
 "pick": "1",
-"over25": 0.558,
+"over25": 0.5579,
 "btts": 0.566,
 "confidence": 45
 },
@@ -2247,7 +2247,7 @@
 "home": "Cagliari",
 "away": "Genoa",
 "pick": "1",
-"over25": 0.26,
+"over25": 0.2601,
 "btts": 0.3278,
 "confidence": 16
 },
@@ -2259,7 +2259,7 @@
 "home": "Fiorentina",
 "away": "Lazio",
 "pick": "2",
-"over25": 0.5243,
+"over25": 0.5242,
 "btts": 0.5213,
 "confidence": 47
 },
@@ -2272,7 +2272,7 @@
 "away": "Venezia",
 "pick": "1",
 "over25": 0.37,
-"btts": 0.3619,
+"btts": 0.362,
 "confidence": 57
 },
 "I1-2027-01-02-Roma-Frosinone": {
@@ -2283,8 +2283,8 @@
 "home": "Roma",
 "away": "Frosinone",
 "pick": "1",
-"over25": 0.8417,
-"btts": 0.7,
+"over25": 0.8415,
+"btts": 0.6999,
 "confidence": 93
 },
 "I1-2027-01-02-Monza-Milan": {
@@ -2295,8 +2295,8 @@
 "home": "Monza",
 "away": "Milan",
 "pick": "2",
-"over25": 0.5441,
-"btts": 0.564,
+"over25": 0.544,
+"btts": 0.5639,
 "confidence": 25
 },
 "I1-2027-01-03-Inter-Sassuolo": {
@@ -2307,8 +2307,8 @@
 "home": "Inter",
 "away": "Sassuolo",
 "pick": "1",
-"over25": 0.8416,
-"btts": 0.6195,
+"over25": 0.8415,
+"btts": 0.6194,
 "confidence": 100
 },
 "I1-2027-01-03-Como-Lecce": {
@@ -2320,7 +2320,7 @@
 "away": "Lecce",
 "pick": "1",
 "over25": 0.4613,
-"btts": 0.3012,
+"btts": 0.3013,
 "confidence": 94
 },
 "I1-2027-01-03-Udinese-Atalanta": {
@@ -2331,7 +2331,7 @@
 "home": "Udinese",
 "away": "Atalanta",
 "pick": "2",
-"over25": 0.532,
+"over25": 0.5319,
 "btts": 0.5563,
 "confidence": 22
 },
@@ -2343,8 +2343,8 @@
 "home": "Parma",
 "away": "Napoli",
 "pick": "2",
-"over25": 0.2737,
-"btts": 0.3178,
+"over25": 0.2738,
+"btts": 0.3179,
 "confidence": 35
 },
 "I1-2027-01-03-Bologna-Juventus": {
@@ -2367,7 +2367,7 @@
 "home": "Brest",
 "away": "Marseille",
 "pick": "1",
-"over25": 0.5476,
+"over25": 0.5475,
 "btts": 0.5805,
 "confidence": 14
 },
@@ -2379,8 +2379,8 @@
 "home": "Lorient",
 "away": "Auxerre",
 "pick": "1",
-"over25": 0.3645,
-"btts": 0.3687,
+"over25": 0.3646,
+"btts": 0.3688,
 "confidence": 54
 },
 "F1-2027-01-02-Monaco-Nice": {
@@ -2391,7 +2391,7 @@
 "home": "Monaco",
 "away": "Nice",
 "pick": "1",
-"over25": 0.5704,
+"over25": 0.5703,
 "btts": 0.5488,
 "confidence": 55
 },
@@ -2404,7 +2404,7 @@
 "away": "Angers",
 "pick": "1",
 "over25": 0.4949,
-"btts": 0.4155,
+"btts": 0.4156,
 "confidence": 77
 },
 "F1-2027-01-02-Troyes-Rennes": {
@@ -2415,7 +2415,7 @@
 "home": "Troyes",
 "away": "Rennes",
 "pick": "2",
-"over25": 0.6185,
+"over25": 0.6184,
 "btts": 0.6324,
 "confidence": 23
 },
@@ -2452,8 +2452,8 @@
 "away": "Le Havre",
 "pick": "1",
 "over25": 0.4444,
-"btts": 0.3881,
-"confidence": 72
+"btts": 0.3882,
+"confidence": 71
 },
 "F1-2027-01-03-Lens-Paris_SG": {
 "league": "F1",
