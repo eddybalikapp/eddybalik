@@ -1,0 +1,21 @@
+{
+ "slug": "fikra-17-yengec-duz-yurur",
+ "baslik": "Yengeç Yaşar Düz Yürüyebilir mi?!",
+ "anlatan": "mezgit",
+ "duygu": "merak",
+ "not": "Cumartesi tekli üretim 2027-01-02 (hazır video yoktu). BALIK FIKRA SAATİ (0d): Mezgit Teyze anlatır; dinleyenler Palamut, İstavrit ve Yengeç Yaşar (son 4 videonun anlatıcıları hamsi, lufer, karabatak, ton). Hikâye türü: Yanlış anlama — Yaşar düz yürüme kursunda yan yan gider, herkesin yamuk olduğunu söyler. Espri Yengeç'in 'Ben yanlış yöne gitmeyrum, yol yanlış!' karakterinden kurulu; balığa özgü mantık. Döngü: Yaşar 'Mezgit Teyze, bir daha anlat!' der, ilk replik 'Dinleyun uşaklar' ile başlar. Önceki videolardan fark: açılış anlatıcı sesiyle (panik değil), format fıkra anlatımı + toplu gülme, sahnede Yengeç dinleyici olarak baştan kumda.",
+ "satirlar": [
+  {"kim": "mezgit", "soz": "Dinleyun uşaklar, Yengeç Yaşar düz yürüme kursunda!"},
+  {"kim": "palamut", "soz": "Hadi ya! Yengeç hiç düz yürür mi?"},
+  {"kim": "mezgit", "soz": "Hoca 'Düz yürü!' demiş. Yaşar yan yan gitmiş, kayaya toslamiş!"},
+  {"kim": "istavrit", "soz": "Eee, sonra? Hoca kızmadi mi?"},
+  {"kim": "mezgit", "soz": "Yaşar demiş: 'Hocam, ben düz yürüyrum. Bütün deniz yamuk!'"},
+  {"kim": "palamut", "soz": "Ha ha ha! Uy anam, gülmekten pullarum döküldi!"},
+  {"kim": "yengec", "soz": "Ha ha! Ama haklıyum! Mezgit Teyze, bir daha anlat!"}
+ ],
+ "kart_kadro": [["mezgit", 300, 950, 0.85, 1], ["palamut", 790, 1150, 0.8, -1], ["yengec", 540, 1640, 0.85, 1]],
+ "bitis": {"ust": "Herkes yamuksa", "alt": "belki sen yan gideysun!", "kim": "yengec", "soru": "Sence kim yamuk: Yaşar mi, deniz mi?"},
+ "yorum_secenekleri": ["Yaşar", "Deniz"],
+ "alt_baslik": "Lüfer ile Palamut",
+ "bicim": "dikey kısa (kisa_bolum.py)"
+}
